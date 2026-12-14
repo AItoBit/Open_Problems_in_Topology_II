@@ -7,7 +7,7 @@ import Mathlib.Tactic.Positivity
 /-!
 # Extension over countable products
 
-Ohta and Yamazaki, Chapter 5, Questions 8 and 9 (margins 119 and 120).
+Ohta and Yamazaki, Chapter 5, Questions 8–10 (margins 119–121).
 The coordinate maps need not be inclusions, and no closedness is required.
 -/
 noncomputable section
@@ -637,6 +637,374 @@ theorem question9 (S : ∀ n, Set (Z n)) [∀ n, Nonempty (S n)]
   finite_to_countable _ hfin (fun n => Classical.arbitrary (S n)) hu
 
 end Approx
+
+/-! ## Question 10. Normal covers in their locally finite cozero formulation -/
+section Covers
+open scoped Classical
+variable {J : Type*}
+
+/-- Locally finite nonnegative continuous functions with a positive value at
+each point. Their positive sets are a locally finite cozero cover. -/
+structure Weights (w : J → X → ℝ) : Prop where
+  cont : ∀ i, Continuous (w i)
+  nn : ∀ i x, 0 ≤ w i x
+  finite : ∀ x, ∃ S : Finset J, ∀ᶠ y in 𝓝 x, ∀ i ∉ S, w i y = 0
+  covers : ∀ x, ∃ i, 0 < w i x
+
+/-- A normal cover has a subordinate locally finite cozero cover.
+The indices can be matched by grouping the refining sets. -/
+def NormalCover (U : J → Set X) : Prop :=
+  ∃ w : J → X → ℝ, Weights w ∧ ∀ i x, 0 < w i x → x ∈ U i
+
+/-- Trace refinement for covers indexed by J. Repetitions and empty
+members are allowed, so an infinite J tests all sizes up to its cardinal. -/
+def PEmbedded (J : Type*) (e : A → X) : Prop :=
+  ∀ U : J → Set A, NormalCover U →
+    ∃ V : J → Set X, NormalCover V ∧ ∀ i a, e a ∈ V i → a ∈ U i
+
+theorem finite_max [Nonempty J] (w : J → X → ℝ) (hc : ∀ i, Continuous (w i))
+    (hn : ∀ i x, 0 ≤ w i x)
+    (hl : ∀ x, ∃ S : Finset J, ∀ᶠ y in 𝓝 x, ∀ i ∉ S, w i y = 0) :
+    Continuous (fun x => ⨆ i, w i x) ∧ ∀ x i, w i x ≤ ⨆ k, w k x := by
+  have hh (x : X) : ∃ q : X → ℝ, Continuous q ∧
+      ∀ᶠ y in 𝓝 x, (q y = ⨆ i, w i y) ∧ ∀ i, w i y ≤ q y := by
+    obtain ⟨S,hS⟩ := hl x
+    let j := Classical.arbitrary J
+    let s := insert j S
+    have hj : j ∈ s := Finset.mem_insert_self _ _
+    have hs : s.Nonempty := ⟨j,hj⟩
+    refine ⟨s.sup' hs w, Continuous.finset_sup' hs (fun i _ => hc i), ?_⟩
+    filter_upwards [hS] with y hy
+    have hu (i : J) : w i y ≤ s.sup' hs w y := by
+      by_cases h : i ∈ S
+      · exact Finset.le_sup' w (Finset.mem_insert_of_mem h : i ∈ s) y
+      · rw [hy i h]
+        exact (hn j y).trans (Finset.le_sup' w hj y)
+    refine ⟨le_antisymm ?_ (ciSup_le hu), hu⟩
+    have hB : BddAbove (range fun i => w i y) := ⟨_, forall_mem_range.mpr hu⟩
+    rw [Finset.sup'_apply]
+    exact Finset.sup'_le hs _ (fun i _ => le_ciSup hB i)
+  constructor
+  · refine continuous_iff_continuousAt.mpr fun x => ?_
+    obtain ⟨q,hq,h⟩ := hh x
+    exact hq.continuousAt.congr (h.mono fun _ hy => hy.1)
+  · intro x i
+    obtain ⟨q,_,h⟩ := hh x
+    exact (h.self_of_nhds.2 i).trans h.self_of_nhds.1.le
+
+theorem Weights.pull {w : J → X → ℝ} (h : Weights w) {f : A → X}
+    (hf : Continuous f) : Weights (fun i => w i ∘ f) := by
+  refine ⟨fun i => (h.cont i).comp hf,fun i a => h.nn i (f a),?_,fun a => h.covers (f a)⟩
+  intro a
+  obtain ⟨S,hS⟩ := h.finite (f a)
+  exact ⟨S,(hf.tendsto a).eventually hS⟩
+
+theorem Weights.shrink [Nonempty J] {w : J → X → ℝ} (h : Weights w) :
+    ∃ u : J → X → ℝ, Weights u ∧ ∀ i x, 0 < u i x → (⨆ k, w k x) < 2 * w i x := by
+  obtain ⟨cm,hm⟩ := finite_max w h.cont h.nn h.finite
+  let u := fun i x => max 0 (2 * w i x - ⨆ k, w k x)
+  refine ⟨u,⟨fun i => continuous_const.max ((continuous_const.mul (h.cont i)).sub cm),
+    fun _ _ => le_max_left _ _,?_,?_⟩,?_⟩
+  · intro x
+    obtain ⟨S,hS⟩ := h.finite x
+    refine ⟨S,?_⟩
+    filter_upwards [hS] with y hy
+    intro i hi
+    exact max_eq_left (by linarith [hy i hi,hm y i])
+  · intro x
+    obtain ⟨i,hi⟩ := h.covers x
+    by_contra! he
+    have le : (⨆ k, w k x) ≤ (⨆ k, w k x) / 2 := by
+      apply ciSup_le
+      intro k
+      have hh := (le_max_right _ _).trans (he k)
+      linarith
+    linarith [hm x i]
+  · intro i x hx
+    exact sub_pos.mp ((lt_max_iff.mp hx).resolve_left (lt_irrefl _))
+
+theorem Weights.gap [Nonempty J] {w : J → X → ℝ} (h : Weights w) :
+    ∃ d : X × X → ℝ, Continuous d ∧ (∀ x, d (x,x) = 0) ∧
+      ∀ x y i, (⨆ k, w k x) < 2 * w i x → d (x,y) < 1 → 0 < w i y := by
+  let v (i : J) (p : X × X) := |w i p.1 - w i p.2|
+  have cv (i : J) : Continuous (v i) :=
+    (((h.cont i).comp continuous_fst).sub ((h.cont i).comp continuous_snd)).abs
+  have lv (x : X × X) : ∃ S : Finset J, ∀ᶠ y in 𝓝 x, ∀ i ∉ S, v i y = 0 := by
+    obtain ⟨S,hS⟩ := h.finite x.1
+    obtain ⟨T,hT⟩ := h.finite x.2
+    refine ⟨S ∪ T,?_⟩
+    filter_upwards [(continuous_fst.tendsto x).eventually hS,
+      (continuous_snd.tendsto x).eventually hT] with y hy hz
+    intro i hi
+    rw [Finset.mem_union,not_or] at hi
+    simp [v,hy i hi.1,hz i hi.2]
+  obtain ⟨cd,hd⟩ := finite_max v cv (fun _ _ => abs_nonneg _) lv
+  obtain ⟨cm,hm⟩ := finite_max w h.cont h.nn h.finite
+  have pos (x : X) : 0 < ⨆ i, w i x := by
+    obtain ⟨i,hi⟩ := h.covers x
+    exact hi.trans_le (hm x i)
+  refine ⟨fun p => 2 * (⨆ k, v k p) / (⨆ k, w k p.1),
+    (continuous_const.mul cd).div (cm.comp continuous_fst) (fun x => (pos x.1).ne'),?_,?_⟩
+  · intro x
+    simp [v]
+  · intro x y i hi he
+    have hh' := (div_lt_iff₀ (pos x)).mp he
+    have hv : w i x - w i y ≤ ⨆ k, v k (x,y) := (le_abs_self _).trans (hd (x,y) i)
+    linarith
+
+/-- The window has locally finite support in n, misses all n ≤ B x,
+and is positive somewhere at every x. -/
+theorem window_merge (B : X → ℝ) (cB : Continuous B) (pB : ∀ x, 0 ≤ B x)
+    (u : ℕ → J → X → ℝ) (hu : ∀ n, Weights (u n)) :
+    ∃ w : J → X → ℝ, Weights w ∧
+      ∀ i x, 0 < w i x → ∃ n : ℕ, B x < n ∧ 0 < u n i x := by
+  let t (n : ℕ) (x : X) := max 0 (min ((n : ℝ) - B x) (B x + 3 - n))
+  let v (i : J) (n : ℕ) (x : X) := t n x * u n i x
+  have cv (i n) : Continuous (v i n) := (continuous_const.max
+    ((continuous_const.sub cB).min ((cB.add continuous_const).sub continuous_const))).mul
+      ((hu n).cont i)
+  have pv (i n x) : 0 ≤ v i n x := mul_nonneg (le_max_left _ _) ((hu n).nn i x)
+  have tail' (x : X) : ∃ N : ℕ, ∀ᶠ y in 𝓝 x, ∀ n ≥ N, t n y = 0 := by
+    obtain ⟨N,hN⟩ := exists_nat_gt (B x + 3)
+    refine ⟨N,?_⟩
+    filter_upwards [((cB.add continuous_const).tendsto x).eventually (gt_mem_nhds hN)]
+      with y hy
+    intro n hn
+    have hz : B y + 3 - n ≤ 0 := sub_nonpos.mpr
+      (le_trans (show B y + 3 < N from hy).le (Nat.cast_le.mpr hn))
+    exact max_eq_left (min_le_of_right_le hz)
+  have bound (i : J) := continuous_maximum (v i) (cv i) (pv i) (by
+    intro x
+    obtain ⟨N,hN⟩ := tail' x
+    refine ⟨N,?_⟩
+    filter_upwards [hN] with y hy
+    intro n hn
+    simp [v,hy n hn])
+  refine ⟨fun i x => ⨆ n, v i n x,⟨fun i => (bound i).1,
+    fun i x => (pv i 0 x).trans ((bound i).2 x 0),?_,?_⟩,?_⟩
+  · intro x
+    obtain ⟨N,hN⟩ := tail' x
+    choose S hs using fun n => (hu n).finite x
+    refine ⟨(Finset.range N).biUnion S,?_⟩
+    filter_upwards [hN,(eventually_all_finset (Finset.range N)).mpr fun n _ => hs n]
+      with y hy hz
+    intro i hi
+    have hzero (n : ℕ) : v i n y = 0 := by
+      by_cases hn : n < N
+      · have hm := Finset.mem_range.mpr hn
+        have hn' : i ∉ S n := fun h => hi (Finset.mem_biUnion.mpr ⟨n,hm,h⟩)
+        simp [v,hz n hm i hn']
+      · simp [v,hy n (le_of_not_gt hn)]
+    simp [hzero]
+  · intro x
+    let m := ⌊B x⌋₊ + 1
+    have hl : B x < m := by simpa [m] using Nat.lt_floor_add_one (B x)
+    have hr : (m : ℝ) < B x + 3 := by
+      simp only [m,Nat.cast_add,Nat.cast_one]
+      linarith [Nat.floor_le (pB x)]
+    have ht : 0 < t m x :=
+      lt_max_of_lt_right (lt_min (sub_pos.mpr hl) (sub_pos.mpr hr))
+    obtain ⟨i,hi⟩ := (hu m).covers x
+    exact ⟨i,(mul_pos ht hi).trans_le ((bound i).2 x m)⟩
+  · intro i x hx
+    by_contra! h
+    apply (not_le_of_gt hx)
+    apply ciSup_le
+    intro n
+    by_cases hn : B x < n
+    · exact mul_nonpos_of_nonneg_of_nonpos (le_max_left _ _) (h n hn)
+    · have ht : t n x = 0 := max_eq_left (min_le_of_left_le (sub_nonpos.mpr (not_lt.mp hn)))
+      simp [v,ht]
+
+variable {Y : ℕ → Type*} [∀ n, TopologicalSpace (Y n)]
+variable {Z : ℕ → Type*} [∀ n, TopologicalSpace (Z n)]
+
+/-- A continuous ambient bound for the truncation depth at which the
+discrepancy drops below one. No boundedness of the discrepancy is needed. -/
+theorem depth_bound (i : (∀ n, Y n) → X) (hu : UOmegaEmbedded i)
+    (z : ∀ n, Y n) (d : (∀ n, Y n) × (∀ n, Y n) → ℝ) (cd : Continuous d)
+    (hd : ∀ x, d (x,x) = 0) :
+    ∃ B : X → ℝ, Continuous B ∧ (∀ x, 0 ≤ B x) ∧
+      ∀ a (n : ℕ), B (i a) < n → d (cut z (n+1) a,a) < 1 := by
+  let p (n : ℕ) (a : ∀ k, Y k) := (n : ℝ) * max 0 (2 * d (cut z (n+1) a,a) - 1)
+  have cp (n : ℕ) : Continuous (p n) :=
+    continuous_const.mul (continuous_const.max ((continuous_const.mul
+      (cd.comp ((cut_continuous z (n+1)).prodMk continuous_id))).sub continuous_const))
+  have pp (n a) : 0 ≤ p n a := mul_nonneg (Nat.cast_nonneg _) (le_max_left _ _)
+  have vp (x : ∀ n, Y n) : ∃ N : ℕ, ∀ᶠ y in 𝓝 x, ∀ n ≥ N, p n y = 0 := by
+    have hc : Tendsto (fun p : ℕ × (∀ i, Y i) => cut z p.1 p.2)
+        (atTop ×ˢ 𝓝 x) (𝓝 x) := by
+      refine tendsto_pi_nhds.mpr fun k => ?_
+      apply ((continuous_apply k).continuousAt.tendsto.comp tendsto_snd).congr'
+      filter_upwards [tendsto_fst.eventually (eventually_gt_atTop k)] with t ht
+      exact (if_pos ht).symm
+    have ht := (cd.tendsto (x,x)).comp (hc.prodMk_nhds tendsto_snd)
+    rw [hd] at ht
+    obtain ⟨pa,ha,pb,hb,h⟩ := eventually_prod_iff.mp
+      (ht.eventually (gt_mem_nhds (show (0:ℝ) < 1/2 by norm_num)))
+    obtain ⟨N,hN⟩ := eventually_atTop.mp ha
+    refine ⟨N,?_⟩
+    filter_upwards [hb] with y hy
+    intro n hn
+    have he : d (cut z (n+1) y,y) < 1/2 := h (hN (n+1) (by omega)) hy
+    have hz : 2 * d (cut z (n+1) y,y) - 1 ≤ 0 := by linarith
+    simp [p,max_eq_left hz]
+  obtain ⟨cP,hP⟩ := continuous_maximum p cp pp vp
+  obtain ⟨B,cB,hB⟩ := hu _ cP
+  refine ⟨fun x => max 0 (B x),continuous_const.max cB,fun _ => le_max_left _ _,?_⟩
+  intro a n hn
+  by_contra! hbad
+  have hle : (n : ℝ) ≤ p n a := by
+    apply le_mul_of_one_le_right (Nat.cast_nonneg _)
+    apply le_max_of_le_right
+    linarith
+  exact (not_le.mpr hn) (hle.trans ((hP a n).trans ((hB a).trans (le_max_right _ _))))
+
+theorem initial_weights (i : ∀ n, Y n → Z n)
+    (hfin : ∀ n, PEmbedded J (initialMap i n)) (z : ∀ n, Y n)
+    {u : J → (∀ n, Y n) → ℝ} (hu : Weights u) (n : ℕ) :
+    ∃ v : J → (∀ n, Z n) → ℝ, Weights v ∧
+      ∀ j a, 0 < v j (productMap i a) → 0 < u j (cut z (n+1) a) := by
+  let fill : (∀ k : Fin (n+1), Y k) → (∀ k, Y k) :=
+    fun a k => if h : k < n+1 then a ⟨k,h⟩ else z k
+  have cf : Continuous fill := by
+    refine continuous_pi fun k => ?_
+    by_cases h : k < n+1
+    · simp only [fill,dif_pos h]
+      exact continuous_apply _
+    · simp only [fill,dif_neg h]
+      exact continuous_const
+  let proj : (∀ k, Z k) → (∀ k : Fin (n+1), Z k) := fun x k => x k
+  have cp : Continuous proj := continuous_pi fun k => continuous_apply k.val
+  obtain ⟨V,⟨v,hv,sub⟩,tr⟩ := hfin n (fun j => {y | 0 < u j (fill y)})
+    ⟨_,hu.pull cf,fun _ _ h => h⟩
+  refine ⟨_,hv.pull cp,?_⟩
+  intro j a h
+  let y : ∀ k : Fin (n+1), Y k := fun k => a k
+  have hy : fill y = cut z (n+1) a := by
+    funext k
+    by_cases h : k < n+1 <;> simp [fill,y,cut,h]
+  rw [← hy]
+  exact tr j y (sub j _ h)
+
+/-- The majorant property alone suffices to pass from the finite traces
+to the whole countable product, independently of the size of the cover. -/
+theorem p_finite_to_countable [Nonempty J] (i : ∀ n, Y n → Z n)
+    (hfin : ∀ n, PEmbedded J (initialMap i n)) (z : ∀ n, Y n)
+    (hu : UOmegaEmbedded (productMap i)) : PEmbedded J (productMap i) := by
+  rintro U ⟨w,hw,sub⟩
+  obtain ⟨u,hu',hs⟩ := hw.shrink
+  obtain ⟨d,cd,hd,hgap⟩ := hw.gap
+  obtain ⟨B,cB,pB,good⟩ := depth_bound _ hu z d cd hd
+  choose v hv trace using initial_weights i hfin z hu'
+  obtain ⟨q,hq,hpos⟩ := window_merge B cB pB v hv
+  refine ⟨fun j => {x | 0 < q j x},⟨q,hq,fun _ _ h => h⟩,?_⟩
+  intro j a ha
+  obtain ⟨n,hn,hv'⟩ := hpos j _ ha
+  exact sub j a (hgap _ _ j (hs j _ (trace n j a hv')) (good a n hn))
+
+/-- Chapter 5, Question 10 (121). J can have any infinite cardinality.
+The theorem also works for a fixed nonempty finite label set. -/
+theorem question10_indexed (J : Type*) [Nonempty J] [∀ n, T35Space (Z n)]
+    (S : ∀ n, Set (Z n)) [∀ n, Nontrivial (S n)]
+    (hs : CStarEmbedded (productMap (fun n => (Subtype.val : S n → Z n))))
+    (hfin : ∀ m : ℕ, PEmbedded J (initialMap (fun n => (Subtype.val : S n → Z n)) m)) :
+    PEmbedded J (productMap (fun n => (Subtype.val : S n → Z n))) := by
+  have hu : UOmegaEmbedded (productMap (fun n => (Subtype.val : S n → Z n))) := by
+    intro f hf
+    obtain ⟨g,cg,hg⟩ := question8 S hs f hf
+    exact ⟨g,cg,fun a => (hg a).ge⟩
+  exact p_finite_to_countable _ hfin (fun n => Classical.arbitrary (S n)) hu
+
+/-- Group a locally finite cozero refinement by any assignment of its
+members to labels. The positive sets of the new functions are the unions. -/
+theorem Weights.regroup {I : Type*} [Nonempty I] {w : I → X → ℝ}
+    (hw : Weights w) (r : I → J) :
+    ∃ q : J → X → ℝ, Weights q ∧ ∀ j x, 0 < q j x → ∃ i, r i = j ∧ 0 < w i x := by
+  let v (j : J) (i : I) := if r i = j then w i else fun _ => (0 : ℝ)
+  have hc (j i) : Continuous (v j i) := by
+    unfold v
+    split
+    · exact hw.cont i
+    · exact continuous_const
+  have hn (j i x) : 0 ≤ v j i x := by
+    unfold v
+    split
+    · exact hw.nn i x
+    · exact le_rfl
+  have bm (j) := finite_max (v j) (hc j) (hn j) (by
+    intro x
+    obtain ⟨S,hS⟩ := hw.finite x
+    refine ⟨S,?_⟩
+    filter_upwards [hS] with y hy
+    intro i hi
+    by_cases h : r i = j <;> simp [v,h,hy i hi])
+  refine ⟨fun j x => ⨆ i, v j i x,⟨fun j => (bm j).1,?_,?_,?_⟩,?_⟩
+  · intro j x
+    let i := Classical.arbitrary I
+    exact (hn j i x).trans ((bm j).2 x i)
+  · intro x
+    obtain ⟨S,hS⟩ := hw.finite x
+    refine ⟨S.image r,?_⟩
+    filter_upwards [hS] with y hy
+    intro j hj
+    have hz (i : I) : v j i y = 0 := by
+      by_cases h : r i = j
+      · have hi : i ∉ S := fun hi => hj (Finset.mem_image.mpr ⟨i,hi,h⟩)
+        simp [v,h,hy i hi]
+      · simp [v,h]
+    simp [hz]
+  · intro x
+    obtain ⟨i,hi⟩ := hw.covers x
+    exact ⟨r i,lt_of_lt_of_le (by simpa [v] using hi : 0 < v (r i) i x) ((bm (r i)).2 x i)⟩
+  · intro j x hx
+    by_contra! h
+    apply (not_le_of_gt hx)
+    apply ciSup_le
+    intro i
+    by_cases he : r i = j
+    · simpa [v,he] using h i he
+    · simp [v,he]
+
+universe v
+
+/-- The trace definition for cardinal bound |Γ|. The ambient refinement
+can use a different label set I of any cardinality in the universe. -/
+def PBound (Γ : Type v) (e : A → X) : Prop :=
+  ∀ (L : Type v) [Nonempty L], Nonempty (L ↪ Γ) →
+    ∀ U : L → Set A, (∀ l, IsOpen (U l)) → NormalCover U →
+      ∃ (I : Type v) (_ : Nonempty I) (V : I → Set X), (∀ i, IsOpen (V i)) ∧
+        NormalCover V ∧ ∀ i, ∃ l, ∀ a, e a ∈ V i → a ∈ U l
+
+theorem pBound_iff (Γ : Type v) (e : A → X) :
+    PBound Γ e ↔ ∀ (L : Type v) [Nonempty L], Nonempty (L ↪ Γ) → PEmbedded L e := by
+  constructor
+  · intro h L _ hL U hu
+    obtain ⟨w,hw,sub⟩ := hu
+    let W (l : L) := {a | 0 < w l a}
+    have ho (l : L) : IsOpen (W l) := isOpen_lt continuous_const (hw.cont l)
+    obtain ⟨I,hI,V,_,⟨v,hv,sv⟩,trace⟩ := h L hL W ho ⟨w,hw,fun _ _ h => h⟩
+    choose r hr using trace
+    obtain ⟨q,hq,hpos⟩ := hv.regroup r
+    refine ⟨fun l => {x | 0 < q l x},⟨q,hq,fun _ _ h => h⟩,?_⟩
+    intro l a ha
+    obtain ⟨i,rfl,hi⟩ := hpos l _ ha
+    exact sub _ _ (hr i a (sv i _ hi))
+  · intro h L hL hsize U _ hu
+    obtain ⟨V,⟨v,hv,sv⟩,trace⟩ := h L hsize U hu
+    exact ⟨L,hL,fun i => {x | 0 < v i x},fun i => isOpen_lt continuous_const (hv.cont i),
+      ⟨v,hv,fun _ _ h => h⟩,fun i => ⟨i,fun a ha => trace i a (sv i _ ha)⟩⟩
+
+/-- Question 10 with a cardinal bound on the source cover only. -/
+theorem question10 (Γ : Type v) [∀ n, T35Space (Z n)]
+    (S : ∀ n, Set (Z n)) [∀ n, Nontrivial (S n)]
+    (hs : CStarEmbedded (productMap (fun n => (Subtype.val : S n → Z n))))
+    (hfin : ∀ m : ℕ, PBound Γ (initialMap (fun n => (Subtype.val : S n → Z n)) m)) :
+    PBound Γ (productMap (fun n => (Subtype.val : S n → Z n))) := by
+  rw [pBound_iff]
+  intro L _ hl
+  exact question10_indexed L S hs (fun m => (pBound_iff _ _).mp (hfin m) L hl)
+end Covers
 end TopologyII.Extensions
 
 #print axioms TopologyII.Extensions.c_iff
@@ -644,3 +1012,6 @@ end TopologyII.Extensions
 #print axioms TopologyII.Extensions.product_extension_tychonoff
 #print axioms TopologyII.Extensions.question8
 #print axioms TopologyII.Extensions.question9
+#print axioms TopologyII.Extensions.p_finite_to_countable
+#print axioms TopologyII.Extensions.pBound_iff
+#print axioms TopologyII.Extensions.question10

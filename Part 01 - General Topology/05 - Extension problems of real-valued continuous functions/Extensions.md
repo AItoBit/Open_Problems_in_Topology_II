@@ -2,7 +2,7 @@
 
 Haruto Ohta and Kaori Yamazaki, *Open Problems in Topology II*, Chapter 5, pp. 35–45 (2007). The main targets below are on pp. 37–39. Numbers in parentheses are the book’s margin numbers.
 
-**Questions 8 and 9 have affirmative proofs in [Extensions.lean](Extensions.lean).** Question 10 then follows mathematically from the reduction on pp. 38–39. That final reduction has not been formalized here. This account makes no claim of historical priority.
+**Questions 8, 9 and 10 have affirmative proofs in [Extensions.lean](Extensions.lean).** Question 10 uses a direct construction of a locally finite cozero refinement. This account makes no claim of historical priority.
 
 ## Statements and scope
 
@@ -16,8 +16,9 @@ Let $A=\prod_{n\in\mathbb N} A_n$ and $X=\prod_{n\in\mathbb N} X_n$ have the pro
 | `UOmegaEmbedded` | Every continuous real function on the domain has a continuous real majorant on the ambient space. |
 | `question8` | If the $X_n$ are Tychonoff and each $A_n$ has at least two points, $C^*$-embedding implies $C$-embedding. Lean uses `T35Space` and `Nontrivial`. |
 | `question9` | If all $A_n$ are nonempty, every finite initial product is $C$-embedded, and $A$ is $U^\omega$-embedded, then $A$ is $C$-embedded. The initial products use `Fin (m+1)`, covering coordinates $0$ through $m$. |
+| `question10` | For finite products with the indicated normal-cover extension property, the full product inherits it under the hypotheses of Question 8. |
 
-Neither proof needs the chapter’s closedness assumption. Question 9 also needs no separation axiom. Both results therefore apply under the original hypotheses.
+None of these proofs needs the chapter’s closedness assumption. Question 9 also needs no separation axiom. All three results therefore apply under the original hypotheses.
 
 ## Question 8 (119) · Bounding arbitrary functions using four bounded functions
 
@@ -80,16 +81,28 @@ Define $w_n(x)=\max(0,\min(1,n-B(x),B(x)+4-n))$. For each $x$ these weights vani
 
 Take such approximants $u_n$ with errors $2^{-n}$. Clip each difference $u_{n+1}-u_n$ to $[-2^{1-n},2^{1-n}]$. Clipping leaves its values on $A$ unchanged. Adding the clipped differences to $u_0$ gives a uniformly convergent series on $X$ which telescopes to $f$ on $A$. Finally write a general function as $(f+|f|)-|f|$. This proves `question9`.
 
-## Question 10 (121) · Consequence using the chapter’s reduction
+## Question 10 (121) · Affirmative for every infinite cardinal
 
-By Question 8 the full product is $C$-embedded. The remaining hypotheses are exactly the finite initial $P^\gamma$-embeddings used on pp. 38–39. Here are the steps of that argument, using the refinement and cozero extension theorems cited there as [22, Proposition 4.2] and [46, Theorem 1.3].
+[Theorem `question10`](Extensions.lean#L999) proves that the countable product is $P^\gamma$-embedded. The only use of $C^*$-embedding is to get the majorant property from Question 8. The more general [`p_finite_to_countable`](Extensions.lean#L892) starts directly with majorants.
 
-1. Start with a normal cover of $A$ of cardinality at most $\gamma$. Pass to a uniformly locally finite cozero refinement as in the chapter. For each member $U$ extend a defining real function to obtain a cozero set $G_U$ in $X$ with trace $U$.
-2. Pull the cover back to each finite initial product by filling the remaining entries with $z$. Its cozero sets extend to a locally finite cozero cover $H_{n,U}$ of the corresponding ambient finite product by the finite $P^\gamma$ hypothesis and the cited theorem.
-3. Intersect the inverse images of $H_{n,U}$ under the finite projections with $G_U$. The resulting countable union of locally finite cozero families covers $A$, since the truncations of any $a$ eventually belong to any fixed open $U$ containing $a$. Its union $H$ is cozero.
-4. Choose $h$ continuous with $H=\{h\ne0\}$. Extend $1/h$ from $A$ to a continuous $k$ on $X$. Adjoin $\{x:h(x)k(x)\ne1\}$, which covers $X\setminus H$ and misses $A$. The resulting normal cover has trace refining the original cover.
+### Cover convention
 
-The reduction uses external topology results and has no corresponding Lean declaration in this file.
+We use the [numerable formulation of a normal open cover](https://ncatlab.org/nlab/show/numerable%2Bopen%2Bcover). In `NormalCover`, a family $(U_i)$ has a locally finite cozero refinement given by continuous nonnegative weights $w_i$. At each point some weight is positive, and $\{w_i>0\}\subseteq U_i$. Dividing the weights by their positive locally finite sum gives a partition of unity. Conversely the positive sets of a subordinate locally finite partition give such a refinement. If closed supports are desired, first replace each weight by $\max(0,2w_i-\max_j w_j)$. Its closed support lies where $w_i$ is positive, and the new weights still cover.
+
+This agrees with the chapter’s use of normality. Page 38 takes a uniformly locally finite cozero refinement of a normal cover, and page 39 uses normality of a σ-locally finite cozero cover. A cover coarser than a normal cover is normal. The proof only asks for trace refinement, so the weights themselves need not extend.
+
+The predicate `PBound Γ` takes $\gamma=|\Gamma|$. Only the source index type must inject into $\Gamma$. The refining open cover on the ambient product may have any index type in the same universe. [`pBound_iff`](Extensions.lean#L979) proves that one can match labels by grouping the refining functions using a locally finite maximum. Empty members and repeated labels are allowed. Nonempty label types suffice because the subspaces in the question are nonempty.
+
+### Proof
+
+Let $U$ be the original normal cover and choose weights $w_i$ as above. Write $M(a)=\max_i w_i(a)>0$. For fixed base point $z$ let $T_n a$ retain the first $n+1$ coordinates of $a$ and fill the rest from $z$.
+
+1. Shrink the cover to $2w_i>M$. For each $n$, pull this cover back to the finite initial product by filling the tail. Apply the finite $P^\gamma$ hypothesis and pull the refining weights back along the projection to get $v_{ni}$ on the ambient product. If $v_{ni}(a)>0$ on the subspace then $2w_i(T_n a)>M(T_n a)$. See [`initial_weights`](Extensions.lean#L863).
+2. The function $d(b,a)=2\max_i |w_i(b)-w_i(a)|/M(b)$ is continuous by local finiteness. When $2w_i(b)>M(b)$ and $d(b,a)<1$, we have $a\in U_i$. This is [`Weights.gap`](Extensions.lean#L726).
+3. The functions $p_n(a)=n\max(0,2d(T_n a,a)-1)$ vanish locally for all sufficiently large $n$. Indeed $T_n y\to a$ jointly as $n\to\infty$ and $y\to a$. By [`depth_bound`](Extensions.lean#L824), the continuous supremum of the $p_n$ has a continuous nonnegative majorant $B$ on the ambient product. If $n>B(a)$, then $d(T_n a,a)<1$, since otherwise $p_n(a)\ge n$.
+4. Multiply each row by a continuous weight positive precisely when $B(x)<n<B(x)+3$. Take the maximum over $n$ at each label $i$. Near each $x$ only finitely many rows can contribute. Each row is locally finite, and at least one row has positive multiplier at $x$. Thus the resulting positive sets form a normal open cover. By steps 1–3 its trace refines $U$. The formal combination is [`window_merge`](Extensions.lean#L757).
+
+The Lean proof uses the cozero formulation as its definition. The explanation relating it to normalized partitions above is mathematical context. No theorem about extending cozero families is assumed.
 
 ## Remaining questions
 
@@ -104,7 +117,7 @@ The entries below describe the extent of this work. Unresolved here does not ass
 | 7 | 117–118 | Both directions for stratifiable factors remain unresolved here. The file verifies the general identity $C=C^*+U^\omega$. |
 | 8 | 119 | Affirmative, Lean checked. |
 | 9 | 120 | Affirmative, Lean checked. |
-| 10 | 121 | Affirmative via the chapter’s reduction above. Only the Question 8 input is Lean checked. |
+| 10 | 121 | Affirmative in Lean via the majorant and finite-product cover hypotheses. |
 | 11–12 | 122–123 | The testing classes for M-embedding and point-finite partition extension are unresolved here. |
 | 13 | 124 | No internal characterization of spaces with the stated closed-set product property here. |
 | 14–16 | 125–127 | The closed-image, countable union of locally compact closed pieces, and paracompact $\sigma$-space cases of $\pi$-embedding remain unresolved here. |
@@ -119,4 +132,4 @@ The entries below describe the extent of this work. Unresolved here does not ass
 - [On C-embedded subspaces of the Sorgenfrey plane](https://www.polipapers.upv.es/index.php/AGT/article/view/3161), concerning Question 2 for subsets of the antidiagonal.
 - H. Ohta and K. Yamazaki, [Extension of point-finite partitions of unity](https://www.impan.pl/en/publishing-house/journals-and-series/fundamenta-mathematicae/en/publishing-house/journals-and-series/fundamenta-mathematicae/all/191/3/88868/extension-of-point-finite-partitions-of-unity), *Fundamenta Mathematicae* **191** (2006), 187–199.
 
-Lean 4.24.0 with Mathlib revision `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` checked `lean Extensions.lean` with the Mathlib search path set. Each of the five axiom reports at the end lists only `propext`, `Classical.choice`, and `Quot.sound`.
+Lean 4.24.0 with Mathlib revision `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` checked `lean Extensions.lean` with the Mathlib search path set. Each of the eight axiom reports at the end lists only `propext`, `Classical.choice`, and `Quot.sound`.
