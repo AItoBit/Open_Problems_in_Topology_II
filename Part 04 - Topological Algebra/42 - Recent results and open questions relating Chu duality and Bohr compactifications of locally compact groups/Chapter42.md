@@ -2,11 +2,11 @@
 
 J. Galindo, S. Hernández and T.-S. Wu, *Open Problems in Topology II* (2007), pp. 407–422.
 
-## Question 12 · A criterion for arbitrary products
+## Question 12 (976) · A criterion for arbitrary products
 
 Let $G=\prod_{i\in I}F_i$ with finite discrete factors and put $N=\bigoplus_{i\in I}F_i$, the subgroup of elements supported on finitely many coordinates. Then $b(G_d)\cong G$ as topological groups **if and only if** $G/N$ is minimally almost periodic, meaning that all its homomorphisms into compact Hausdorff groups are trivial.
 
-This is a quotient criterion. It does not give a procedure for reading the answer from a list of finite groups. Compare [Hart and Kunen, *Bohr Compactifications of Non-Abelian Groups*, §4, Lemma 4.5](https://topology.nipissingu.ca/tp/reprints/v26/tp26211.pdf#page=19) for countable products and [Yang, §8](https://archive.ymsc.tsinghua.edu.cn/pacm_download/637/12266-ultraprod.pdf#page=26) for work on the quotient condition.
+This is a quotient criterion. It does not give a procedure for reading the answer from a list of finite groups. Compare [Hart and Kunen, *Bohr Compactifications of Non-Abelian Groups*, §4, Lemma 4.5](https://www.uwosh.edu/faculty_staff/hartj/gpbohr.pdf) for countable products and [Yang, §8](https://archive.ymsc.tsinghua.edu.cn/pacm_download/637/12266-ultraprod.pdf#page=26) for work on the quotient condition.
 
 ### The Lean theorem
 
@@ -15,21 +15,31 @@ This is a quotient criterion. It does not give a procedure for reading the answe
 1. Every homomorphism $G\to K$ trivial on $N$ is trivial on $G$.
 2. Every abstract homomorphism $G\to K$ is continuous in the product topology.
 
-For finite factors, $G$ is compact. Quantifying (2) over $K$ gives precisely the universal property of the identity $G_d\to G$ as a Bohr compactification. The universal-property translation and the further argument about isomorphisms below are paper arguments.
+For finite factors, $G$ is compact. Quantifying (2) over $K$ gives precisely the universal property of the identity $G_d\to G$ as a Bohr compactification. The formal proof also treats an arbitrary isomorphism below.
 
 To prove the equivalence, (2) implies (1) by density of $N$. Conversely, let $f:G\to K$ be an abstract homomorphism and $P_B$ the coordinate projection followed by filling with identities outside $B$. Suppose a net $B_j$ eventually omits each index. Along each finer ultrafilter, $fP_{B_j}$ converges pointwise by compactness. Its limit is a homomorphism, trivial on $N$ and hence trivial on $G$. Consequently $f(P_{B_j}x)\to 1$ for every $x$. Applying this to complements of growing finite sets proves $f(P_S x)\to f(x)$ as finite $S$ increase.
 
 For a closed neighborhood $V$ of $1$, some finite $S$ must satisfy $f(P_Bx)\in V$ for every finite $B$ disjoint from $S$ and every $x$. Otherwise choose pairwise disjoint bad blocks recursively and combine their witnesses into a single element, contradicting the previous convergence. Now $f(x)\in V$ whenever $x$ is trivial on $S$, by the finite approximations and closedness. This proves continuity.
 
-The second checked result, `repeated_quotient`, constructs a discontinuous homomorphism when infinitely many factors share a nontrivial finite quotient. Restrict to those factors, take an ultrafilter limit of the coordinate epimorphisms and pull back to the full product. The limit kills finite support but takes a lift of a nonidentity constant to that constant. Both Lean proofs use only `propext`, `Classical.choice` and `Quot.sound`.
+### Why an arbitrary isomorphism suffices
 
-### Isomorphism without specifying the compactification map
+The point of [`question12`](Chapter42.lean#L397) is that the isomorphism need have no prescribed action on the dense image. Write $b:G_d\to B$ for the Bohr map, choose an isomorphism $e:B\to G$ of topological groups and put $j=e\circ b$. We must recover continuity for the original product topology on the source.
 
-Suppose only that $b(G_d)$ is topologically group-isomorphic to $G$. Then for every finite target $H$ the number of abstract homomorphisms $G\to H$ equals the number of continuous ones, by the Bohr universal property.
+Fix a finite discrete group $H$. Call a coordinate *active* if some homomorphism $p_i:F_i\to H$ has a value $p_i(y_i)\ne 1$. Let $J$ be the set of active coordinates. Every abstract $f:G\to H$ has the form $g\circ j$ for a continuous $g:G\to H$, by extending $f$ to $B$ and composing with $e^{-1}$.
 
-No fixed finite simple group $S$ can be a quotient of infinitely many factors. Indeed the preceding equality also holds for **surjections**, since dense image in a finite discrete group is surjective. Let $J$ be the set of factors surjecting onto $S$ and suppose $|J|=\kappa$ is infinite. A continuous surjection depends on finitely many coordinates. The image of each coordinate is normal in $S$, so every contributing coordinate belongs to $J$. There are at most $\kappa$ such maps. Yet each ultrafilter on $J$ gives an abstract surjection by taking the limit along fixed coordinate epimorphisms. Different ultrafilters are separated by lifting two-valued functions taking values $1$ and some $s\ne 1$. There are at least $2^\kappa$ ultrafilters. For instance identify $J$ with the finite partial binary assignments on $\kappa$ and for each total assignment extend the filter of its finite requirements. This contradicts Cantor's theorem.
+1. **Count the continuous maps.** The restrictions of a continuous homomorphism to the individual factors determine it by density of $N$. Only finitely many restrictions are nontrivial. Otherwise, elements supported on individual offending factors would converge to the identity along the cofinite filter while their images avoid the identity. If $J$ is infinite, a finite subset of $J$ and a natural number specifying a finite table therefore encode each continuous homomorphism. The number of codes is at most $|J|$. See [`continuous_codes`](Chapter42.lean#L286).
+2. **Encode subsets in abstract maps.** For infinite $J$, fix a bijection $d$ from pairs of finite subsets of $J$ to $J$. Choose an ultrafilter on the finite subsets containing every tail under inclusion. Given $A\subseteq J$, take the ultralimit of $x\mapsto p_i(x_i)$ at the indices $i=d(S,S\cap A)$ as $S$ varies. This is a homomorphism by continuity of multiplication. To read the bit at $k\in J$, use an element whose $i$th coordinate is $y_i$ if $k$ lies in the second component of $d^{-1}(i)$ and is the identity otherwise. Set inactive coordinates to the identity. Eventually $k\in S$, so the ultralimit differs from the identity exactly when $k\in A$. See [`abstract_codes`](Chapter42.lean#L314).
+3. **Apply Cantor’s theorem.** Choosing a continuous lift $g$ for each $f$ would inject the power set of $J$ into $J$ if $J$ were infinite. Hence $J$ is finite. There are now only finitely many continuous maps, and the lift gives an injection of all abstract homomorphisms into that finite set. Every abstract homomorphism into $H$ is therefore continuous. This is [`finite_target`](Chapter42.lean#L362).
 
-For each finite $H$, only finitely many factors can therefore have nontrivial maps to $H$. Otherwise a common nontrivial image subgroup would recur infinitely often and a simple quotient of that subgroup would contradict the preceding paragraph. Hence the set of continuous homomorphisms $G\to H$ is finite and, by equality of cardinalities, contains every abstract one. Compose the Bohr map with the alleged isomorphism to $G$. Every coordinate is then continuous for the original topology. This composite has compact dense image and is injective because the original finite projections separate points. It is a homeomorphism. Thus the original identity map also realizes the Bohr compactification, as required.
+Apply the conclusion to all projections of $j$. Continuity of $j$ implies continuity of $b=e^{-1}\circ j$. The extension property then proves continuity of every homomorphism into a compact Hausdorff group, giving the quotient criterion.
+
+Conversely, the criterion makes $b$ continuous on the compact product. Extend the identity $G_d\to G$ to a continuous homomorphism $r:B\to G$. Then $rb$ is the identity, and $br$ is the identity by density and Hausdorffness. This supplies the required isomorphism.
+
+### Exact formal scope
+
+The definition `IsBohr` uses dense range and existence of continuous extensions from the discrete source. These conditions imply uniqueness by Hausdorffness. The Lean theorem quantifies over groups in `Type`. `QuotientTest` represents maps out of $G/N$ by maps on $G$ killing every finite-support element. [`exists_bohr_map_iff`](Chapter42.lean#L437) gives the equivalent formulation with no prior choice of $B$ or $b$.
+
+The proof also gives a way to rule out families of factors. For each fixed finite $H$, only finitely many factors can have a nontrivial homomorphism to $H$ ([`finite_active`](Chapter42.lean#L449)). Thus infinitely many factors sharing a nontrivial finite quotient are an obstruction even when the remaining factors are arbitrary. The separate theorem `repeated_quotient` directly constructs a discontinuous homomorphism when every factor of an infinite family surjects onto the same nontrivial finite group.
 
 ## Question ledger
 
@@ -48,7 +58,7 @@ For Questions 13–17, Sidon means interpolation on the Eberlein compactificatio
 | 9 | 972–973 | For finitely generated groups, (a) follows from Thom. General (a) and the representation decomposition in (b) are not proved here. |
 | 10 | 974 | **Yes** by [Thom, Proposition 3.1](https://doi.org/10.4153/CMB-2011-155-3). |
 | 11 | 975 | A MAP group with such a nontrivial convergent sequence cannot respect compactness if discrete. Its range together with its limit is infinite Bohr compact. No full classification here. |
-| 12 | 976 | Necessary and sufficient reduced-product condition above. |
+| 12 | 976 | Necessary and sufficient reduced-product condition verified in Lean, including arbitrary isomorphisms. |
 | 13 | 977 | Nontrivial Eberlein-Cauchy sequences and weak Sidon subsets. No general answer here. The two questions have opposite polarity. |
 | 14 | 978 | Infinite subsets of the rank-two free group. The Bohr result in 10 does not resolve Eberlein interpolation. |
 | 15 | 979 | Amenable groups. The chapter covers solvable groups. No general deduction here. |
