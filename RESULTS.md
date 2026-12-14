@@ -2,7 +2,7 @@
 
 [Book index](README.md) · [Verification instructions](VERIFICATION.md)
 
-This collection has **68 checked Lean files in 67 chapters**. The table highlights one or more results per chapter. The linked notes explain their hypotheses, cite earlier work and record unanswered questions. A row is not a claim that the chapter is solved.
+This collection has **71 checked Lean files in 70 chapters**. The table highlights one or more results per chapter. The linked notes explain their hypotheses, cite earlier work and record unanswered questions. A row is not a claim that the chapter is solved.
 
 **How to read the table**
 
@@ -22,7 +22,9 @@ This collection has **68 checked Lean files in 67 chapters**. The table highligh
 | [38](Part%2004%20-%20Topological%20Algebra/38%20-%20Problems%20about%20the%20uniform%20structures%20of%20topological%20groups/Chapter38.lean) | 6(b) | A bounded Hausdorff group can fail functional balance. |
 | [41](Part%2004%20-%20Topological%20Algebra/41%20-%20Selected%20topics%20from%20the%20structure%20theory%20of%20topological%20groups/Chapter41.lean) | 44 and 45 | Counterexamples to simultaneous closure realization and potential density. |
 | [55](Part%2007%20-%20Functional%20Analysis/55%20-%20Twenty%20questions%20on%20metacompactness%20in%20function%20spaces/Chapter55.lean) | 19 | A dense metacompact subspace exists in Cₚ(ω₁ + 1). |
+| [58](Part%2008%20-%20Dimension%20Theory/58%20-%20Questions%20on%20weakly%20infinite-dimensional%20spaces/Chapter58.lean) | 9 | The weak m-C property passes to all subspaces when it holds on every Gδ subspace. |
 | [68](Part%2009%20-%20Invited%20Problems/68%20-%20Some%20problems%20on%20generalized%20metrizable%20spaces/Chapter68.lean) | 5 | The countable power of ℝ rules out the proposed representation. |
+| [69](Part%2009%20-%20Invited%20Problems/69%20-%20Problems%20from%20the%20Madrid%20Department%20of%20Geometry%20and%20Topology/Chapter69.lean) | 12 | A nondiscrete abelian group can gain continuous characters under every strict refinement of its group topology. |
 
 ## Part 01 · General Topology
 
@@ -120,6 +122,7 @@ This collection has **68 checked Lean files in 67 chapters**. The table highligh
 |---|---|---|
 | [56 · Open problems in infinite-dimensional topology](Part%2008%20-%20Dimension%20Theory/56%20-%20Open%20problems%20in%20infinite-dimensional%20topology/Chapter56.md) | Q9.3 gives a Gδ upper bound. Q9.14 has a two-point counterexample under the printed definition. | [Chapter56](Part%2008%20-%20Dimension%20Theory/56%20-%20Open%20problems%20in%20infinite-dimensional%20topology/Chapter56.lean) |
 | [57 · Classical dimension theory](Part%2008%20-%20Dimension%20Theory/57%20-%20Classical%20dimension%20theory/Chapter57.md) | Q22 under a C-space hypothesis on a factor and the compact two-cover test. | [Chapter57](Part%2008%20-%20Dimension%20Theory/57%20-%20Classical%20dimension%20theory/Chapter57.lean) |
+| [58 · Questions on weakly infinite-dimensional spaces](Part%2008%20-%20Dimension%20Theory/58%20-%20Questions%20on%20weakly%20infinite-dimensional%20spaces/Chapter58.md) | Q9 gives a hereditary weak m-C result by extending closed systems to a Gδ superspace. | [Chapter58](Part%2008%20-%20Dimension%20Theory/58%20-%20Questions%20on%20weakly%20infinite-dimensional%20spaces/Chapter58.lean) |
 | [59 · Some problems in the dimension theory of compacta](Part%2008%20-%20Dimension%20Theory/59%20-%20Some%20problems%20in%20the%20dimension%20theory%20of%20compacta/Chapter59.md) | Q5 handles countable closed covers. Q7, Q10 and Q17 have finite-support cases. | [Chapter59](Part%2008%20-%20Dimension%20Theory/59%20-%20Some%20problems%20in%20the%20dimension%20theory%20of%20compacta/Chapter59.lean) |
 
 ## Part 09 · Invited Problems
@@ -133,5 +136,7 @@ This collection has **68 checked Lean files in 67 chapters**. The table highligh
 | [64 · The lattice of quasi-uniformities](Part%2009%20-%20Invited%20Problems/64%20-%20The%20lattice%20of%20quasi-uniformities/Chapter64.md) | Q3 gives an ultrafilter criterion. Q1 has exactly two extensions in the Ramsey case. | [Chapter64](Part%2009%20-%20Invited%20Problems/64%20-%20The%20lattice%20of%20quasi-uniformities/Chapter64.lean) |
 | [65 · Topology in North Bay - some problems in continuum theory, dimension theory and selections](Part%2009%20-%20Invited%20Problems/65%20-%20Topology%20in%20North%20Bay%20-%20some%20problems%20in%20continuum%20theory%2C%20dimension%20theory%20and%20selections/Chapter65.md) | P3.1–3.4 and a selection implication for Lindelöf bases with a clopen basis. | [Chapter65](Part%2009%20-%20Invited%20Problems/65%20-%20Topology%20in%20North%20Bay%20-%20some%20problems%20in%20continuum%20theory%2C%20dimension%20theory%20and%20selections/Chapter65.lean) |
 | [66 · Moscow questions on topological algebra](Part%2009%20-%20Invited%20Problems/66%20-%20Moscow%20questions%20on%20topological%20algebra/Chapter66.md) | Q2.2, Q2.6 and Q2.7 via the universal property of a free topological group. | [Chapter66](Part%2009%20-%20Invited%20Problems/66%20-%20Moscow%20questions%20on%20topological%20algebra/Chapter66.lean) |
+| [67 · Some problems from George Mason University](Part%2009%20-%20Invited%20Problems/67%20-%20Some%20problems%20from%20George%20Mason%20University/Chapter67.md) | Q7 gives an obstruction to inverse compactness using independent closed sets. | [Chapter67](Part%2009%20-%20Invited%20Problems/67%20-%20Some%20problems%20from%20George%20Mason%20University/Chapter67.lean) |
 | [68 · Some problems on generalized metrizable spaces](Part%2009%20-%20Invited%20Problems/68%20-%20Some%20problems%20on%20generalized%20metrizable%20spaces/Chapter68.md) | Q3 gives a characterization by convergent sequences. Q5 fails for the countable power of ℝ. | [Chapter68](Part%2009%20-%20Invited%20Problems/68%20-%20Some%20problems%20on%20generalized%20metrizable%20spaces/Chapter68.lean) |
+| [69 · Problems from the Madrid Department of Geometry and Topology](Part%2009%20-%20Invited%20Problems/69%20-%20Problems%20from%20the%20Madrid%20Department%20of%20Geometry%20and%20Topology/Chapter69.md) | P12 has a Boolean group counterexample. P13 characterizes the ball-cover property. | [Chapter69](Part%2009%20-%20Invited%20Problems/69%20-%20Problems%20from%20the%20Madrid%20Department%20of%20Geometry%20and%20Topology/Chapter69.lean) |
 | [70 · Cardinal sequences and universal spaces](Part%2009%20-%20Invited%20Problems/70%20-%20Cardinal%20sequences%20and%20universal%20spaces/Chapter70.md) | P6 for length two and counterexamples to the successor clause in P1–2 as printed. | [Chapter70](Part%2009%20-%20Invited%20Problems/70%20-%20Cardinal%20sequences%20and%20universal%20spaces/Chapter70.lean) |

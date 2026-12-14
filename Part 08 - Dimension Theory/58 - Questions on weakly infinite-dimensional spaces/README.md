@@ -19,3 +19,9 @@
 | 644 | 1375–1376 |
 
 [← Chapter 57](../57%20-%20Classical%20dimension%20theory/) · [Chapter 59 →](../59%20-%20Some%20problems%20in%20the%20dimension%20theory%20of%20compacta/)
+
+## Lean 4
+
+- [Chapter58.lean](Chapter58.lean) · [Proofs and scope](Chapter58.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

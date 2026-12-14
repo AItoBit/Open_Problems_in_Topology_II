@@ -10,7 +10,7 @@ The book numbers problems **1–1615** in the margins. These numbers can differ 
 
 [**Browse the proofs and their scope**](RESULTS.md) · [Reproduce the checks](VERIFICATION.md)
 
-There are 68 checked Lean files across 67 chapters. The collection includes complete answers to selected questions, special cases, and reductions. Each proof note explains which steps are formalized and what remains unresolved. The book as a whole is only partially formalized.
+There are 71 checked Lean files across 70 chapters. The collection includes complete answers to selected questions, special cases, and reductions. Each proof note explains which steps are formalized and what remains unresolved. The book as a whole is only partially formalized.
 
 ## Parts
 

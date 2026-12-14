@@ -35,9 +35,13 @@ There are $\kappa$ nodes and $\kappa^{\aleph_0}$ branches. The whole space has a
 
 On p. 744 the displayed definition uses both $\kappa$ and $\lambda$. Identify these letters. It requires the indices of minimum width to be successor-closed. For a sequence of length two beginning with $\kappa$ this forces the other term to be $\kappa$. Lean checks this obstruction through **SuccClosedTwo**, without encoding the remaining conditions that cannot fix a failed necessary condition.
 
-For $\kappa=\aleph_0$ the full tree has sequence $\langle\aleph_0,\mathfrak c\rangle$ and $\mathfrak c>\aleph_0$. Under GCH the second width is $\aleph_1$. This agrees with the separate countable-width theorem on p. 743. If the countable case of the comparison class is defined separately without successor closure, this particular obstruction disappears.
+For $\kappa=\aleph_0$ the full tree has sequence $\langle\aleph_0,\mathfrak c\rangle$ and $\mathfrak c>\aleph_0$. Under GCH the second width is $\aleph_1$. This agrees with the separate countable-width theorem on p. 743. [Martínez and Soukup, p. 3](https://arxiv.org/pdf/0712.0584#page=3) explicitly define $D_\omega$ separately without successor closure. The countable obstruction disappears under that convention.
 
 The issue persists for the literal quantifier **every cardinal** even after exempting $\aleph_0$. Take $\kappa=\aleph_\omega$. By König's theorem $\kappa^{\aleph_0}>\kappa$ since $\operatorname{cf}(\kappa)=\aleph_0$. Under GCH, $\kappa^{\aleph_0}\le (2^\kappa)^{\aleph_0}=2^\kappa=\kappa^+$. The tree gives a sequence outside the displayed class. The formal theorem is general in an infinite alphabet of countable cofinality. The specialization to $\aleph_\omega$ and the GCH calculation are the mathematical explanation.
+
+## Further universal cases by level bounds
+
+Here is a paper consequence of the [successor and limit bounds in Chapter 11](../../Part%2002%20-%20Set-theoretic%20Topology/11%20-%20Thin-tall%20spaces%20and%20cardinal%20sequences/ThinTall.md). Suppose $\kappa$ is uncountable, $\kappa^{<\kappa}=\kappa$, and $0<\delta\le\kappa$. If $\mathcal C_\kappa(\delta)$ is nonempty then **every witness is universal**. Indeed, proceed by induction below $\delta$. The initial width is $\kappa$. Each successor width is bounded by the previous width to the countable power. At a nonzero limit $\beta<\delta$ the width is bounded by the product of the preceding widths along a cofinal set of size $\operatorname{cf}(\beta)<\kappa$. Both upper bounds are $\kappa$, and membership in the class supplies the lower bound. Thus the class contains just the constant sequence and the whole witness is its required open subspace. The same proof works for all countable lengths assuming only $\kappa^{\aleph_0}=\kappa$.
 
 ## Questions 1–7
 

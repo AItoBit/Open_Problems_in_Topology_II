@@ -16,3 +16,9 @@
 | 730 | 1580–1581 |
 
 [← Chapter 66](../66%20-%20Moscow%20questions%20on%20topological%20algebra/) · [Chapter 68 →](../68%20-%20Some%20problems%20on%20generalized%20metrizable%20spaces/)
+
+## Lean 4
+
+- [Chapter67.lean](Chapter67.lean) · [Proofs and scope](Chapter67.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

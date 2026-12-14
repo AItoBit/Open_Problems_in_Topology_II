@@ -17,3 +17,9 @@
 | 741 | 1608 |
 
 [← Chapter 68](../68%20-%20Some%20problems%20on%20generalized%20metrizable%20spaces/) · [Chapter 70 →](../70%20-%20Cardinal%20sequences%20and%20universal%20spaces/)
+
+## Lean 4
+
+- [Chapter69.lean](Chapter69.lean) · [Proofs and scope](Chapter69.md)
+
+[Build instructions and verification](../../VERIFICATION.md)
