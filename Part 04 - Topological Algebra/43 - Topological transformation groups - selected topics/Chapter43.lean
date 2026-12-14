@@ -2,9 +2,12 @@ import Mathlib.Topology.Algebra.Module.WeakDual
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.Normed.Module.Dual
 
 /-!
-# Chapter 43, Question 2.5. Two obstructions to the proposed compactification
+# Chapter 43, Question 2.5. The weak ball and the maximal equivariant compactification
 -/
 noncomputable section
 namespace TopologyII.Chapter43
@@ -156,9 +159,320 @@ theorem question2_5_not_maximal {G : Type*} [TopologicalSpace G] [Group G]
     exact lt_of_le_of_lt (distance_control (iso g) (pole W) y) hg
   exact question2_5_distance hinf (ext f (continuous_id.dist continuous_const) bd ru)
 
+/-- Reflexivity in the canonical sense, by the real Riesz representation theorem. -/
+theorem hilbert_reflexive {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [CompleteSpace H] : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ H) := by
+  intro Φ
+  let R := InnerProductSpace.toDual ℝ H
+  let ψ : H →L[ℝ] ℝ :=
+    { toFun := fun x => Φ (R x)
+      map_add' := by intro x y; simp
+      map_smul' := by intro a x; simp
+      cont := Φ.continuous.comp R.continuous }
+  obtain ⟨x,hx⟩ := R.surjective ψ
+  refine ⟨x,?_⟩
+  apply ContinuousLinearMap.ext
+  intro f
+  obtain ⟨y,rfl⟩ := R.surjective f
+  change R y x = ψ y
+  rw [← hx]
+  exact real_inner_comm x y
+
+/-- Reflexivity passes to the maximum-norm product with a real line.
+Split each functional into its restrictions along the two coordinate axes. -/
+theorem max_product_reflexive
+    (hw : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ W)) :
+    Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ (ℝ × W)) := by
+  intro Φ
+  let p := ContinuousLinearMap.fst ℝ ℝ W
+  let q := ContinuousLinearMap.snd ℝ ℝ W
+  let i := ContinuousLinearMap.inr ℝ ℝ W
+  let lift := (ContinuousLinearMap.compL ℝ (ℝ × W) W ℝ).flip q
+  obtain ⟨w,hw⟩ := hw (Φ.comp lift)
+  refine ⟨(Φ p,w),?_⟩
+  apply ContinuousLinearMap.ext
+  intro f
+  let g := f.comp i
+  have split (t : ℝ) (v : W) : f (t,v) = f (1,0) * t + g v := by
+    rw [show (t,v) = t • ((1,0) : ℝ × W) + (0,v) by simp,map_add,map_smul,smul_eq_mul,mul_comm]
+    rfl
+  have eq : f = f (1,0) • p + lift g := by
+    apply ContinuousLinearMap.ext
+    rintro ⟨t,v⟩
+    exact split t v
+  have gw : g w = Φ (lift g) := DFunLike.congr_fun hw g
+  change f (Φ p,w) = Φ f
+  calc
+    _ = f (1,0) * Φ p + Φ (lift g) := by rw [split,gw]
+    _ = Φ (f (1,0) • p + lift g) := by rw [map_add,map_smul,smul_eq_mul]
+    _ = Φ f := congrArg Φ eq.symm
+
+abbrev HilbertSeq := ℓ²(ℕ, ℝ)
+abbrev ExampleSpace := ℝ × HilbertSeq
+
+theorem hilbertSeq_separable : TopologicalSpace.SeparableSpace HilbertSeq := by
+  let b : HilbertBasis ℕ ℝ HilbertSeq := default
+  have h := ((countable_range b).isSeparable.span (R := ℝ)).closure
+  rw [← Submodule.topologicalClosure_coe,b.dense_span] at h
+  exact TopologicalSpace.isSeparable_univ_iff.mp h
+
+theorem hilbertSeq_infinite : ¬ FiniteDimensional ℝ HilbertSeq := by
+  intro h
+  let b : HilbertBasis ℕ ℝ HilbertSeq := default
+  letI := b.orthonormal.linearIndependent.finite
+  exact not_finite ℕ
+
+theorem example_space :
+    TopologicalSpace.SeparableSpace ExampleSpace ∧ CompleteSpace ExampleSpace ∧
+    ¬ FiniteDimensional ℝ ExampleSpace ∧
+    Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ ExampleSpace) := by
+  letI := hilbertSeq_separable
+  refine ⟨inferInstance,inferInstance,?_,max_product_reflexive hilbert_reflexive⟩
+  intro _
+  exact hilbertSeq_infinite (FiniteDimensional.of_injective (LinearMap.inr ℝ ℝ HilbertSeq)
+    (fun _ _ h => congrArg Prod.snd h))
+
+/-- The strong operator topology on the full group of surjective linear isometries. -/
+def strongTopology (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :
+    TopologicalSpace (E ≃ₗᵢ[ℝ] E) :=
+  TopologicalSpace.induced (fun g : E ≃ₗᵢ[ℝ] E => (g : E → E)) inferInstance
+
+attribute [local instance] strongTopology
+
+def onSphere (g : E ≃ₗᵢ[ℝ] E) (x : Sphere E) : Sphere E :=
+  ⟨g x.val, (g.norm_map _).trans x.property⟩
+
+theorem sphere_isometry (g : E ≃ₗᵢ[ℝ] E) : Isometry (onSphere g) := by
+  intro x y
+  exact g.isometry x.val y.val
+
+theorem strong_evaluation (x : E) : Continuous (fun g : E ≃ₗᵢ[ℝ] E => g x) :=
+  (continuous_apply x).comp (continuous_induced_dom (f := fun g : E ≃ₗᵢ[ℝ] E => (g : E → E)))
+
+theorem sphere_orbit (x : Sphere E) : Continuous (fun g : E ≃ₗᵢ[ℝ] E => onSphere g x) :=
+  (strong_evaluation x.val).subtype_mk _
+
+theorem strong_not_maximal :
+    ¬ ExtendsRUC (onSphere (E := ExampleSpace)) (includeSphere ExampleSpace) :=
+  question2_5_not_maximal hilbertSeq_infinite _ sphere_isometry (fun _ => rfl) (sphere_orbit _)
+
+/-- Pointwise continuous families of nonexpansive maps can be evaluated
+at a moving argument. -/
+theorem continuous_moving {A X Y : Type*} [TopologicalSpace A] [MetricSpace X] [MetricSpace Y]
+    (F : A → X → Y) {v : A → X} (cv : Continuous v)
+    (cf : ∀ x, Continuous (fun a => F a x))
+    (lip : ∀ a x y, dist (F a x) (F a y) ≤ dist x y) :
+    Continuous (fun a => F a (v a)) := by
+  refine continuous_iff_continuousAt.mpr fun a => Metric.continuousAt_iff'.mpr fun ε ep => ?_
+  filter_upwards [Metric.continuousAt_iff'.mp (cv.continuousAt (x := a)) _ (half_pos ep),
+    Metric.continuousAt_iff'.mp ((cf (v a)).continuousAt (x := a)) _ (half_pos ep)] with b db df
+  exact (dist_triangle _ (F b (v a)) _).trans_lt
+    ((add_lt_add ((lip _ _ _).trans_lt db) df).trans_eq (add_halves ε))
+
+theorem strong_group (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :
+    IsTopologicalGroup (E ≃ₗᵢ[ℝ] E) := by
+  have ind : IsInducing (fun g : E ≃ₗᵢ[ℝ] E => (g : E → E)) := ⟨rfl⟩
+  refine { continuous_mul := ind.continuous_iff.mpr (continuous_pi fun x => ?_)
+           continuous_inv := ind.continuous_iff.mpr (continuous_pi fun x => ?_) }
+  · exact continuous_moving (fun p : (E ≃ₗᵢ[ℝ] E) × (E ≃ₗᵢ[ℝ] E) => (p.1 : E → E))
+      ((strong_evaluation x).comp continuous_snd)
+      (fun y => (strong_evaluation y).comp continuous_fst) (fun p y z => (p.1.isometry.dist_eq y z).le)
+  · refine continuous_iff_continuousAt.mpr fun g => Metric.continuousAt_iff'.mpr fun ε ep => ?_
+    filter_upwards [Metric.continuousAt_iff'.mp
+      ((strong_evaluation (g.symm x)).continuousAt (x := g)) ε ep] with h hh
+    change dist (h.symm x) (g.symm x) < ε
+    rw [← h.isometry.dist_eq, h.apply_symm_apply, dist_comm]
+    rwa [g.apply_symm_apply] at hh
+
+theorem strong_hausdorff (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :
+    T2Space (E ≃ₗᵢ[ℝ] E) := by
+  have emb : IsEmbedding (fun g : E ≃ₗᵢ[ℝ] E => (g : E → E)) :=
+    ⟨⟨rfl⟩,fun _ _ h => DFunLike.coe_injective h⟩
+  exact emb.t2Space
+
+theorem sphere_identity (x : Sphere E) : onSphere 1 x = x := rfl
+
+theorem sphere_mul (g h : E ≃ₗᵢ[ℝ] E) (x : Sphere E) :
+    onSphere (g * h) x = onSphere g (onSphere h x) := rfl
+
+theorem sphere_action_continuous :
+    Continuous (fun p : (E ≃ₗᵢ[ℝ] E) × Sphere E => onSphere p.1 p.2) :=
+  continuous_moving (fun p => onSphere p.1) continuous_snd
+    (fun x => (sphere_orbit x).comp continuous_fst) (fun p x y => ((sphere_isometry p.1).dist_eq x y).le)
+
+def profile (x : Sphere E) : Sphere E → ℝ := fun y => dist x y
+
+abbrev ProfileSpace (E : Type*) [NormedAddCommGroup E] :=
+  ↥(closure (range (profile (E := E))))
+
+def profileMap (x : Sphere E) : ProfileSpace E :=
+  ⟨profile x,subset_closure (mem_range_self _)⟩
+
+theorem profiles_compact (E : Type*) [NormedAddCommGroup E] :
+    CompactSpace (ProfileSpace E) := by
+  let B := (univ : Set (Sphere E)).pi (fun _ => Icc (0 : ℝ) 2)
+  have cb : IsCompact B := isCompact_univ_pi fun _ => isCompact_Icc
+  apply isCompact_iff_compactSpace.mp
+  refine cb.of_isClosed_subset isClosed_closure (closure_minimal ?_ cb.isClosed)
+  rintro _ ⟨x,rfl⟩ y _
+  refine ⟨dist_nonneg,?_⟩
+  have d := dist_le_norm_add_norm x.val y.val
+  rw [show ‖x.val‖ = 1 from x.property,show ‖y.val‖ = 1 from y.property,one_add_one_eq_two] at d
+  exact d
+
+omit [NormedSpace ℝ E] in
+theorem profile_dense : DenseRange (profileMap (E := E)) := by
+  intro f
+  rw [IsInducing.subtypeVal.closure_eq_preimage_closure_image]
+  exact closure_mono (show range (profile (E := E)) ⊆ Subtype.val '' range profileMap from by
+    rintro _ ⟨x,rfl⟩
+    exact ⟨profileMap x,mem_range_self _,rfl⟩) f.property
+
+omit [NormedSpace ℝ E] in
+theorem profile_lip (f : ProfileSpace E) (x y : Sphere E) :
+    dist (f.val x) (f.val y) ≤ dist x y := by
+  have closed : IsClosed {g : Sphere E → ℝ | dist (g x) (g y) ≤ dist x y} :=
+    isClosed_le ((continuous_apply _).dist (continuous_apply _)) continuous_const
+  refine closure_minimal ?_ closed f.property
+  rintro _ ⟨z,rfl⟩
+  change dist (dist z x) (dist z y) ≤ dist x y
+  rw [Real.dist_eq,dist_comm z x,dist_comm z y]
+  exact abs_dist_sub_le x y z
+
+def move (g : E ≃ₗᵢ[ℝ] E) (f : Sphere E → ℝ) (x : Sphere E) :=
+  f (onSphere g⁻¹ x)
+
+theorem move_profile (g : E ≃ₗᵢ[ℝ] E) (x : Sphere E) :
+    move g (profile x) = profile (onSphere g x) := by
+  funext y
+  change dist x (onSphere g⁻¹ y) = dist (onSphere g x) y
+  rw [← (sphere_isometry g).dist_eq x (onSphere g⁻¹ y)]
+  have e : onSphere g (onSphere g⁻¹ y) = y := Subtype.ext (g.apply_symm_apply y.val)
+  rw [e]
+
+def profileAction (g : E ≃ₗᵢ[ℝ] E) (f : ProfileSpace E) : ProfileSpace E := by
+  have m : MapsTo (move g) (range profile) (range profile) := by
+    rintro _ ⟨x,rfl⟩
+    exact ⟨_,(move_profile g x).symm⟩
+  exact ⟨move g f.val,m.closure (continuous_pi fun _ => continuous_apply _) f.property⟩
+
+theorem profile_action_continuous :
+    Continuous (fun p : (E ≃ₗᵢ[ℝ] E) × ProfileSpace E => profileAction p.1 p.2) := by
+  letI := strong_group E
+  refine IsInducing.subtypeVal.continuous_iff.mpr (continuous_pi fun x => ?_)
+  exact continuous_moving (fun p : (E ≃ₗᵢ[ℝ] E) × ProfileSpace E => p.2.val)
+    ((sphere_orbit x).comp (continuous_fst.inv))
+    (fun y => (continuous_apply y).comp (continuous_subtype_val.comp continuous_snd))
+    (fun p => profile_lip p.2)
+
+/-- A compact Hausdorff G-space and a continuous equivariant map with dense
+image from the sphere, as in the definition on p. 423. -/
+structure SphereCompactification {K : Type*} [TopologicalSpace K]
+    (ρ : (E ≃ₗᵢ[ℝ] E) → K → K) (j : Sphere E → K) : Prop where
+  compact : CompactSpace K
+  hausdorff : T2Space K
+  identity : ∀ x, ρ 1 x = x
+  mul : ∀ g h x, ρ (g * h) x = ρ g (ρ h x)
+  joint : Continuous (fun p : (E ≃ₗᵢ[ℝ] E) × K => ρ p.1 p.2)
+  continuous : Continuous j
+  dense : DenseRange j
+  equivariant : ∀ g x, j (onSphere g x) = ρ g (j x)
+
+/-- Distance profiles give a compactification for the full isometry group. -/
+theorem profile_compactification (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :
+    SphereCompactification (profileAction (E := E)) profileMap where
+  compact := profiles_compact E
+  hausdorff := inferInstance
+  identity := fun _ => rfl
+  mul := by
+    intro g h f
+    apply Subtype.ext
+    funext x
+    change f.val (onSphere (g * h)⁻¹ x) = f.val (onSphere h⁻¹ (onSphere g⁻¹ x))
+    rw [mul_inv_rev]
+    rfl
+  joint := profile_action_continuous
+  continuous := (continuous_pi (fun _ => continuous_id.dist continuous_const)).subtype_mk _
+  dense := profile_dense
+  equivariant := fun g x => Subtype.ext (move_profile g x).symm
+
+/-- Even a nonequivariant continuous factor map into this compactification
+would extend distance to the pole. -/
+theorem no_profile_factor (hinf : ¬ FiniteDimensional ℝ W) :
+    ¬ ∃ q : WeakBall (ℝ × W) → ProfileSpace (ℝ × W), Continuous q ∧
+      ∀ x, q (includeSphere _ x) = profileMap x := by
+  rintro ⟨q,c,h⟩
+  apply question2_5_distance hinf
+  refine ⟨fun z => (q z).val (pole W),
+    (continuous_apply _).comp (continuous_subtype_val.comp c),fun x => ?_⟩
+  change (q (includeSphere _ x)).val (pole W) = dist x (pole W)
+  rw [h]
+  rfl
+
+/-- A necessary universal property of a maximal equivariant compactification.
+Only targets in the first universe and continuous factor maps are tested. -/
+def FactorsCompactifications {K : Type*} [TopologicalSpace K] (j : Sphere E → K) : Prop :=
+  ∀ (T : Type) [TopologicalSpace T] (ρ : (E ≃ₗᵢ[ℝ] E) → T → T) (k : Sphere E → T),
+    SphereCompactification ρ k → ∃ q : K → T, Continuous q ∧ ∀ x, q (j x) = k x
+
+/-- Negative answer to Question 2.5 for a concrete separable, infinite-dimensional
+reflexive real Banach space. The obstruction uses the universal property directly. -/
+theorem question2_5 :
+    TopologicalSpace.SeparableSpace ExampleSpace ∧ CompleteSpace ExampleSpace ∧
+    ¬ FiniteDimensional ℝ ExampleSpace ∧
+    Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ ExampleSpace) ∧
+    IsTopologicalGroup (ExampleSpace ≃ₗᵢ[ℝ] ExampleSpace) ∧
+    T2Space (ExampleSpace ≃ₗᵢ[ℝ] ExampleSpace) ∧
+    Continuous (fun p : (ExampleSpace ≃ₗᵢ[ℝ] ExampleSpace) × Sphere ExampleSpace =>
+      onSphere p.1 p.2) ∧
+    ¬ FactorsCompactifications (includeSphere ExampleSpace) := by
+  obtain ⟨s,c,i,r⟩ := example_space
+  exact ⟨s,c,i,r,strong_group _,strong_hausdorff _,sphere_action_continuous,
+    fun h => no_profile_factor hilbertSeq_infinite
+      (h _ _ _ (profile_compactification ExampleSpace))⟩
+
+/-- No homeomorphism identifying a maximal compactification map with the
+natural inclusion exists, even after forgetting equivariance. -/
+theorem question2_5_infinite_no_equivalence {K : Type*} [TopologicalSpace K]
+    (j : Sphere ExampleSpace → K) (maximal : FactorsCompactifications j)
+    (e : K ≃ₜ WeakBall ExampleSpace) : e ∘ j ≠ includeSphere ExampleSpace := by
+  intro eq
+  obtain ⟨q,c,h⟩ := maximal _ _ _ (profile_compactification ExampleSpace)
+  refine no_profile_factor hilbertSeq_infinite ⟨q ∘ e.symm,c.comp e.symm.continuous,fun x => ?_⟩
+  rw [← eq,Function.comp_apply,Function.comp_apply,e.symm_apply_apply,h]
+
 end TopologyII.Chapter43
+
+#print axioms TopologyII.Chapter43.measures_inducing
+#print axioms TopologyII.Chapter43.question2_5_real
 #print axioms TopologyII.Chapter43.question2_5_no_equivalence
+#print axioms TopologyII.Chapter43.annihilator
+#print axioms TopologyII.Chapter43.flat_net
 #print axioms TopologyII.Chapter43.question2_5_not_embedding
 #print axioms TopologyII.Chapter43.question2_5_distance
 #print axioms TopologyII.Chapter43.distance_control
 #print axioms TopologyII.Chapter43.question2_5_not_maximal
+#print axioms TopologyII.Chapter43.hilbert_reflexive
+#print axioms TopologyII.Chapter43.max_product_reflexive
+#print axioms TopologyII.Chapter43.hilbertSeq_separable
+#print axioms TopologyII.Chapter43.hilbertSeq_infinite
+#print axioms TopologyII.Chapter43.example_space
+#print axioms TopologyII.Chapter43.sphere_isometry
+#print axioms TopologyII.Chapter43.strong_evaluation
+#print axioms TopologyII.Chapter43.sphere_orbit
+#print axioms TopologyII.Chapter43.strong_not_maximal
+#print axioms TopologyII.Chapter43.continuous_moving
+#print axioms TopologyII.Chapter43.strong_group
+#print axioms TopologyII.Chapter43.strong_hausdorff
+#print axioms TopologyII.Chapter43.sphere_identity
+#print axioms TopologyII.Chapter43.sphere_mul
+#print axioms TopologyII.Chapter43.sphere_action_continuous
+#print axioms TopologyII.Chapter43.profiles_compact
+#print axioms TopologyII.Chapter43.profile_dense
+#print axioms TopologyII.Chapter43.profile_lip
+#print axioms TopologyII.Chapter43.move_profile
+#print axioms TopologyII.Chapter43.profile_action_continuous
+#print axioms TopologyII.Chapter43.profile_compactification
+#print axioms TopologyII.Chapter43.no_profile_factor
+#print axioms TopologyII.Chapter43.question2_5
+#print axioms TopologyII.Chapter43.question2_5_infinite_no_equivalence

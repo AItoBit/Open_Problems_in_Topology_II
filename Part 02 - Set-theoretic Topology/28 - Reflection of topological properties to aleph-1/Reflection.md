@@ -6,10 +6,10 @@ Franklin D. Tall, chapter 28 of *Open Problems in Topology II* (2007), pp. 241�
 
 | Question | Evidence and scope |
 |---|---|
-| 1 (508), collectionwise Hausdorffness | Yes for separable spaces, by the argument below. Tall’s Proposition 3 and the example on p. 243 give conditional counterexamples to the general implication. |
-| 2 (509), Hamburger’s question | Yes for uncountable separable spaces. Lean proves second countability and the text completes metrizability. The nonreflecting stationary set example on p. 243 shows why the general assertion needs extra assumptions. [Strong downward Löwenheim–Skolem theorems for stationary logics III](https://fuchino.ddo.jp/papers/SDLS-III-x.pdf), §1, describes the consistency question. |
+| 1 (508), collectionwise Hausdorffness | Yes under the countable chain condition, even without first countability (`problem1_ccc`). This includes separable spaces. Tall’s Proposition 3 and the example on p. 243 give conditional counterexamples to the general implication. |
+| 2 (509), Hamburger’s question | For uncountable first-countable spaces passing the chapter’s size test, Lean proves metrizability under the countable chain condition (`problem2_ccc_exact`), including the separable case. A separate proof covers spaces whose non-isolated points form a discrete set of size at most ℵ₁. The nonreflecting stationary set example on p. 243 shows why the general assertion needs extra assumptions. [Strong downward Löwenheim–Skolem theorems for stationary logics III](https://fuchino.ddo.jp/papers/SDLS-III-x.pdf), §1, describes the consistency question. |
 | 3 (510), normal Moore spaces and continuum ℵ₂ | No consistency or inconsistency proof here. Tall’s p. 242 discussion of spaces of size ℵ₁ leaves the unrestricted size issue. |
-| 4 (511), preservation of nonmetrizability | A negative instance under the strong-limit and cardinal arithmetic hypotheses appears in Tall’s discussion of Proposition 3, p. 242. For uncountable separable first-countable spaces, Proposition 2 combined with our reduction rules out such a change. |
+| 4 (511), preservation of nonmetrizability | A negative instance under the strong-limit and cardinal arithmetic hypotheses appears in Tall’s discussion of Proposition 3, p. 242. For uncountable first-countable spaces satisfying the countable chain condition, Proposition 2 combined with `problem2_ccc_exact` rules out such a change. |
 | 5 (512), point-countable bases | `problem5_separable` proves the implication in ZFC for separable spaces. The consistency question with arbitrary density remains outside this proof. |
 | 6 (513), cardinality with points Gδ | The first-countable Hausdorff case follows from `arhangelskii`. The general positive consistency question is not settled by this argument. Dow’s example below shows that the unrestricted inequality can fail. |
 | 7 and 7′ (514), preservation of Lindelöfness and covering trees | [Dow, Theorem 1.3](https://webpages.charlotte.edu/adow/ptsGdelta.pdf) obtains a destructible zero-dimensional Hausdorff example under ♦*. Thus the universal preservation assertion can fail. The positive consistency alternative is separate. `CoverTree.succeeds_of_cover` proves the combinatorial property under an additional covering hypothesis. |
@@ -24,7 +24,23 @@ At each stage $a<\omega_1$ take $A$ to be the union of all earlier stages and se
 
 For separable $X$, take $D$ dense. Every $H$ containing $D$ is separable. A point-countable base there is countable because each nonempty member meets $D$. This proves the separable case of Q5. For Q2 a separable metrizable subspace is second countable. The chapter uses size exactly $\aleph_1$. When $X$ is uncountable each smaller subspace extends to one of that size, and metrizability passes to subspaces.
 
-**The last step of Q2 in ordinary mathematics.** All countable subspaces are metrizable, so $X$ is T₁. If regularity fails at $x\in U$ with $U$ open, each $B(x,n)$ has a closure point $y_n$ outside $U$. By first countability choose a sequence in $B(x,n)$ converging to $y_n$. The countable subspace consisting of $x$, all $y_n$, and all terms of the sequences still violates regularity. This is impossible. Urysohn’s metrization theorem applies to the resulting regular T₁ second-countable space. Lean checks the second-countability step of Q2. For Q1, an uncountable closed discrete set would have a closed discrete subset of size $\aleph_1$. Its disjoint open neighbourhoods would each have to use a distinct member of $D$. Thus only countable closed discrete sets can occur and the hypothesis separates them.
+Lean checks the exact-size reduction in `metrizable_of_exact_aleph_one` and the separation argument in `t3_of_countable_metrizable`. Two-point subspaces detect T₁. If regularity fails at $x\in U$, each $B(x,n)$ has a closure point $y_n$ outside $U$. Choose a sequence in $B(x,n)$ converging to $y_n$. The countable subspace consisting of $x$, the points $y_n$ and all sequence terms still violates regularity. Urysohn’s metrization theorem now gives `problem2_separable_exact`.
+
+## The countable chain condition
+
+Suppose every pairwise disjoint family of nonempty open sets is countable. For Q1, any uncountable closed discrete set would have a closed discrete subset of size $\aleph_1$. The hypothesis separates that subset by disjoint open neighbourhoods, a contradiction. Thus all closed discrete sets are countable and the hypothesis separates them.
+
+For Q2 take any $H$ of size at most $\aleph_1$. For each pair of basic neighbourhoods centred in $H$ with nonempty intersection, add a point of the intersection. The enlarged set $K$ still has size at most $\aleph_1$, so it is metrizable. Any pairwise disjoint family of open subsets of $K$ meeting $H$ lifts to pairwise disjoint open sets in $X$. Indeed, refine each member at a point of $H$ by the trace of an ambient basic neighbourhood. Two such neighbourhoods cannot intersect, since their chosen intersection witness would belong to both traces. This is `reflect_open_separation`.
+
+For each $r=1/(n+1)$ choose a maximal $r$-separated subset of $H$ in the metric of $K$. Its open balls of radius $r/2$ are pairwise disjoint in $K$, so the preceding argument makes this subset countable. The union over $n$ is dense in $H$. Hence every such $H$ is second countable. Reflection gives second countability of $X$, and the separation argument above finishes `problem2_ccc_exact`.
+
+## How Q1 and Q2 are related
+
+In any first-countable space, the at-most-$\aleph_1$ hypothesis of Q2 gives ambient separation of **every** discrete subset of size at most $\aleph_1$ (`problem2_implies_small_separation`). Apply the enlargement argument to the discrete subset and lift the disjoint metric balls obtained by shrinking isolating balls to half radius.
+
+Suppose further that $X$ is T₁ and all points outside a discrete set $D$ are isolated. Then $X$ is metrizable exactly when $D$ has pairwise disjoint open neighbourhoods $U_a$. For the reverse implication, choose local open bases $W(a,n)\subseteq U_a$. Coordinate $n$ sends each point of $W(a,n)$ to $a$ and leaves all remaining points fixed. These maps into the discrete copy of $X$ are continuous. Their fibres refine every neighbourhood at points of $D$. At an isolated point outside $D$, some coordinate has a singleton fibre by T₁ and disjointness. This embeds $X$ into a countable product of metrizable discrete spaces.
+
+Applying this construction to subspaces gives `split_small_metrizable_iff`. The two reflection implications coincide on this class (`split_reflection_iff`, using the at-most size convention). If $D$ itself has size at most $\aleph_1$, `problem2_small_discrete_remainder` gives metrizability under the exact-size hypothesis for uncountable $X$. The unrestricted reflection and consistency questions remain outside these proofs.
 
 ## Countable sets of neighbourhoods and limits
 
@@ -40,4 +56,4 @@ Only successor labels are used, so adding Tall’s root and limit labels preserv
 
 ## Verification
 
-The Lean file uses Mathlib. The axiom audit includes 23 named theorems, including one private lemma, and uses only standard Lean foundations.
+The Lean file uses Mathlib. The axiom audit includes 44 named theorems, including three private lemmas, and uses only standard Lean foundations.

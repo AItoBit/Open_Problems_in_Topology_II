@@ -2,7 +2,7 @@
 
 Veronica Martínez-de-la-Vega and Jorge M. Martínez-Montejano, *Open Problems in Topology II*, pp. 319–334, margins 701–763.
 
-[Chapter35.lean](Chapter35.lean) gives complete dynamical arguments for Problems **11** and **13** with the printed definitions. It also checks two steps in the answer to 5–6 and the general metric-space implication used for 12. The other results below are paper arguments or references. An entry marked “unresolved here” records the scope of this work, without asserting a current open-problem status.
+[Chapter35.lean](Chapter35.lean) checks the counterexample and a sufficient condition for **9**, plus complete dynamical arguments for **11** and **13** with the printed definitions. It also checks two steps in the answer to 5–6 and the general metric-space implication used for 12. The other results below are paper arguments or references. An entry marked “unresolved here” records the scope of this work, without asserting a current open-problem status.
 
 ## Dynamics on the one-edge tree
 
@@ -24,7 +24,11 @@ The enlargement is strict. Take $Z$ to be the disjoint sum of an interval and th
 
 ## A counterexample for Problem 9
 
-Use the square for $X$ and the interval for $Y$. The latter meets Theorem 3.1 since it has no branch points. Projection is a surjection with connected fibers. The square contains an interval along an edge and fails hereditary unicoherence, as its upper and lower boundary arcs between opposite corners meet only at those corners. Thus the proposed implication can hold for a space that is not a dendrite, even with a monotone surjection and local connectedness. A sufficient additional assumption is hereditary unicoherence together with local connectedness, since a locally connected metric continuum is arcwise connected. This suffices independently of the mapping hypothesis.
+The answer is **no**, even for an open monotone surjection with locally connected domain. Take $X=[0,1]^2$, $Y=[0,1]$ and $f(x,y)=x$. The fibers are vertical intervals and $x\mapsto(x,0)$ embeds $Y$ in $X$. The bottom edge and the union of the other three edges are compact connected sets whose intersection consists of the two bottom corners. This violates hereditary unicoherence, so $X$ is not a dendrite.
+
+Lean verifies the full counterexample in `problem9_counterexample`. The theorem `segment_target` checks the interval against Theorem 3.1. Straight interpolation supplies arcs, balls give connected neighborhoods, and subcontinua are order intervals. Deleting any point leaves at most two connected components, so the set of ramification points is empty and hence discrete.
+
+One sufficient extra assumption is that a monotone surjection onto $Y$ exists and is also light. Every fiber is then connected and totally disconnected, hence a singleton. The continuous bijection is a homeomorphism by compactness, and `problem9_of_light` transfers all dendrite properties along it. This is a sufficient condition only.
 
 ## Complete question ledger
 
@@ -38,7 +42,7 @@ Use the square for $X$ and the interval for $Y$. The latter meets Theorem 3.1 si
 | 6 | 707 | The maximal class and a strict enlargement are given above. |
 | 7 | 708 | For the monotone-image embedding property, Theorems 3.1 and 3.4 leave a gap between necessary and sufficient branching conditions. |
 | 8 | 709 | The semi-confluent extension of the embedding result is unresolved here. |
-| 9 | 710 | Negative by the square example above. |
+| 9 | 710 | Square counterexample and sufficient light-map condition checked in Lean. |
 | 10 | 711 | Necessity of discrete ramification outside the arc case unresolved here. |
 | 11 | 712 | Only the singleton under the printed definition, or no examples if degeneracy is excluded. Checked in Lean. |
 | 12 | 713 | No, by the external tree theorem and the checked chain argument above. |

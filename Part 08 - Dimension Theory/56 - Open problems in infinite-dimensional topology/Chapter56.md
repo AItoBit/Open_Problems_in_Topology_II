@@ -4,7 +4,7 @@ Taras Banakh, Robert Cauty and Michael Zarichnyi, *Open Problems in Topology II*
 
 [Lean source](Chapter56.lean) · Namespace `TopologyII.BoundedDimension`
 
-**Question 9.3** has an exact descriptive answer. For each finite $n\ge0$, the nonempty compact metric spaces of covering dimension at most $n$ form a $\Pi^0_2$-complete subset of Gromov–Hausdorff space. Lean verifies the $G_\delta$ upper bound. The sharpness argument below is on paper.
+**Question 9.3** has an exact descriptive answer. For each finite $n\ge0$, the nonempty compact metric spaces of covering dimension at most $n$ form a $\Pi^0_2$-complete subset of Gromov–Hausdorff space. Lean proves the full result for $n=0$, the $G_\delta$ upper bound for every $n$, and completeness of every proper sublevel. For $n>0$ the lower bound on the dimension of the unit cube is the remaining external input.
 
 **Question 9.14**, with the global metric condition printed on p. 621, has a negative answer even for two points. Lean verifies this example. The printed definition conflicts with one of the accompanying examples, so the precise interpretation matters.
 
@@ -33,17 +33,13 @@ The formal steps are `Mesh.transfer`, `approximate`, `mesh_open` and `dimension_
 
 ### Sharpness
 
-For a binary sequence $a=(a_i)_{i\ge1}$ put
+Write $A_n$ for the sublevel. Lean proves that $A_n$ is $\Pi^0_2$-complete if and only if $A_n$ is a proper subset of Gromov–Hausdorff space. Here completeness includes both failure to be $F_\sigma$ and a continuous reduction from every $G_\delta$ subset of Baire space.
 
-$$K_a=\left\{\sum_{i\ge1} b_i2^{-i}:b_i\in\{0,1\},\quad a_i=1\Rightarrow b_i=0\right\}.$$
+Finite metric spaces belong to every $A_n$ by the singleton refinement. Every compact metric space admits arbitrarily fine finite nets, so $A_n$ is dense. If $T$ has dimension greater than $n$, replace its metric by $\min(d,\epsilon)$, which gives the same topology. Every compact metric space $X$ is then within $\epsilon$ of $X\times T$ in the Gromov–Hausdorff metric. A slice of this product is isometric to $T$, and small mesh covers restrict to that slice. Thus the complement of $A_n$ is also dense. Two disjoint dense $G_\delta$ sets would contradict the Baire theorem.
 
-This is a nonempty compact subset of the unit interval by continuity of summation on the closed set of allowed digit sequences. Put $X_a=K_a^{n+1}$ with the sup metric. Agreement through digit $m$ allows matching points coordinatewise within $2^{-m}$ by copying the prefix and filling the remaining digits with zeros. Thus $a\mapsto X_a$ is continuous into Gromov–Hausdorff space.
+The theorem `dense_reduction` constructs a continuous reduction in any nonempty complete metric space with a dense $G_\delta$ target $A$ and dense complement. Write the source as $B=\bigcap_i U_i$ and the target as $A=\bigcap_i V_i$ with all sets open. Follow a nested sequence of closed balls with radii tending to zero, centered outside $A$. At stage $m$, test whether the length-$m$ cylinder of the input is contained in the next $U_i$. On success, choose the next closed ball inside both the current ball and $V_i$, and advance the index. On failure, shrink the ball with unchanged center. The limit depends continuously on the input because each finite stage depends only on a finite prefix. Inputs in $B$ pass every test eventually. Other inputs eventually keep one center outside $A$.
 
-If $a$ has finitely many ones, the unrestricted tail supplies a nondegenerate interval and $X_a$ contains a closed $(n+1)$-cube. By monotonicity on closed subsets and the classical [Lebesgue covering dimension theorem for cubes](https://assets.cambridge.org/97805218/98058/excerpt/9780521898058_excerpt.pdf), its dimension exceeds $n$.
-
-If $a$ has infinitely many ones, the sum map is injective on the allowed digits. The only possible binary expansion ambiguity would require a tail of all ones in one expansion. The digit space is compact and zero-dimensional, so $K_a$ and hence its finite power are zero-dimensional. Consequently the inverse image of the sublevel is exactly the sequences with infinitely many ones.
-
-For completeness, this last set is $\Pi^0_2$-hard. Given a $G_\delta$ set $\bigcap_{i\ge1}O_i$ in Baire space, at stage $m$ record the largest $k\le m$ for which the current length-$m$ cylinder is contained in $O_1\cap\cdots\cap O_k$, allowing $k=0$. Output a 1 precisely when the record increases from the previous stage, starting at zero. Each output depends only on a finite prefix. The sequence of records is nondecreasing and unbounded exactly on the given intersection. This gives the continuous reduction. The infinite-ones set is not $F_\sigma$ because its complement is countable dense and cannot be a dense $G_\delta$ in Cantor space by the Baire theorem.
+For $n=0$, a connected nondegenerate interval supplies the witness since an open refinement of multiplicity one partitions the space into clopen sets. The unconditional Lean theorem is `dimension_zero_complete`. For general $n$, the [Lebesgue covering dimension theorem for cubes](https://assets.cambridge.org/97805218/98058/excerpt/9780521898058_excerpt.pdf) gives $\dim [0,1]^{n+1}>n$. This last classical input is a hypothesis of `dimension_complete_of_cube`. The remaining steps, including the metric truncation and the equivalence in `dimension_complete_iff`, are formalized.
 
 ## Question 9.14 · 1314
 
@@ -78,4 +74,4 @@ The entries below group all other local numbers by topic. They mark the limits o
 | 9.12–9.13 | Borel dimension classification and ANR recognition in Wijsman hyperspaces of arbitrary Polish or metric spaces. The compact cover proof does not apply to general noncompact members. |
 | 9.15–9.16 | Almost convex metrics on the specified subspace of $c_0$ and uniform neighborhood retractions for the Hilbert-space bounded hyperspace. |
 
-All ten theorems have axiom checks. Lean reported only `propext`, `Classical.choice` and `Quot.sound`.
+The explicit axiom checks reported only `propext`, `Classical.choice` and `Quot.sound`.

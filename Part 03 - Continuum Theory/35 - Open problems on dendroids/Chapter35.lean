@@ -1,3 +1,6 @@
+import Mathlib.Topology.Connected.LocallyConnected
+import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Data.Set.Card
 import Mathlib.Analysis.Real.Cardinality
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.TietzeExtension
@@ -7,7 +10,9 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
 /-!
-# Dynamics on arcs and spaces containing arcs
+# Dendrite mappings and dynamics on arcs
+
+Problem 9 uses the interval as target and the square as source.
 
 Problems 11 and 13 of Chapter 35, with the equality Ω(f) = P(f)
 literally as printed on p. 322. No closure is inserted on the right.
@@ -310,6 +315,193 @@ theorem restricted_open_iff (f : Y → Z) (D : Set Z) :
 
 end Sections
 
+section Square
+
+/-- Chapter 35 uses compact connected metric spaces as continua. -/
+def Continuum (M : Type*) [MetricSpace M] : Prop := CompactSpace M ∧ ConnectedSpace M
+
+/-- Every pair of subcontinua has connected or empty intersection. -/
+def HereditarilyUnicoherent (M : Type*) [MetricSpace M] : Prop :=
+  ∀ C D : Set M, IsCompact C → IsConnected C → IsCompact D → IsConnected D →
+    IsPreconnected (C ∩ D)
+
+def Dendrite (M : Type*) [MetricSpace M] : Prop :=
+  Continuum M ∧ Arcwise M ∧ HereditarilyUnicoherent M ∧ LocallyConnectedSpace M
+
+/-- Count components after deleting a point, allowing infinitely many. -/
+noncomputable def pointOrder {M : Type*} [MetricSpace M] (x : M) : ENat :=
+  (connectedComponentIn ({x}ᶜ : Set M) '' ({x}ᶜ : Set M)).encard
+
+def branches (M : Type*) [MetricSpace M] : Set M := {x : M | 3 ≤ pointOrder x}
+
+def Theorem31Target (M : Type*) [MetricSpace M] : Prop :=
+  Dendrite M ∧ (∀ x ∈ branches M, pointOrder x = 3) ∧ DiscreteTopology (branches M)
+
+def MonotoneOnto {A B : Type*} [MetricSpace A] [MetricSpace B] (f : A → B) : Prop :=
+  Continuous f ∧ Surjective f ∧ ∀ b, IsConnected (f ⁻¹' {b})
+
+theorem segment_arcwise : Arcwise Segment := by
+  intro x y hxy
+  let e (t : Segment) : Segment :=
+    ⟨(1-t.val) * x.val + t.val * y.val, by
+      exact convex_iff_add_mem.mp (convex_Icc (𝕜 := ℝ) 0 1) x.property y.property
+        (sub_nonneg.mpr t.property.2) t.property.1 (by ring)⟩
+  have hc : Continuous e := by
+    apply Continuous.subtype_mk
+    exact ((continuous_const.sub continuous_subtype_val).mul continuous_const).add
+      (continuous_subtype_val.mul continuous_const)
+  have hi : Injective e := by
+    intro u v huv
+    have eq := congrArg Subtype.val huv
+    change (1-u.val) * x.val + u.val * y.val = (1-v.val) * x.val + v.val * y.val at eq
+    have hn : x.val - y.val ≠ 0 := sub_ne_zero.mpr fun h => hxy (Subtype.ext h)
+    exact Subtype.ext (mul_right_cancel₀ hn (by linarith : u.val * (x.val - y.val) = v.val * (x.val - y.val)))
+  exact ⟨e,(hc.isClosedEmbedding hi).isEmbedding,Subtype.ext (by simp [e]),
+    Subtype.ext (by simp [e])⟩
+
+theorem segment_locally_connected : LocallyConnectedSpace Segment := by
+  apply locallyConnectedSpace_iff_connected_subsets.mpr
+  intro x U hu
+  obtain ⟨r,hr,hsub⟩ := Metric.mem_nhds_iff.mp hu
+  refine ⟨_,Metric.ball_mem_nhds x hr,isPreconnected_iff_ordConnected.mpr ⟨?_⟩,hsub⟩
+  intro a ha b hb z hz
+  have haz : a.val ≤ z.val := hz.1
+  have hzb : z.val ≤ b.val := hz.2
+  rw [Metric.mem_ball,Subtype.dist_eq,Real.dist_eq,abs_lt] at ha hb ⊢
+  constructor <;> linarith
+
+theorem segment_order_le_two (x : Segment) : pointOrder x ≤ 2 := by
+  let S : Set Segment := {x}ᶜ
+  let c := connectedComponentIn S
+  have sub : c '' S ⊆ {c 0,c 1} := by
+    rintro _ ⟨t,ht,rfl⟩
+    change t ≠ x at ht
+    rcases lt_or_gt_of_ne ht with h|h
+    · have h0 : (0 : Segment) < x := lt_of_le_of_lt (show (0 : ℝ) ≤ t.val from t.property.1) h
+      exact Or.inl (connectedComponentIn_eq (isPreconnected_Iio.subset_connectedComponentIn
+        (show t ∈ Iio x from h) (show Iio x ⊆ S from fun _ hz => ne_of_lt hz) h0))
+    · have h1 : x < (1 : Segment) := lt_of_lt_of_le h (show t.val ≤ (1 : ℝ) from t.property.2)
+      exact Or.inr (connectedComponentIn_eq (isPreconnected_Ioi.subset_connectedComponentIn
+        (show t ∈ Ioi x from h) (show Ioi x ⊆ S from fun _ hz => ne_of_gt hz) h1))
+  refine (encard_mono sub).trans ((encard_insert_le _ _).trans ?_)
+  rw [encard_singleton]
+  norm_num
+
+theorem segment_target : Theorem31Target Segment := by
+  have h : branches Segment = ∅ := by
+    apply eq_empty_of_forall_notMem
+    intro x hx
+    exact (by norm_num : ¬ (3 : ENat) ≤ 2) (le_trans hx (segment_order_le_two x))
+  refine ⟨⟨⟨inferInstance,inferInstance⟩,segment_arcwise,?_,segment_locally_connected⟩,?_,?_⟩
+  · intro C D _ hc _ hd
+    exact isPreconnected_iff_ordConnected.mpr
+      (hc.isPreconnected.ordConnected.inter hd.isPreconnected.ordConnected)
+  · rw [h]
+    simp
+  · rw [h]
+    infer_instance
+
+theorem square_locally_connected : LocallyConnectedSpace (Segment × Segment) := by
+  apply locallyConnectedSpace_iff_connected_subsets.mpr
+  rintro ⟨x,y⟩ W hw
+  obtain ⟨U,hu,V,hv,hsub⟩ := mem_nhds_prod_iff.mp hw
+  have h := locallyConnectedSpace_iff_connected_subsets.mp segment_locally_connected
+  obtain ⟨S,hs,hsc,hsu⟩ := h x U hu
+  obtain ⟨T,ht,htc,htv⟩ := h y V hv
+  exact ⟨S ×ˢ T,prod_mem_nhds hs ht,hsc.prod htc,(prod_mono hsu htv).trans hsub⟩
+
+/-- The lower edge and the other three edges are two subcontinua meeting
+only at the two bottom corners. -/
+theorem square_not_unicoherent : ¬ HereditarilyUnicoherent (Segment × Segment) := by
+  let hor (y : Segment) := (univ : Set Segment) ×ˢ {y}
+  let ver (x : Segment) := ({x} : Set Segment) ×ˢ (univ : Set Segment)
+  have hc (y) : IsConnected (hor y) := isConnected_univ.prod isConnected_singleton
+  have vc (x) : IsConnected (ver x) := isConnected_singleton.prod isConnected_univ
+  have hk (y) : IsCompact (hor y) := isCompact_univ.prod isCompact_singleton
+  have vk (x) : IsCompact (ver x) := isCompact_singleton.prod isCompact_univ
+  let D := (hor 1 ∪ ver 0) ∪ ver 1
+  have h0 : (hor 1 ∩ ver 0).Nonempty := ⟨(0,1),⟨trivial,rfl⟩,⟨rfl,trivial⟩⟩
+  have h1 : ((hor 1 ∪ ver 0) ∩ ver 1).Nonempty :=
+    ⟨(1,1),Or.inl ⟨trivial,rfl⟩,⟨rfl,trivial⟩⟩
+  have dc : IsConnected D := ((hc 1).union h0 (vc 0)).union h1 (vc 1)
+  have dk : IsCompact D := ((hk 1).union (vk 0)).union (vk 1)
+  have ne : (0 : Segment) ≠ 1 := by
+    intro he
+    exact (zero_ne_one : (0 : ℝ) ≠ 1) (congrArg Subtype.val he)
+  let U := {p : Segment × Segment | p.1 ≠ 1}
+  let V := {p : Segment × Segment | p.1 ≠ 0}
+  have cover : hor 0 ∩ D ⊆ U ∪ V := by
+    intro p _
+    by_cases hp : p.1 = 0
+    · exact Or.inl (show p.1 ≠ 1 by rw [hp]; exact ne)
+    · exact Or.inr hp
+  intro h
+  have hs := h (hor 0) D (hk 0) (hc 0) dk dc
+  obtain ⟨p,⟨hp,hd⟩,hu,hv⟩ := hs U V (isOpen_ne_fun continuous_fst continuous_const)
+    (isOpen_ne_fun continuous_fst continuous_const) cover
+    ⟨(0,0),⟨⟨trivial,rfl⟩,Or.inl (Or.inr ⟨rfl,trivial⟩)⟩,ne⟩
+    ⟨(1,0),⟨⟨trivial,rfl⟩,Or.inr ⟨rfl,trivial⟩⟩,ne.symm⟩
+  rcases hd with (ht|hl)|hr
+  · exact ne (Eq.trans (show p.2 = 0 from hp.2).symm ht.2)
+  · exact hv hl.1
+  · exact hu hr.1
+
+theorem square_projection : MonotoneOnto (Prod.fst : Segment × Segment → Segment) := by
+  refine ⟨continuous_fst,fun x => ⟨(x,0),rfl⟩,?_⟩
+  intro x
+  have eq : (Prod.fst : Segment × Segment → Segment) ⁻¹' {x} =
+      ({x} : Set Segment) ×ˢ (univ : Set Segment) := by
+    ext p
+    simp
+  rw [eq]
+  exact isConnected_singleton.prod isConnected_univ
+
+theorem square_edge : IsEmbedding (fun x : Segment => (x,(0 : Segment))) :=
+  ((continuous_id.prodMk continuous_const).isClosedEmbedding
+    (fun _ _ h => congrArg Prod.fst h)).isEmbedding
+
+/-- Problem 9, margin 710. The implication is genuinely applicable to the
+square. Its projection is even open, and the domain is locally connected. -/
+theorem problem9_counterexample :
+    ∃ (A B : Type) (_ : MetricSpace A) (_ : MetricSpace B),
+      Continuum A ∧ LocallyConnectedSpace A ∧ Theorem31Target B ∧
+      (∃ f : A → B, MonotoneOnto f ∧ IsOpenMap f) ∧
+      ((∃ f : A → B, MonotoneOnto f) → ∃ e : B → A, IsEmbedding e) ∧ ¬ Dendrite A := by
+  exact ⟨Segment × Segment,Segment,inferInstance,inferInstance,
+    ⟨inferInstance,inferInstance⟩,square_locally_connected,segment_target,
+    ⟨Prod.fst,square_projection,isOpenMap_fst⟩,fun _ => ⟨_,square_edge⟩,
+    fun h => square_not_unicoherent h.2.2.1⟩
+
+/-- A sufficient extra condition in Problem 9. A light monotone surjection
+has singleton fibers. Transport the arc, intersection and local conditions
+along the resulting homeomorphism. -/
+theorem problem9_of_light {A B : Type*} [MetricSpace A] [MetricSpace B]
+    (ha : Continuum A) (hb : Dendrite B) (f : A → B) (hf : MonotoneOnto f)
+    (hl : ∀ b, IsTotallyDisconnected (f ⁻¹' {b})) : Dendrite A := by
+  haveI : CompactSpace A := ha.1
+  haveI : LocallyConnectedSpace B := hb.2.2.2
+  have hi : Injective f := by
+    intro x y he
+    exact hl (f y) _ (Subset.refl _) (hf.2.2 (f y)).isPreconnected he rfl
+  let e : A ≃ B := Equiv.ofBijective f ⟨hi,hf.2.1⟩
+  let h : A ≃ₜ B := Continuous.homeoOfEquivCompactToT2 (f := e) hf.1
+  refine ⟨ha,?_,?_,h.locallyConnectedSpace⟩
+  · intro x y hxy
+    obtain ⟨g,hg,hx,hy⟩ := hb.2.1 (h x) (h y) (h.injective.ne hxy)
+    exact ⟨h.symm ∘ g,h.symm.isEmbedding.comp hg,
+      (congrArg h.symm hx).trans (h.symm_apply_apply _),
+      (congrArg h.symm hy).trans (h.symm_apply_apply _)⟩
+  · intro C D hc hcc hd hdc
+    apply h.isEmbedding.isInducing.isPreconnected_image.mp
+    rw [Set.image_inter h.injective]
+    exact hb.2.2.1 _ _ (hc.image h.continuous) (hcc.image h h.continuous.continuousOn)
+      (hd.image h.continuous) (hdc.image h h.continuous.continuousOn)
+
+end Square
+
+#print axioms segment_target
+#print axioms problem9_counterexample
+#print axioms problem9_of_light
 #print axioms open_trace
 #print axioms restricted_open_iff
 #print axioms finite_nonwandering

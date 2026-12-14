@@ -1,6 +1,6 @@
 # Chapter 63 · Problems from the Galway Topology Colloquium
 
-Good, Marsh, McCluskey and McMaster, *Open Problems in Topology II* (2007), pp. 679–690. The numbers in parentheses are the margin numbers. [Chapter63.lean](Chapter63.lean) proves the separable universal criterion, the monotone shrinking characterization, a Dowker transfer theorem and two results on assigning topologies. Results credited to other authors are external inputs. “Pending” records a gap in these notes.
+Good, Marsh, McCluskey and McMaster, *Open Problems in Topology II* (2007), pp. 679–690. The numbers in parentheses are the margin numbers. [Chapter63.lean](Chapter63.lean) proves the separable universal criterion, the monotone shrinking characterization and its locally finite refinement, a Dowker transfer theorem and criteria for continuous maps and group actions. Results credited to other authors are external inputs. “Pending” records a gap in these notes.
 
 ## 1.3 (1463) · An intrinsic criterion for a separable parameter
 
@@ -34,23 +34,31 @@ $$S(n,U)=X\setminus\overline{W(n,X\setminus U)}.$$
 
 The complement of $W$ is a closed subset of $U$ containing $S$. The MCP condition for the complementary decreasing sequence gives the cover. Conversely define $W$ by the same formula with $S$ in place of $W$. Then $\overline{W(n,D)}$ misses $S(n,X\setminus D)$. Both constructions preserve monotonicity. Lean proves this in `problem33`.
 
-For an arbitrary countable open cover use the increasing partial unions $U_n$. Set $V_n=U_n\setminus\bigcup_{k<n}\overline{S(k,U_k)}$. A point belongs to $V_n$ at the first $n$ with $x\in U_n$. Some neighborhood $S(k,U_k)$ then misses every $V_n$ with $n>k$. Splitting each $V_n$ by the finitely many original sets through $n$ yields a locally finite open refinement. This last refinement is a prose consequence. The monotonicity assertion applies to the shrinking operator.
+For a countable open cover $(O_i)_{i\in I}$, choose an injection $e:I\to\mathbb N$. Define
+
+$$U_n=\bigcup_{e(i)\le n}O_i,\qquad V_i=O_i\setminus\bigcup_{k<e(i)}\overline{S(k,U_k)}.$$
+
+Each $V_i$ is open. At the first stage $n$ with $x\in U_n$, a covering set $O_i$ with $e(i)\le n$ retains $x$ because every earlier closure lies in $U_k$ for some $k<n$. Some neighborhood $S(k,U_k)$ of $x$ misses all $V_i$ with $e(i)>k$. Only finitely many indices remain. Lean proves the refinement for any countable index type in `CoverShrink.refine_open`. Monotonicity is required of $S$, and the refinement preserves the original indexing.
 
 ## 3.8 and 3.11 (1487, 1490) · Dowker squares
 
 **Yes to both in ZFC.** Take Rudin’s ZFC Dowker space $X$. Its square is normal by the result in [*Normality in products with a countable factor*](https://www.sciencedirect.com/science/article/pii/S0166864110000805). If $X^2\times[0,1]$ were normal, its closed diagonal copy of $X\times[0,1]$ would be normal, a contradiction. Thus $X^2$ is Dowker. Lean proves the last transfer in `dowker_square` by the retraction $((x,y),t)\mapsto(x,t)$. Rudin’s construction and the square normality theorem are external.
 
-## 4.1 and 4.3 (1497) · Assigning a separable metrizable topology
+## 4.1 and 4.3 · Assigning a separable metrizable topology
+
+Question 4.1 has no margin number. Question 4.3 is numbered 1497.
 
 The chapter invites a choice of “nice”. Choose separable metrizable, equivalently second countable metrizable. For **any** self-map, or **any countable** group acting on $X$, such a topology exists precisely when $|X|\le\mathfrak c$.
 
-Necessity follows by coding points by their memberships in a countable base. For sufficiency, take an injection $a:X\to\mathbb R$ and a countable family $g_i$ containing the identity and closed under composition. Pull the topology back from $x\mapsto(a(g_i x))_i$ into the countable power of the line. The identity coordinate implies injectivity. Composition with each $g_j$ reindexes the coordinates, hence is continuous. For one map take all nonnegative iterates. Lean proves both directions in `countable_action` and `single_map`.
+Necessity follows by coding points by their memberships in a countable base. For sufficiency, take an injection $a:X\to\mathbb R$ and a countable family $g_i$ containing the identity and closed under composition. Pull the topology back from $x\mapsto(a(g_i x))_i$ into the countable power of the line. The identity coordinate implies injectivity. Composition with each $g_j$ reindexes the coordinates, hence is continuous. For one map take all nonnegative iterates. Lean proves the second countable statements in `countable_action` and `single_map`. Theorems `problem41` and `problem43_countable` use separable metrizability directly, with an explicit group action in the latter.
 
-For **arbitrary** groups one can also give an algebraic test, in prose. Seek countably many functions $a_n:X\to\mathbb R$ separating points such that for every $g,x,n$ and positive rational $r$ there are $m$ and positive rational $s$ for which
+For **arbitrary** groups, `problem43` proves that such a topology exists exactly when the following coordinate condition holds. Seek countably many functions $a_n:X\to\mathbb R$ separating points such that for every $g,x,n$ and positive rational $r$ there are $m$ and positive rational $s$ for which
 
 $$\bigl(\forall i\le m,\ |a_i(y)-a_i(x)|<s\bigr)\implies |a_n(gy)-a_n(gx)|<r$$
 
-for all $y$. This suffices by the same pullback into the countable product. Conversely in a separable metric topology take distances from a dense sequence. They separate points and generate the topology by the triangle inequality, so continuity gives the finite coordinate bounds. Empty $X$ is immediate. The cardinal bound by itself cannot suffice here. The full permutation group of an uncountable set cannot act continuously in such a topology. If one point is isolated all are. Otherwise distinct points have a nontrivial converging sequence at the first and a sequence of distinct points outside a neighborhood of it near the second. Choose disjoint neighborhoods first and swap corresponding sequence terms, fixing the first point. Continuity fails.
+for all $y$. This suffices by pulling back the countable product topology. Each finite set of inequalities on the left defines a neighborhood of $x$, so each coordinate of the action is continuous. Conversely take distances to a dense sequence $(d_i)$ in a compatible metric. These coordinates separate points. Continuity gives a ball of radius $\delta>0$ at $x$ on which the desired output bound holds. Choose $d_m$ at distance less than $\delta/2$ from $x$, then choose a positive rational $s<\delta/2-d(x,d_m)$. The single input inequality for coordinate $m$ forces $d(y,d_m)<\delta/2$, hence $d(y,x)<\delta$. The proof covers empty $X$ separately.
+
+**Example in prose.** The cardinal bound alone fails for arbitrary groups. The full permutation group of an uncountable set cannot act continuously in such a topology. If one point is isolated all are. Otherwise distinct points have a nontrivial converging sequence at the first and a sequence of distinct points outside a neighborhood of it near the second. Choose disjoint neighborhoods first and swap corresponding sequence terms, fixing the first point. Continuity fails.
 
 ## Other questions and remaining scope
 
