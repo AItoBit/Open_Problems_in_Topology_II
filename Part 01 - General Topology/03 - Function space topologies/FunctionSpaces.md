@@ -15,13 +15,13 @@ D. N. Georgiou, S. D. Iliadis and F. Mynard, *Open Problems in Topology II* (200
 | 5 | 58 | **Lean reduction.** Test membership of an explicit intersection of final topologies. No structural list of qualifying classes is claimed. |
 | 6 | 59 | **Lean criterion.** Add a non-refinement test using the families with discontinuous evaluation. |
 | 7 | 60–61 | Dolecki and Mynard, Theorem 2.9 in the manuscript linked below, states the completely regular case. Neither general separation assertion is verified here. |
-| 8 | 62–63 | **Lean proof for every target containing a Sierpiński subspace.** A conditional Lean converse and a published example yield the classification below. |
+| 8 | 62–63 | **Lean classification.** Exactly the targets containing a Sierpiński subspace detect consonance. The converse uses an explicit dissonant space. |
 | 9 | 64–67 | A retract argument below refutes the locally finite, Alexandroff and Sierpiński-containing versions. The finite case and the full classification are unverified. |
 | 10 | 68 | No universal target constructed or ruled out. |
 | 11 | 69 | No ZFC construction or impossibility proof supplied. Consistency examples would not suffice. |
 | 12 | 70 | **Lean proof.** A basis of compact neighborhoods suffices for all three properties, even for arbitrary targets. |
 | 13 | 71–73 | No non-locally-compact example or stronger example established. |
-| 14 | 74 | **Lean proof.** It suffices that the target contains a Sierpiński subspace. |
+| 14 | 74 | **Lean classification for all sources.** A target works uniformly exactly when it contains a Sierpiński subspace. |
 | 15 | 75 | No completely regular counterexample or impossibility proof supplied. |
 | 16 | 76–78 | **Lean results.** Part 1 follows from the target condition in 8. For parts 2 and 3, compact neighborhoods suffice independently of the premise. No general classification is asserted. |
 | 17 | 79–81 | No characterization by maps from regular locally compact spaces established. |
@@ -50,15 +50,29 @@ The greatest splitting topology for $A$ is $P_A$. Problem 5 thus reduces to chec
 
 ## Which targets detect consonance?
 
-For arbitrary source spaces, a target detects consonance exactly when it contains a copy of the Sierpiński space. Here the quantifier over sources includes spaces without separation axioms.
+Theorems `problem8_iff` and `problem14_uniform_iff` show that the following are equivalent. The source spaces need not satisfy any separation axiom.
+
+1. $Z$ contains a copy of the Sierpiński space.
+2. Every $Z$-consonant space is consonant.
+3. Every $Z$-harmonic space is consonant.
 
 **Forward construction.** Suppose $a,b\in Z$ have an open set $D$ containing $a$ and missing $b$, and every open set containing $b$ contains $a$. To express any open $U\subseteq W$, send points of $U$ to $a$ and all others to $b$. This map is continuous and pulls $D$ back to $U$. Postcomposition is continuous for the compact-open topology. Every Isbell subbasic set for target $W$ therefore comes from one for target $Z$. This proves `consonance_transfer`, with no local finiteness assumption.
 
-**Converse.** Start with a dissonant space $Y$. Adjoin a point $p$ so that the nonempty opens are precisely $V\cup\{p\}$ for open $V\subseteq Y$. For a target without a Sierpiński pair, each open target set has either empty or full inverse image under every continuous map from the enlarged space. Otherwise the image of $p$ and the image of a point outside the inverse image would witness a Sierpiński pair. Consequently a single compact singleton test, together with the trivial opens, covers all Isbell subbasic cases.
+**A dissonant source.** The proof of `column_dissonant` works on $I\times I$ for every infinite set $I$, for example $I=\mathbb N$. Declare a nonempty set open when it is cofinite in all but finitely many columns $\{i\}\times I$. This defines a topology since finite intersections preserve cofiniteness within each column outside the union of the finite exceptional sets.
+
+Let $H$ consist of the open sets meeting every column. If a union of open sets belongs to $H$, one nonempty member meets all but finitely many columns. Choose one more member for each missed column. This proves Scott openness.
+
+Every compact $K$ misses some column. Otherwise choose $(i,f(i))\in K$ for every $i$. For each $i$, take the complement of the graph of $f$ and add back column $i$. These open sets cover the space, but only the $i$th set covers $(i,f(i))$, precluding a finite subcover of $K$.
+
+The Isbell test for $H$ and the open singleton of the Sierpiński space contains the constant true map. If it were compact-open, a finite union of compact tests would give a compact $K$ such that every open superset of $K$ belongs to $H$. Removing a column missed by $K$ gives an open superset contradicting this conclusion.
+
+**Converse for Problems 8 and 14.** Adjoin a point $p$ to the dissonant space $Y$ just constructed. The nonempty opens are precisely $V\cup\{p\}$ for open $V\subseteq Y$. For a target without a Sierpiński pair, each open target set has either empty or full inverse image under every continuous map from the enlarged space. Otherwise the image of $p$ and the image of a point outside the inverse image would witness a Sierpiński pair.
+
+Thus the inverse image of an open set $U$ under evaluation is $[\{p\},U]\times (Y\cup\{p\})$. Evaluation is continuous for the compact-open topology. By the splitting property this gives equality of all three topologies (`harmonic_of_generic`).
 
 The enlarged space remains dissonant. Extend Sierpiński-valued maps by sending $p$ to the open point. This operation is compact-open continuous because $Y$ is closed, and intersection with $Y$ preserves compactness. Every Scott-open family on $Y$ lifts by inverse image along the inclusion. Consequently equality of the two topologies for Sierpiński maps on the enlarged space would imply the same equality on $Y$.
 
-The Lean theorem `problem8_iff` takes the existence of a dissonant example as an explicit hypothesis. The chapter, p. 19, supplies the rationals, citing [Costantini and Watson (1998)](https://www.sciencedirect.com/science/article/pii/S0166864197000965). That external theorem has not been formalized in this file. In particular the implication holds for all locally finite targets containing the Sierpiński space. The Alexandroff condition alone fails, for example for a singleton target.
+This proves both uniform classifications in Lean. In particular every locally finite target containing a Sierpiński subspace detects consonance. The Alexandroff condition alone fails even for a one-point target (`problem8_subsingleton`). The result for Problem 14 classifies targets that work for every source. Individual pairs can also satisfy the implication for other reasons.
 
 ## Additional consequences
 
@@ -68,6 +82,6 @@ For Problem 12 the hypothesis is that inside every open neighborhood of any poin
 
 ## Verification and further reference
 
-The source compiles with Lean 4.24.0 and Mathlib revision `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. In an environment with these dependencies, run `lake env lean FunctionSpaces.lean` from this folder. The 22 public theorem checks report only `propext`, `Classical.choice`, and `Quot.sound`. No new axiom is declared.
+The source compiles with Lean 4.24.0 and Mathlib revision `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. In an environment with these dependencies, run `lake env lean FunctionSpaces.lean` from this folder. The 26 public theorem checks report only `propext`, `Classical.choice`, and `Quot.sound`. No new axiom is declared.
 
 S. Dolecki and F. Mynard, [When is the Isbell topology a group topology?](https://dolecki.perso.math.cnrs.fr/Isbellgroup0522.pdf), Proposition 2.4 and Theorem 2.9. The former treats completely regular sources with real targets, a different quantifier restriction from Problem 8 above.

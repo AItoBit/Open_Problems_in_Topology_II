@@ -4,19 +4,35 @@ Jonathan M. Borwein and Warren B. Moors, *Open Problems in Topology II* (2007), 
 
 [Lean source](Chapter50.lean) · Namespace `TopologyII.Namioka`
 
-**Questions 8.2 and 8.3 admit exact tests using spaces of functions.** These criteria replace a joint continuity conclusion on a dense $G_\delta$ set by a local oscillation condition. They do not give a list of spaces recognizable from elementary topological invariants. As an application, Lean verifies the co-Namioka property of every compact metric space.
+**Questions 8.2 and 8.3 admit exact tests using spaces of functions.** For Question 8.2 the test uses only compact families of continuous functions on the given space. For Question 8.3 it still quantifies over Baire test domains. Lean also verifies that every separable Baire space is Namioka and every compact metric space is co-Namioka.
 
 ## Question 8.2 · 1167
 
-For a Baire space $X$, the following are equivalent.
+A space $X$ is Namioka if for every compact Hausdorff $Y$ and separately continuous $f:X\times Y\to\mathbb R$, some dense $G_\delta$ set $D\subseteq X$ has joint continuity at every point of $D\times Y$.
 
-1. For every compact Hausdorff $Y$ and separately continuous $f:X\times Y\to\mathbb R$, there is a dense $G_\delta$ subset $D$ of $X$ on whose fibres $f$ is jointly continuous at every point.
-2. For every pointwise compact family $K\subseteq C(X,\mathbb R)$, every $\epsilon>0$ and every nonempty open $U\subseteq X$, some nonempty open $V\subseteq U$ satisfies
-   $$|g(s)-g(t)|<\epsilon\quad(g\in K,\ s,t\in V).$$
+**Arbitrary spaces.** By `namioka_iff_dense_equicontinuity`, $X$ is Namioka if and only if every pointwise compact family $K\subseteq C(X,\mathbb R)$ has a dense set of points of equicontinuity. In other words, every nonempty open set contains a point $x$ such that for each $\epsilon>0$ some neighborhood $V$ of $x$ satisfies
 
-For necessity use the separately continuous evaluation function on $X\times K$. For sufficiency use the pointwise compact family $K=\{f(\cdot,y):y\in Y\}$, a continuous image of $Y$ in the product topology. Thus the tests only use compact families of functions on $X$. The two formal results are `compact_family_necessary` and `CompactFamilyTest.fibres`. Necessity only needs test spaces in the universe of $X$, while sufficiency allows compact parameter spaces in any universe.
+$$|g(s)-g(t)|<\epsilon\qquad(g\in K,\ s,t\in V).$$
 
-The Baire hypothesis is needed for the sufficiency argument. To state the criterion on arbitrary spaces, require both Baireness and condition 2. Necessity of Baireness for Namioka spaces is the external result cited by the chapter on p. 556, reference [72], outside this Lean file.
+For necessity use the separately continuous evaluation function on $X\times K$. For sufficiency use the pointwise compact family $K=\{f(\cdot,y):y\in Y\}$, the continuous image of $Y$ in the product topology. The countable intersection of the open sets of small oscillation described below contains the given dense set of equicontinuity points. Hence it is dense without a Baire assumption. Testing compact Hausdorff spaces in the universe of $X$ suffices, and `DenseEquicontinuityTest.fibres` allows compact parameter spaces in any universe.
+
+**Completely regular spaces.** By `namioka_iff_compact_family`, it suffices and is necessary that for every such $K$, each $\epsilon>0$ and each nonempty open $U\subseteq X$, some nonempty open $V\subseteq U$ satisfies the displayed inequality. Here $V$ may be chosen separately for each scale, with no common point specified. The same equivalence holds for Baire spaces by `compact_family_necessary` and `CompactFamilyTest.fibres`.
+
+### Why the local test forces Baireness under complete regularity
+
+The proof of `CompactFamilyTest.baire` also gives the Baire implication cited on p. 556, reference [72], for completely regular domains. Suppose a nonempty open $U$ misses the intersection of open dense sets $D_n$. Put $W_n=U\cap\bigcap_{j\le n}D_j$. In each $W_n$, choose by maximality a family of continuous $[0,1]$-valued functions with pairwise disjoint cozero sets contained in $W_n$. Their cozero sets have dense union in $W_n$, since complete regularity supplies another function inside any missed nonempty open set.
+
+For each function include all its compositions with
+$$p_k(t)=\max(0,\min(1,kt,3-kt)),\qquad k\in\mathbb N.$$
+For $0<t\le1$, some $k$ has $1\le kt\le2$, so $p_k(t)=1$. Only finitely many $k$ give nonzero values. Thus every nonempty open subset of $W_n$ contains a point where some composition equals $1$. Each point lies in only finitely many $W_n$ and at most one original cozero set per level. Consequently all but finitely many compositions vanish at any fixed point. Adjoining the zero function makes this family pointwise compact by convergence along the cofinite filter.
+
+Given nonempty open $V\subseteq U$, pick $x\in V$ and $n$ with $x\notin D_n$. The open set $V\cap W_n$ is nonempty. Some level-$n$ function attains $1$ there and vanishes at $x$, contradicting the local test at $\epsilon=1$.
+
+**Scope of the Baire implication.** The definition on pp. 555–556 imposes no explicit separation condition on $X$. Taken literally it admits a non-Baire Namioka space, as verified in `cofinite_naturals`. On $\mathbb N$ with the cofinite topology any two nonempty open sets intersect, so continuous real-valued functions are constant. Every separately continuous function therefore depends only on the second variable and is jointly continuous. The complements of the singletons are dense open sets with empty intersection. This $T_1$ example explains the need for a hypothesis in the Baire implication.
+
+**Separable Baire case.** Restricting $K$ to a countable dense subset of $X$ gives a continuous injection into a countable product of real lines. By compactness this is an embedding, so $K$ is metrizable. Apply the compact metric case below to evaluation on $X\times K$ to obtain the local test. This proves `separable_baire`, the separable case of item (ii) on p. 556.
+
+Piotrowski and Waller, [*Baire and weakly Namioka spaces*](https://arxiv.org/abs/1207.3436) [[4]](https://consensus.app/papers/piotrowski-waller-baire-and-weakly-namioka-spaces/w:1325d9f8-3720-40c8-b260-08b78f00f50f/?utm_source=chatgpt), give the complete regularity hypothesis in the statement about Baireness. The cofinite example above explains its role.
 
 ## Question 8.3 · 1168
 
@@ -50,4 +66,4 @@ The key formal statements are `fibre_small`, `joint_of_good` and `fibres_iff_loc
 | 7.1 · 1165 | Yes by H. Pfitzner, [*Boundaries for Banach spaces determine weak compactness*](https://arxiv.org/abs/0807.2810). This is an external theorem. |
 | 8.1 · 1166 | No by [*On a problem of Talagrand concerning separately continuous functions*](https://doi.org/10.1017/S1474748019000677), which gives a separately continuous function with no joint continuity point. This construction is external. |
 
-All eleven theorems in the file include axiom checks. Lean reported only `propext`, `Classical.choice` and `Quot.sound`.
+All 24 theorems in the file include axiom checks. Lean reported only `propext`, `Classical.choice` and `Quot.sound`.

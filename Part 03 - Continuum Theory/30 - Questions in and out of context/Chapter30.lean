@@ -1,3 +1,6 @@
+import Mathlib.Topology.Metrizable.Uniformity
+import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Sequences
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.Homeomorph.Lemmas
@@ -256,6 +259,282 @@ theorem problem25_double [CompactSpace K] [ConnectedSpace K] (h : ManyDense K) :
 end Construction
 
 #print axioms problem25_double
+
+/- The missing input to the double construction. Use the inverse limit of
+the full tent. Each coordinate admits a continuous section through any point. -/
+namespace FullTent
+open TopologicalSpace
+
+abbrev I := Icc (0 : ℝ) 1
+
+def tent (t : I) : I :=
+  ⟨2 * min t.val (1 - t.val), by
+    obtain ⟨h0,h1⟩ := t.property
+    constructor
+    · exact mul_nonneg (by norm_num) (le_min h0 (sub_nonneg.mpr h1))
+    · linarith [min_le_left t.val (1-t.val),min_le_right t.val (1-t.val)]⟩
+
+theorem ct : Continuous tent :=
+  (continuous_const.mul (continuous_subtype_val.min
+    (continuous_const.sub continuous_subtype_val))).subtype_mk _
+
+def left (t : I) : I := ⟨t.val / 2, by
+  obtain ⟨h0,h1⟩ := t.property
+  constructor <;> linarith⟩
+
+def right (t : I) : I := ⟨1 - t.val / 2, by
+  obtain ⟨h0,h1⟩ := t.property
+  constructor <;> linarith⟩
+
+theorem tl (t : I) : tent (left t) = t := by
+  apply Subtype.ext
+  change 2 * min (t.val/2) (1-t.val/2) = t.val
+  rw [min_eq_left (by linarith [t.property.2])]
+  linarith
+
+theorem tr (t : I) : tent (right t) = t := by
+  apply Subtype.ext
+  change 2 * min (1-t.val/2) (1-(1-t.val/2)) = t.val
+  rw [min_eq_right (by linarith [t.property.2])]
+  linarith
+
+abbrev K := {x : ℕ → I // ∀ n, tent (x (n+1)) = x n}
+
+def coord (n : ℕ) (x : K) : I := x.val n
+
+theorem cc (n : ℕ) : Continuous (coord n) :=
+  (continuous_apply n).comp continuous_subtype_val
+
+theorem compat (n : ℕ) (x : K) : tent (coord (n+1) x) = coord n x := x.property n
+
+instance compactK : CompactSpace K := by
+  apply isCompact_iff_compactSpace.mp
+  have he : {x : ℕ → I | ∀ n, tent (x (n+1)) = x n} =
+      ⋂ n : ℕ, {x : ℕ → I | tent (x (n+1)) = x n} := by ext x; simp
+  change IsCompact {x : ℕ → I | ∀ n, tent (x (n+1)) = x n}
+  rw [he]
+  exact (isClosed_iInter fun n => isClosed_eq
+    (ct.comp (continuous_apply (n+1))) (continuous_apply n)).isCompact
+
+theorem same {x y : K} {i j : ℕ} (h : i ≤ j) (he : coord j x = coord j y) :
+    coord i x = coord i y := by
+  induction j, h using Nat.le_induction with
+  | base => exact he
+  | succ j _ ih =>
+    apply ih
+    rw [← compat j x, ← compat j y, he]
+
+/-- Compactness turns agreement in a late coordinate into membership
+in any prescribed neighborhood. -/
+theorem cylinder {U : Set K} (ho : IsOpen U) {x : K} (hx : x ∈ U) :
+    ∃ n : ℕ, ∀ y : K, coord n y = coord n x → y ∈ U := by
+  let F (i : ℕ) := Uᶜ ∩ {y : K | coord i y = coord i x}
+  have cl (i : ℕ) : IsClosed (F i) :=
+    ho.isClosed_compl.inter (isClosed_eq (cc i) continuous_const)
+  have dec (i : ℕ) : F (i+1) ⊆ F i :=
+    fun _ hy => ⟨hy.1, same (Nat.le_succ i) hy.2⟩
+  by_contra! h
+  have ne (i : ℕ) : (F i).Nonempty := by
+    obtain ⟨y,he,hn⟩ := h i
+    exact ⟨y,hn,he⟩
+  obtain ⟨y,hy⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed
+    F dec ne (cl 0).isCompact cl
+  have he : y = x := Subtype.ext (funext fun i => (mem_iInter.mp hy i).2)
+  exact (mem_iInter.mp hy 0).1 (he.symm ▸ hx)
+
+def branch (a : I) : I → I := if a.val ≤ 1 - a.val then left else right
+
+theorem cb (a : I) : Continuous (branch a) := by
+  unfold branch
+  split
+  · exact (continuous_subtype_val.div_const (2:ℝ)).subtype_mk _
+  · exact (continuous_const.sub (continuous_subtype_val.div_const (2:ℝ))).subtype_mk _
+
+theorem tb (a t : I) : tent (branch a t) = t := by
+  unfold branch
+  split
+  · exact tl t
+  · exact tr t
+
+theorem bt (a : I) : branch a (tent a) = a := by
+  unfold branch
+  split
+  next h =>
+    apply Subtype.ext
+    change 2 * min a.val (1-a.val) / 2 = a.val
+    rw [min_eq_left h]
+    linarith
+  next h =>
+    apply Subtype.ext
+    change 1 - 2 * min a.val (1-a.val) / 2 = a.val
+    rw [min_eq_right (le_of_not_ge h)]
+    linarith
+
+def tailSeq (x : K) (m : ℕ) (t : I) : ℕ → I
+  | 0 => t
+  | k+1 => branch (coord (m+k+1) x) (tailSeq x m t k)
+
+def entry (x : K) (m : ℕ) (t : I) (i : ℕ) : I :=
+  if i < m then tent^[m-i] t else tailSeq x m t (i-m)
+
+theorem at_m (x : K) (m : ℕ) (t : I) : entry x m t m = t := by
+  simp [entry, tailSeq]
+
+theorem link (x : K) (m : ℕ) (t : I) (i : ℕ) :
+    tent (entry x m t (i+1)) = entry x m t i := by
+  rcases lt_trichotomy (i+1) m with h|rfl|h
+  · rw [entry, if_pos h, entry, if_pos (by omega : i < m),
+      show m-i = (m-(i+1))+1 by omega, Function.iterate_succ_apply']
+  · rw [at_m, entry, if_pos (by omega : i < i+1), Nat.add_sub_cancel_left]
+    rfl
+  · rw [entry, if_neg (by omega : ¬ i+1 < m), entry, if_neg (by omega : ¬ i < m),
+      show i+1-m = (i-m)+1 by omega, tailSeq, tb]
+
+def arc (x : K) (m : ℕ) (t : I) : K := ⟨entry x m t, link x m t⟩
+
+theorem arc_coord (x : K) (m : ℕ) (t : I) : coord m (arc x m t) = t :=
+  at_m x m t
+
+theorem through (x : K) (m : ℕ) : arc x m (coord m x) = x := by
+  have h (k : ℕ) : tailSeq x m (coord m x) k = coord (m+k) x := by
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+      rw [tailSeq, ih, ← compat (m+k) x, bt]
+      rfl
+  apply Subtype.ext
+  funext i
+  change coord i (arc x m (coord m x)) = coord i x
+  rcases le_total i m with hi|hi
+  · exact same hi (arc_coord x m _)
+  · change entry x m (coord m x) i = coord i x
+    rw [entry, if_neg (not_lt.mpr hi), h, Nat.add_sub_of_le hi]
+
+theorem ca (x : K) (m : ℕ) : Continuous (arc x m) := by
+  have c (k : ℕ) : Continuous (fun t => tailSeq x m t k) := by
+    induction k with
+    | zero => exact continuous_id
+    | succ k ih => exact (cb _).comp ih
+  apply Continuous.subtype_mk
+  apply continuous_pi
+  intro i
+  by_cases hi : i < m
+  · simp only [entry, if_pos hi]
+    exact ct.iterate (m-i)
+  · simp only [entry, if_neg hi]
+    exact c _
+
+/-- Two distinct continuations exist above every finite prefix, even if
+the first step is the common vertex of the two branches. -/
+theorem fork (n : ℕ) (x : K) :
+    ∃ y z : K, coord n y = coord n x ∧ coord n z = coord n x ∧ y ≠ z := by
+  let v := left (coord n x)
+  let y := arc x (n+2) (left v)
+  let z := arc x (n+2) (right v)
+  refine ⟨y,z,?_,?_,?_⟩
+  · rw [← compat n y, ← compat (n+1) y, show coord (n+2) y = left v from arc_coord ..,
+      tl, show tent v = coord n x from tl _]
+  · rw [← compat n z, ← compat (n+1) z, show coord (n+2) z = right v from arc_coord ..,
+      tr, show tent v = coord n x from tl _]
+  · intro h
+    have e : left v = right v :=
+      (arc_coord x (n+2) (left v)).symm.trans ((congrArg (coord (n+2)) h).trans (arc_coord ..))
+    have ev := congrArg Subtype.val e
+    change (coord n x).val / 2 / 2 = 1 - (coord n x).val / 2 / 2 at ev
+    linarith [(coord n x).property.2]
+
+theorem empty_arc (x : K) (m : ℕ) : interior (range (arc x m)) = ∅ := by
+  by_contra hn
+  obtain ⟨p,hp⟩ := nonempty_iff_ne_empty.mpr hn
+  obtain ⟨n,h⟩ := cylinder isOpen_interior hp
+  obtain ⟨y,z,hy,hz,hne⟩ := fork (max m n) p
+  obtain ⟨s,rfl⟩ := interior_subset (h y (same (le_max_right m n) hy))
+  obtain ⟨t,rfl⟩ := interior_subset (h z (same (le_max_right m n) hz))
+  have e := same (le_max_left m n) (hy.trans hz.symm)
+  rw [arc_coord,arc_coord] at e
+  exact hne (congrArg (arc x m) e)
+
+theorem connected_arc (x : K) (m : ℕ) : IsConnected (range (arc x m)) := by
+  haveI : ConnectedSpace I := isConnected_iff_connectedSpace.mp
+    (isConnected_Icc (show (0:ℝ) ≤ 1 from zero_le_one))
+  exact isConnected_range (ca x m)
+
+theorem classes_dense (x : K) : Dense {y | Tendril x y} := by
+  intro p
+  apply mem_closure_iff.mpr
+  intro U hu hp
+  obtain ⟨n,h⟩ := cylinder hu hp
+  exact ⟨_,h (arc x n (coord n p)) (arc_coord ..),range (arc x n),
+    isCompact_range (ca x n),connected_arc x n,empty_arc x n,
+    ⟨_,through x n⟩,mem_range_self _⟩
+
+def zeroPoint : K := ⟨fun _ => ⟨0,le_rfl,zero_le_one⟩, by
+  intro n
+  apply Subtype.ext
+  simp [tent]⟩
+
+def highPoint : K := ⟨fun _ => ⟨2/3, by constructor <;> norm_num⟩, by
+  intro n
+  apply Subtype.ext
+  change 2 * min (2/3:ℝ) (1-2/3) = 2/3
+  rw [min_eq_right (by norm_num)]
+  norm_num⟩
+
+/-- A compact connected set through the two fixed threads projects onto
+every interval. The projection at level n+1 already contains [0,2/3]. -/
+theorem separate : ¬ Tendril zeroPoint highPoint := by
+  rintro ⟨A,hc,hconn,hn,hz,hh⟩
+  have onto (n : ℕ) (t : I) : ∃ y ∈ A, coord n y = t := by
+    have c := (hconn.image (coord (n+1)) (cc _).continuousOn).isPreconnected
+    have h : left t ∈ Icc (coord (n+1) zeroPoint) (coord (n+1) highPoint) := by
+      change 0 ≤ t.val/2 ∧ t.val/2 ≤ (2/3:ℝ)
+      constructor <;> linarith [t.property.1, t.property.2]
+    obtain ⟨y,hy,he⟩ := c.Icc_subset (mem_image_of_mem _ hz) (mem_image_of_mem _ hh) h
+    refine ⟨y,hy,?_⟩
+    rw [← compat n y, he, tl]
+  have all : A = univ := by
+    apply eq_univ_of_forall
+    intro x
+    by_contra h
+    obtain ⟨n,hl⟩ := cylinder hc.isClosed.isOpen_compl h
+    obtain ⟨y,hy,he⟩ := onto n (coord n x)
+    exact hl y he hy
+  rw [all,interior_univ] at hn
+  exact (show zeroPoint ∈ (∅ : Set K) by rw [← hn]; trivial)
+
+theorem many : ManyDense K := ⟨classes_dense,zeroPoint,highPoint,separate⟩
+
+/-- Each class is connected, since every witnessing continuum is in the
+class. The closure of just one of these classes suffices. -/
+instance connectedK : ConnectedSpace K := by
+  let A := {y : K | Tendril zeroPoint y}
+  have sub (T : Set K) (ht : IsCompact T) (ct : IsConnected T)
+      (nt : interior T = ∅) (hz : zeroPoint ∈ T) : T ⊆ A :=
+    fun _ hy => ⟨T,ht,ct,nt,hz,hy⟩
+  have c : IsPreconnected A := by
+    apply isPreconnected_of_forall_pair
+    rintro a ⟨S,hs,cs,ns,zs,ha⟩ b ⟨T,ht,ct,nt,zt,hb⟩
+    exact ⟨S ∪ T,union_subset (sub S hs cs ns zs) (sub T ht ct nt zt),
+      Or.inl ha,Or.inr hb, cs.isPreconnected.union zeroPoint zs zt ct.isPreconnected⟩
+  have d : Dense A := classes_dense zeroPoint
+  apply connectedSpace_iff_univ.mpr
+  exact ⟨⟨zeroPoint,mem_univ _⟩, d.closure_eq ▸ c.closure⟩
+
+end FullTent
+
+/-- Problem 25 (544). A decomposable metric continuum whose tendril
+classes are dense and which has at least two such classes. -/
+theorem problem25 :
+    ∃ (X : Type) (_ : MetricSpace X), CompactSpace X ∧ ConnectedSpace X ∧
+      Decomposable X ∧ ManyDense X := by
+  letI : TopologicalSpace.MetrizableSpace FullTent.K :=
+    (Topology.IsEmbedding.subtypeVal (p := fun x : ℕ → FullTent.I =>
+      ∀ n, FullTent.tent (x (n+1)) = x n)).metrizableSpace
+  letI : MetricSpace FullTent.K := TopologicalSpace.metrizableSpaceMetric FullTent.K
+  obtain ⟨g,_,hk,hc,hd,hm⟩ := problem25_double (K := FullTent.K) FullTent.many
+  exact ⟨Double g,inferInstance,hk,hc,hd,hm⟩
+
+#print axioms problem25
 
 /-- In a homogeneous space, even a dense class with nonempty interior is full. -/
 theorem problem24_homogeneous [T2Space X]

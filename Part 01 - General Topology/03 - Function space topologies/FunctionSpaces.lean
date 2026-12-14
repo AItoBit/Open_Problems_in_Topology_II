@@ -295,30 +295,39 @@ theorem consonance_of_harmonic (hs : HasSierpinski Z)
     (h : co Y Z = ib Y Z ∧ ib Y Z = finest Y Z) : co Y W = ib Y W :=
   consonance_transfer hs h.1
 
-/-- For a space with a point belonging to every nonempty open set, any continuous
-map to an R₀ target has only empty or total preimages of open sets. -/
+/-- If the source has a generic point and the target has no Sierpiński
+pair, every open target set has empty or total preimage. Thus evaluation
+for the compact-open topology reduces to evaluation at one point. -/
+theorem harmonic_of_generic (hn : ¬ HasSierpinski Z) (p : Y)
+    (hp : ∀ A : Set Y, IsOpen A → ∀ y ∈ A, p ∈ A) :
+    co Y Z = ib Y Z ∧ ib Y Z = finest Y Z := by
+  have hj : @Joint Y Z _ _ C(Y, Z) (co Y Z) id := by
+    letI : TopologicalSpace C(Y, Z) := co Y Z
+    apply continuous_def.mpr
+    intro U hU
+    have eq : (fun q : C(Y, Z) × Y => q.1 q.2) ⁻¹' U = Prod.fst ⁻¹' box ({p},U) := by
+      ext ⟨g,y⟩
+      constructor
+      · intro hy x hx
+        obtain rfl : x = p := hx
+        exact hp _ (hU.preimage (map_continuous g)) y hy
+      · intro h
+        by_contra hy
+        exact hn ⟨g p, g y, U, hU, h (mem_singleton _), hy,
+          fun V op hV => hp _ (op.preimage (map_continuous g)) y hV⟩
+    change IsOpen ((fun q : C(Y, Z) × Y => q.1 q.2) ⁻¹' U)
+    rw [eq]
+    exact (@isOpen_generateFrom_of_mem _ (coBasis Y Z) _
+      ⟨{p},U,isCompact_singleton,hU,rfl⟩).preimage continuous_fst
+  have cmp : co Y Z ≤ finest Y Z := by
+    intro W hW
+    exact @DirectOpen.preimage Y Z _ _ W hW C(Y, Z) (co Y Z) id hj
+  exact ⟨le_antisymm (cmp.trans finest_le_ib) ib_le_co,
+    le_antisymm (ib_le_co.trans cmp) finest_le_ib⟩
+
 theorem co_eq_ib_of_generic (hn : ¬ HasSierpinski Z) (p : Y)
-    (hp : ∀ A : Set Y, IsOpen A → ∀ y ∈ A, p ∈ A) : co Y Z = ib Y Z := by
-  refine le_antisymm (le_generateFrom_iff_subset_isOpen.mpr ?_) ib_le_co
-  rintro B ⟨H,U,hH,hU,rfl⟩
-  letI : TopologicalSpace C(Y, Z) := co Y Z
-  change IsOpen {f : C(Y, Z) | f ⁻¹' U ∈ H}
-  apply isOpen_iff_forall_mem_open.mpr
-  intro f hf
-  by_cases he : f ⁻¹' U = ∅
-  · refine ⟨univ, fun g _ => ?_, isOpen_univ, mem_univ _⟩
-    exact hH.upper _ hf _ (hU.preimage (map_continuous g)) (he ▸ empty_subset _)
-  · obtain ⟨y,hy⟩ := nonempty_iff_ne_empty.mpr he
-    refine ⟨box ({p},U), ?_, @isOpen_generateFrom_of_mem _ (coBasis Y Z) _
-      ⟨{p},U,isCompact_singleton,hU,rfl⟩, ?_⟩
-    · intro g hg
-      refine hH.upper _ hf _ (hU.preimage (map_continuous g)) ?_
-      intro x _
-      by_contra hx
-      exact hn ⟨g p, g x, U, hU, hg (mem_singleton _), hx,
-        fun V op hV => hp _ (op.preimage (map_continuous g)) x hV⟩
-    · rintro x (rfl : x = p)
-      exact hp _ (hU.preimage (map_continuous f)) y hy
+    (hp : ∀ A : Set Y, IsOpen A → ∀ y ∈ A, p ∈ A) : co Y Z = ib Y Z :=
+  (harmonic_of_generic hn p hp).1
 
 /-- Preimages along a continuous map pull a Scott test on the domain back to
 a Scott test on the codomain. -/
@@ -426,17 +435,163 @@ theorem consonance_from_plus (h : co (Option Y) Prop = ib (Option Y) Prop) :
   exact @Continuous.isOpen_preimage _ _ (co Y Prop) (co (Option Y) Prop) _
     extend_co _ ho
 
-/-- Problem 8, including the converse given any dissonant space in the source
-universe. The text (p. 19) supplies the rational numbers as such a space. -/
-theorem problem8_iff (bad : co Y Prop ≠ ib Y Prop) :
-    (∀ (T : Type u) [TopologicalSpace T], co T Z = ib T Z → co T Prop = ib T Prop) ↔
+/-- A compact-open neighborhood of the constant true map contains all
+indicators of open sets containing some fixed compact set. -/
+private theorem compact_test {B : Set C(Y,Prop)} (op : @IsOpen _ (co Y Prop) B)
+    (ht : (⟨fun _ => True, continuous_const⟩ : C(Y,Prop)) ∈ B) :
+    ∃ K : Set Y, IsCompact K ∧ ∀ g : C(Y,Prop), (∀ y ∈ K, g y) → g ∈ B := by
+  change GenerateOpen (coBasis Y Prop) B at op
+  induction op with
+  | basic _ hb =>
+    obtain ⟨K,U,hK,_,rfl⟩ := hb
+    refine ⟨K,hK,fun g hg y hy => ?_⟩
+    change g y ∈ U
+    rw [eq_true (hg y hy)]
+    exact ht hy
+  | univ => exact ⟨∅,isCompact_empty,fun _ _ => mem_univ _⟩
+  | inter _ _ _ _ ih ih' =>
+    obtain ⟨K,hK,k⟩ := ih ht.1
+    obtain ⟨L,hL,l⟩ := ih' ht.2
+    exact ⟨K ∪ L,hK.union hL,fun g h =>
+      ⟨k g (fun y hy => h y (Or.inl hy)),l g (fun y hy => h y (Or.inr hy))⟩⟩
+  | sUnion _ _ ih =>
+    obtain ⟨A,hA,h⟩ := mem_sUnion.mp ht
+    obtain ⟨K,hK,k⟩ := ih A hA h
+    exact ⟨K,hK,fun g hg => mem_sUnion.mpr ⟨A,hA,k g hg⟩⟩
+
+section Columns
+
+variable {ι : Type u}
+
+/-- Every nonempty open set is cofinite in all but finitely many columns. -/
+def columnTopology (ι : Type u) : TopologicalSpace (ι × ι) where
+  IsOpen U := U.Nonempty → {i : ι | {j : ι | (i,j) ∉ U}.Infinite}.Finite
+  isOpen_univ _ := by simp
+  isOpen_inter U V hu hv := by
+    rintro ⟨x,hx,hx'⟩
+    refine ((hu ⟨x,hx⟩).union (hv ⟨x,hx'⟩)).subset ?_
+    intro i hi
+    by_contra hn
+    simp only [mem_union,mem_setOf_eq,not_or,not_infinite] at hn
+    exact hi ((hn.1.union hn.2).subset (fun j hj => not_and_or.mp hj))
+  isOpen_sUnion S h := by
+    rintro ⟨x,hx⟩
+    obtain ⟨U,hU,hxU⟩ := mem_sUnion.mp hx
+    refine (h U hU ⟨x,hxU⟩).subset ?_
+    exact fun i hi hfin => hi (hfin.subset fun j hj hjU =>
+      hj (mem_sUnion.mpr ⟨U,hU,hjU⟩))
+
+local instance instColumns : TopologicalSpace (ι × ι) := columnTopology ι
+
+variable [Infinite ι]
+
+/-- Meeting all columns is a Scott-open condition. A single nonempty
+member of a cover already meets all but finitely many columns. -/
+private theorem meet_columns : CompactFamily
+    {U : Set (ι × ι) | IsOpen U ∧ ∀ i, ∃ j, (i,j) ∈ U} where
+  opens _ h := h.1
+  upper _ h _ op sub := ⟨op,fun i => (h.2 i).imp fun _ hj => sub hj⟩
+  finite S op h := by
+    classical
+    obtain ⟨i⟩ := (inferInstance : Nonempty ι)
+    obtain ⟨j,hj⟩ := h.2 i
+    obtain ⟨A,hA,ha⟩ := mem_sUnion.mp hj
+    let E := {k : ι | {l : ι | (k,l) ∉ A}.Infinite}
+    have fin : E.Finite := op A hA ⟨(i,j),ha⟩
+    have witnesses (k : E) : ∃ U ∈ S, ∃ l, (k.val,l) ∈ U := by
+      obtain ⟨l,hl⟩ := h.2 k.val
+      obtain ⟨U,hU,hu⟩ := mem_sUnion.mp hl
+      exact ⟨U,hU,l,hu⟩
+    choose f hf hhit using witnesses
+    letI : Finite E := fin
+    have sub : insert A (range f) ⊆ S := insert_subset hA (range_subset_iff.mpr hf)
+    refine ⟨_,(finite_range f).insert A,sub,isOpen_sUnion (fun U hu => op U (sub hu)),?_⟩
+    intro k
+    by_cases hk : k ∈ E
+    · obtain ⟨l,hl⟩ := hhit ⟨k,hk⟩
+      exact ⟨l,mem_sUnion.mpr ⟨_,Or.inr (mem_range_self _),hl⟩⟩
+    · have hfin : {l : ι | (k,l) ∉ A}.Finite := not_infinite.mp hk
+      obtain ⟨l,hl⟩ := hfin.exists_notMem
+      exact ⟨l,mem_sUnion.mpr ⟨A,mem_insert _ _,not_not.mp hl⟩⟩
+
+/-- A compact set misses some column. Otherwise omit a chosen point in
+each column and restore one whole column per member of an open cover. -/
+private theorem missing_column {K : Set (ι × ι)} (hK : IsCompact K) :
+    ∃ i : ι, ∀ j, (i,j) ∉ K := by
+  classical
+  by_contra! h
+  choose f hf using h
+  let V (i : ι) := {x : ι × ι | x.1 = i ∨ x.2 ≠ f x.1}
+  have vo (i : ι) : IsOpen (V i) := by
+    intro _
+    refine finite_empty.subset ?_
+    intro k hk
+    exact hk ((finite_singleton (f k)).subset fun l hl => by
+      exact not_not.mp fun ne => hl (Or.inr ne))
+  obtain ⟨F,cov⟩ := hK.elim_finite_subcover V vo
+    (fun x _ => mem_iUnion.mpr ⟨x.1,Or.inl rfl⟩)
+  obtain ⟨i,hi⟩ := F.finite_toSet.exists_notMem
+  obtain ⟨k,hk,hik⟩ := mem_iUnion₂.mp (cov (hf i))
+  exact hi ((show i = k from hik.resolve_right (fun ne => ne rfl)) ▸ hk)
+
+/-- An explicit dissonant space in every universe. -/
+theorem column_dissonant (ι : Type u) [Infinite ι] :
+    @co (ι × ι) Prop (columnTopology ι) _ ≠ @ib (ι × ι) Prop (columnTopology ι) _ := by
+  let H := {U : Set (ι × ι) | IsOpen U ∧ ∀ i, ∃ j, (i,j) ∈ U}
+  let B := {g : C(ι × ι,Prop) | g ⁻¹' {True} ∈ H}
+  intro h
+  have op : @IsOpen _ (co (ι × ι) Prop) B := by
+    rw [h]
+    exact @isOpen_generateFrom_of_mem _ (ibBasis _ _) _
+      ⟨H,{True},meet_columns,isOpen_singleton_true,rfl⟩
+  obtain ⟨K,hK,k⟩ := compact_test op ⟨isOpen_singleton_true.preimage continuous_const,
+    fun i => ⟨i,rfl⟩⟩
+  obtain ⟨i,hi⟩ := missing_column hK
+  have vo : IsOpen {x : ι × ι | x.1 ≠ i} := by
+    intro _
+    refine (finite_singleton i).subset ?_
+    intro l hl
+    by_contra ne
+    exact hl (finite_empty.subset fun j hj => hj ne)
+  let g : C(ι × ι,Prop) := ⟨fun x => x.1 ≠ i,continuous_Prop.mpr vo⟩
+  have hg : g ∈ B := k g (by rintro ⟨l,j⟩ hj (rfl : l = i); exact hi j hj)
+  obtain ⟨j,hj⟩ := hg.2 i
+  exact (of_eq_true (show (i ≠ i) = True from hj)) rfl
+
+end Columns
+
+/-- Problem 14, uniform version. Classify the targets for which
+Z-harmonicity implies consonance for every source. -/
+theorem problem14_uniform_iff :
+    (∀ (T : Type u) [TopologicalSpace T],
+      (co T Z = ib T Z ∧ ib T Z = finest T Z) → co T Prop = ib T Prop) ↔
       HasSierpinski Z := by
   constructor
   · intro test
     by_contra hn
-    exact bad (consonance_from_plus
-      (test (Option Y) (co_eq_ib_of_generic hn none (fun _ op => op.2))))
+    let ι := ULift.{u} ℕ
+    letI : TopologicalSpace (ι × ι) := columnTopology ι
+    exact column_dissonant ι (consonance_from_plus
+      (test (Option (ι × ι)) (harmonic_of_generic hn none (fun _ op => op.2))))
+  · exact fun hs _ _ h => consonance_of_harmonic hs h
+
+/-- Problem 8. The detecting targets are precisely those containing a
+Sierpiński pair. The quantifier includes non-Hausdorff source spaces. -/
+theorem problem8_iff :
+    (∀ (T : Type u) [TopologicalSpace T], co T Z = ib T Z → co T Prop = ib T Prop) ↔
+      HasSierpinski Z := by
+  constructor
+  · intro test
+    exact problem14_uniform_iff.{u,v}.mp (fun T _ h => test T h.1)
   · exact fun hs _ _ h => consonance_transfer hs h
+
+/-- In particular, even a one-point Alexandroff target does not detect
+consonance. -/
+theorem problem8_subsingleton [Subsingleton Z] :
+    ¬ (∀ (T : Type u) [TopologicalSpace T], co T Z = ib T Z → co T Prop = ib T Prop) := by
+  intro test
+  obtain ⟨a,b,_,_,ha,hb,_⟩ := problem8_iff.mp test
+  exact hb (Subsingleton.elim a b ▸ ha)
 
 end Generic
 
@@ -561,10 +716,14 @@ end TopologyII.FunctionSpaces
 #print axioms TopologyII.FunctionSpaces.harmonic_of_compactBuffers
 #print axioms TopologyII.FunctionSpaces.consonance_transfer
 #print axioms TopologyII.FunctionSpaces.consonance_of_harmonic
+#print axioms TopologyII.FunctionSpaces.harmonic_of_generic
 #print axioms TopologyII.FunctionSpaces.co_eq_ib_of_generic
 #print axioms TopologyII.FunctionSpaces.CompactFamily.lift
 #print axioms TopologyII.FunctionSpaces.consonance_from_plus
+#print axioms TopologyII.FunctionSpaces.column_dissonant
+#print axioms TopologyII.FunctionSpaces.problem14_uniform_iff
 #print axioms TopologyII.FunctionSpaces.problem8_iff
+#print axioms TopologyII.FunctionSpaces.problem8_subsingleton
 #print axioms TopologyII.FunctionSpaces.splits_iff
 #print axioms TopologyII.FunctionSpaces.admits_iff
 #print axioms TopologyII.FunctionSpaces.detects_iff
