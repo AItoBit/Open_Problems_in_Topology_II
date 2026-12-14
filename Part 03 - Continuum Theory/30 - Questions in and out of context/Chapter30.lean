@@ -1,3 +1,7 @@
+import Mathlib.Topology.Sequences
+import Mathlib.Topology.Separation.Hausdorff
+import Mathlib.Topology.Homeomorph.Lemmas
+import Mathlib.SetTheory.Cardinal.Arithmetic
 import Mathlib.Topology.Connected.LocallyConnected
 import Mathlib.Topology.MetricSpace.ProperSpace.Real
 import Mathlib.Topology.Instances.Real.Lemmas
@@ -294,3 +298,119 @@ theorem conjecture8_local [ConnectedSpace X] [LocallyConnectedSpace X]
 #print axioms problem24_homogeneous
 #print axioms conjecture8_local
 end Bellamy
+
+/-! Problem 26. The Hausdorff sequential case. -/
+open Set Topology Filter
+namespace TopologyII.ThinSpaces
+
+variable {X : Type*} [TopologicalSpace X]
+
+def Thin (X : Type*) [TopologicalSpace X] : Prop :=
+  ∀ A B : Set X, Nonempty (A ≃ₜ B) → ∃ h : X ≃ₜ X, h '' A = B
+
+theorem discrete_equiv {A B : Set X} [DiscreteTopology A] [DiscreteTopology B]
+    (e : A ≃ B) : Nonempty (A ≃ₜ B) :=
+  ⟨{ toEquiv := e, continuous_toFun := continuous_of_discreteTopology,
+      continuous_invFun := continuous_of_discreteTopology }⟩
+
+theorem homogeneous (h : Thin X) (p q : X) : ∃ f : X ≃ₜ X, f p = q := by
+  obtain ⟨f,hf⟩ := h {p} {q} (discrete_equiv (Equiv.ofUnique _ _))
+  exact ⟨f,by simpa using hf⟩
+
+theorem sparse [T1Space X] (A : Set X)
+    (h : ∀ x ∈ A, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ (U ∩ A).Finite) :
+    DiscreteTopology A := by
+  apply discreteTopology_iff_isOpen_singleton.mpr
+  intro x
+  obtain ⟨U,hu,hx,hf⟩ := h x.val x.property
+  refine isOpen_induced_iff.mpr ⟨_,hu.sdiff (hf.diff (t := {x.val})).isClosed,?_⟩
+  ext y
+  constructor
+  · intro hm
+    exact Subtype.ext (by_contra fun hn => hm.2 ⟨⟨hm.1,y.property⟩,hn⟩)
+  · rintro rfl
+    exact ⟨hx,fun he => he.2 rfl⟩
+
+variable [T2Space X]
+
+theorem finite_trace {f : ℕ → X} {p x : X} (hf : Tendsto f atTop (𝓝 p)) (hx : x ≠ p) :
+    ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ (U ∩ range f).Finite := by
+  obtain ⟨U,V,hu,hv,hx,hp,hd⟩ := t2_separation hx
+  obtain ⟨n, hn⟩ := eventually_atTop.1 (hf.eventually (hv.eventually_mem hp))
+  refine ⟨U,hu,hx, ((Finset.range n).finite_toSet.image f).subset ?_⟩
+  rintro _ ⟨hy,i,rfl⟩
+  exact ⟨i, Finset.mem_range.mpr (lt_of_not_ge fun h => disjoint_left.mp hd hy (hn i h)), rfl⟩
+
+/-- In a Hausdorff thin space every subset is sequentially closed. -/
+theorem thin_seq (h : Thin X) (A : Set X) : IsSeqClosed A := by
+  intro f p hf hp
+  by_contra hn
+  have hp' : p ∉ range f := by rintro ⟨i,rfl⟩; exact hn (hf i)
+  have hc : p ∈ closure (range f) :=
+    mem_closure_of_tendsto hp (Eventually.of_forall fun i => mem_range_self i)
+  have hi : (range f).Infinite := by
+    intro ht
+    exact hp' (ht.isClosed.closure_eq ▸ hc)
+  let q := f 0
+  have hq : q ≠ p := fun he => hn (he ▸ hf 0)
+  obtain ⟨m,hm⟩ := homogeneous h p q
+  let g := m ∘ f
+  have hg : Tendsto g atTop (𝓝 q) := hm ▸ (m.continuous.tendsto p).comp hp
+  let B := (range f ∪ range g) \ {p,q}
+  have hb₁ : p ∈ closure B := by
+    refine mem_closure_of_tendsto hp ?_
+    filter_upwards [hp.eventually (isClosed_singleton.isOpen_compl.eventually_mem hq.symm)] with i hi
+    exact ⟨Or.inl (mem_range_self i),fun he => he.elim
+      (fun he' => hp' ⟨i,he'⟩) (fun he' => hi he')⟩
+  have hb₂ : q ∈ closure B := by
+    refine mem_closure_of_tendsto hg ?_
+    filter_upwards [hg.eventually (isClosed_singleton.isOpen_compl.eventually_mem hq)] with i hi
+    refine ⟨Or.inr (mem_range_self i),fun he => he.elim (fun he' => hi he') ?_⟩
+    intro he'
+    exact hp' ⟨i,m.injective ((show g i = q from he').trans hm.symm)⟩
+  have hbp : p ∉ B := fun a => a.2 (Or.inl rfl)
+  have hbq : q ∉ B := fun a => a.2 (Or.inr rfl)
+  have hib : B.Infinite := fun ht => hbp (ht.isClosed.closure_eq ▸ hb₁)
+  haveI := hi.to_subtype
+  haveI := hib.to_subtype
+  haveI := (countable_range f).to_subtype
+  haveI := (((countable_range f).union (countable_range g)).mono
+    (show B ⊆ range f ∪ range g from fun _ ha => ha.1)).to_subtype
+  haveI : DiscreteTopology (range f) := sparse _ fun x hx =>
+    finite_trace hp (fun he => hp' (he ▸ hx))
+  haveI : DiscreteTopology B := by
+    apply sparse
+    intro x hx
+    obtain ⟨U,hu,hx₁,ha⟩ := finite_trace hp (x := x) (fun he => hbp (he ▸ hx))
+    obtain ⟨V,hv,hx₂,hb⟩ := finite_trace hg (x := x) (fun he => hbq (he ▸ hx))
+    refine ⟨_,hu.inter hv,⟨hx₁,hx₂⟩,(ha.union hb).subset ?_⟩
+    intro y hy
+    exact hy.2.1.elim (fun a => Or.inl ⟨hy.1.1,a⟩) (fun b => Or.inr ⟨hy.1.2,b⟩)
+  obtain ⟨e⟩ := nonempty_equiv_of_countable (α := range f) (β := B)
+  obtain ⟨k,hk⟩ := h _ _ (discrete_equiv e)
+  have hcl := k.image_closure (range f)
+  rw [hk] at hcl
+  have only (x : X) (hx : x ∈ closure B) (ho : x ∉ B) : x = k p := by
+    rw [← hcl] at hx
+    obtain ⟨y,hy,rfl⟩ := hx
+    rcases (closure_minimal (subset_insert p _) hp.isCompact_insert_range.isClosed hy) with he|he
+    · exact congrArg k he
+    · exact (ho (hk ▸ mem_image_of_mem k he)).elim
+  exact hq ((only q hb₂ hbq).trans (only p hb₁ hbp).symm)
+
+/-- Problem 26 has a negative answer among Hausdorff sequential spaces. -/
+theorem no_sequential_thin [SequentialSpace X] [Infinite X] : ¬ Thin X := by
+  intro h
+  haveI : DiscreteTopology X := discreteTopology_iff_forall_isOpen.mpr
+    (fun s => isClosed_compl_iff.mp (thin_seq h sᶜ).isClosed)
+  obtain ⟨x⟩ := (inferInstance : Nonempty X)
+  have he := Cardinal.mk_compl_finset_of_infinite ({x} : Finset X)
+  obtain ⟨e⟩ := Cardinal.eq.mp (Cardinal.mk_univ.trans he.symm)
+  obtain ⟨m,hm⟩ := h _ _ (discrete_equiv e)
+  rw [image_univ_of_surjective m.surjective] at hm
+  have hx : x ∈ (({x} : Finset X) : Set X)ᶜ := hm ▸ mem_univ x
+  exact hx (by simp)
+
+#print axioms thin_seq
+#print axioms no_sequential_thin
+end TopologyII.ThinSpaces

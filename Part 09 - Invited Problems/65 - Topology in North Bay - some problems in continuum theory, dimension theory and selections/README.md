@@ -22,3 +22,9 @@
 | 707 | 1527–1531 |
 
 [← Chapter 64](../64%20-%20The%20lattice%20of%20quasi-uniformities/) · [Chapter 66 →](../66%20-%20Moscow%20questions%20on%20topological%20algebra/)
+
+## Lean 4
+
+- [Chapter65.lean](Chapter65.lean) · [Proofs and scope](Chapter65.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

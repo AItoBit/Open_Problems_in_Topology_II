@@ -15,3 +15,9 @@
 | 673 | 1443 |
 
 [← Chapter 60](../60%20-%20Problems%20from%20the%20Lviv%20topological%20seminar/) · [Chapter 62 →](../62%20-%20Cantor%20set%20problems/)
+
+## Lean 4
+
+- [Chapter61.lean](Chapter61.lean) · [Proofs and scope](Chapter61.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

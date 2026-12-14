@@ -37,6 +37,18 @@ Write $p:Y\to K$ for the projection and $s_0,s_1$ for the two graph sections.
 
 All three Lean axiom checks report only `propext`, `Classical.choice` and `Quot.sound`.
 
+## Problem 26 · A necessary condition for infinite thin spaces
+
+**An infinite Hausdorff thin space cannot be sequential.** Here thin means that any two homeomorphic subspaces are carried onto one another by some homeomorphism of the whole space. No extension of a prescribed homeomorphism is assumed. The theorems are **thin_seq** and **no_sequential_thin** in the namespace **TopologyII.ThinSpaces**.
+
+Suppose a sequence with range $A$ converges to $p\notin A$. Since the space is Hausdorff, $A$ is infinite and $\overline A=A\cup\{p\}$ by compactness of the convergent sequence with its limit. Each point other than $p$ has a neighborhood meeting $A$ only finitely, by separating it from $p$.
+
+Choose $q\ne p$ and use thinness on singletons to take a homeomorphism $m$ with $m(p)=q$. Let $B=(A\cup m[A])\setminus\{p,q\}$. Both $p$ and $q$ are in the closure of $B$. Each point in $B$ has a neighborhood meeting both sequences in only finitely many points. Removing the other points of this finite set isolates it in $B$. The same argument applies to $A$ alone.
+
+Now $A$ and $B$ are countably infinite discrete spaces, hence homeomorphic. But an ambient homeomorphism would carry $\overline A\setminus A$ onto $\overline B\setminus B$, impossible since the latter contains two distinct points. This proves that every subset is sequentially closed. A sequential space with this property is discrete, and an infinite discrete space is homeomorphic to its one-point deletion. No self-homeomorphism maps the entire space onto a proper subset.
+
+Thus any Hausdorff candidate, including the proposed orbits if infinite and thin, must be nonsequential. The unrestricted existence problem remains.
+
 ## Question ledger
 
 The final column records the scope of this contribution. An unresolved entry is not a claim about the full literature.
@@ -68,4 +80,4 @@ The final column records the scope of this contribution. An unresolved entry is 
 | 23 | 542 | Jones's function on one-dimensional homogeneous continua. No general proof here. |
 | 24 | 543 | A proper dense open tendril class is impossible under homogeneity as proved above, and in tree-like continua by [Lipham (2022)](https://doi.org/10.1016/j.topol.2022.108214). |
 | 25 | 544 | **No.** See the counterexample and precise formal boundary above. |
-| 26 | 545 | Infinite thin spaces, including the proposed orbits. Unresolved here. |
+| 26 | 545 | No in the Hausdorff sequential case. Unrestricted existence remains unresolved here. |

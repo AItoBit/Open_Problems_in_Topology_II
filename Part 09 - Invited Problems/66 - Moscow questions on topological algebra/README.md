@@ -23,3 +23,9 @@
 | 723 | 1570–1572 |
 
 [← Chapter 65](../65%20-%20Topology%20in%20North%20Bay%20-%20some%20problems%20in%20continuum%20theory%2C%20dimension%20theory%20and%20selections/) · [Chapter 67 →](../67%20-%20Some%20problems%20from%20George%20Mason%20University/)
+
+## Lean 4
+
+- [Chapter66.lean](Chapter66.lean) · [Proofs and scope](Chapter66.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

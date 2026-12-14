@@ -55,7 +55,85 @@ For completeness, each subdivision has an odd number of fully labeled simplices.
 
 **Problem 6.** On a $T_1$ domain the given cover makes every fiber discrete. Isolate a point by choosing one covering open set and deleting its possible second point in the fiber. Thus a sufficient condition is that each fiber be the union of at most two preconnected subsets. Lean verifies this in `problem6`. A separate sufficient condition, useful for open maps on Hausdorff domains, is the bound on fibers over a dense set of values. Three distinct preimages would have disjoint open neighborhoods whose open images intersect in a neighborhood containing a value from the dense set.
 
-**Problem 7, a class of domains.** Suppose $\Omega$ has infinitely many components. On one component take $f(x,t)=|t|^{q-1}t$ with $1<q<(n+2)/(n-2)$, and on all other components take $f(x,t)=|t|^{s-2}t$ with $1<s<2$, using zero at zero. This is in $A_q$. Testing a ray supported in the first component gives unboundedness below for each $\lambda>0$. Given any $u$, if it is nonzero on infinitely many components, flipping its sign on one such component at a time gives distinct equal-energy points converging strongly to $u$. Restrictions extended by zero belong to $H^1_0$ by approximation with compactly supported smooth functions, and their squared norms sum to $\|u\|^2$. Otherwise take unit Dirichlet-norm smooth bumps $v_j$ in distinct unused components. Then $\|v_j\|_s\to0$ by Hölder, boundedness in $L^p$ and the vanishing volumes. Adding $t_jv_j$ with $t_j^{2-s}=2\lambda\|v_j\|_s^s/s$ gives zero energy increment and $t_j\to0$. Strong convergence implies convergence for the sequentially weakly open topology. This proves the claim on these domains. The case of an arbitrary prescribed domain remains unresolved here.
+## Problem 7 · Proposed affirmative proof for review
+
+This is a paper argument for every nonempty bounded open $\Omega\subset\mathbb R^n$, $n\ge3$. The absorption term is chosen so that every local minimum vanishes between infinitely many disjoint balls. A sign change or a small bump then yields a second point at the same energy. The argument has not been independently reviewed or formalized in full.
+
+### A single nonlinearity for all parameters
+
+Fix $1<q<(n+2)/(n-2)$. After translation, choose a closed ball $\overline B_{3R}(0)\subset\Omega$ and a second open ball $A$ compactly contained in $\Omega\setminus\overline B_{3R}(0)$. Take balls $B_j=B(c_j,r_j)$ with their doubled closed balls pairwise disjoint inside $B_{R/2}(0)$, for example $c_j=2^{-j-2}R e_1$, $r_j=2^{-j-8}R$ for $j\ge1$. Let
+$$
+\theta=\frac{1}{100+4n},\qquad
+W_j=B(c_j,\delta_j r_j),\qquad W=\bigcup_j W_j,
+\qquad b=\theta\mathbf1_W-\mathbf1_{\Omega\setminus W}.
+$$
+Choose $\delta_j=\eta 2^{-j}$ with $0<\eta<1/4$. The two smallness requirements below are independent of $\lambda$ and hold for all sufficiently small $\eta$. Define
+$$
+f(x,t)=\mathbf1_A(x)|t|^{q-1}t+b(x)\operatorname{sgn}(t)\sqrt{|t|}.
+$$
+This is Carathéodory and belongs to $A_q$. For every $\lambda>0$, testing $J=J_{\lambda f}$ on a nonzero smooth ray supported in $A$ proves unboundedness below, because $q+1>2$.
+
+### Every norm-local minimum has a uniform bound after scaling
+
+Write $I(u)=\int_A |u|^{q+1}$ and $B(u)=\int_\Omega b|u|^{3/2}$. For a norm-local minimum $u$, the first and second derivatives of $J(tu)$ at $t=1$ give
+$$
+\|u\|^2=\lambda(I(u)+B(u)),\qquad (q-1)I(u)\le\tfrac12 B(u).
+$$
+These use only scalar differentiation at positive $t$. Put $v=u/\lambda^2$ and $p=2n/(n-2)$. With Sobolev constant $S$ for $\|z\|_p\le S\|z\|$, we obtain
+$$
+\|v\|^2\le\left(1+\frac{1}{2(q-1)}\right) B(v)
+\le\left(1+\frac{1}{2(q-1)}\right)\theta |W|^{1-3/(2p)} S^{3/2}\|v\|^{3/2}.
+$$
+Consequently $\|v\|$ is uniformly small as $\eta\downarrow0$, over **all** $\lambda>0$ and all such minima.
+
+On $B_{3R}$ the Euler equation becomes
+$$
+-\Delta v=b(x)\operatorname{sgn}(v)\sqrt{|v|}.
+$$
+In $R<|x|<3R$ we have $\Delta(v^2)=2|\nabla v|^2+2|v|^{3/2}\ge0$ distributionally, by testing with $v$ times a smooth test function. The subharmonic mean-value estimate on balls of radius $R/4$ bounds the essential supremum of $v^2$ on $7R/4<|x|<9R/4$ by $C_{n,R}\|v\|_2^2$. The estimate follows also by convolution and passage to Lebesgue points. By the preceding bound and Hölder, choose $\eta$ so small that throughout this annulus
+$$
+|v|\le \theta^2 (3R/4)^4\quad\text{a.e.}
+$$
+
+### Compactly supported barriers
+
+On $B_{2R}$ define the nonnegative function
+$$
+U(x)=\theta^2(|x|-R)_+^4+
+\sum_j \theta^2 r_j^4\left(1-\frac{|x-c_j|^2}{r_j^2}\right)_+^4.
+$$
+The supports of the different summands are disjoint. The series converges in $H^1$ and in $C^2$ since the summands and their first two derivatives are bounded by constants times $r_j^4,r_j^3,r_j^2$ respectively. It satisfies
+$$
+-\Delta U\ \ge\ b(x)\sqrt U.
+$$
+Indeed on $B_j$ put $\rho=|x-c_j|/r_j$. The ratio of $-\Delta U$ to $\sqrt U$ is
+$$
+\theta\big(8n(1-\rho^2)-48\rho^2\big).
+$$
+For $\rho<1/4$ this is at least $\theta$, and throughout the ball it is bounded below by $-48\theta\ge-1$. On $R<|x|<2R$ the ratio is $-\theta(12+4(n-1)(|x|-R)/|x|)\ge-1$. Elsewhere the inequality follows by vanishing.
+
+For either $w=v$ or $w=-v$, test the difference of the equation for $w$ and the supersolution inequality by $z=(w-U)_+$. The annulus bound makes $z$ vanish near $\partial B_{2R}$, so it belongs to $H^1_0(B_{2R})$. Outside $W$ the right-side difference is nonpositive on $\{z>0\}$. In $W$ use $\sqrt w-\sqrt U\le z/(2\sqrt U)$ on this same set. Thus, extending $z$ by zero,
+$$
+\|z\|^2\le\int Vz^2\le S^2\|V\|_{n/2}\|z\|^2,\qquad
+V=\frac{\theta}{2\sqrt U}\ \text{on } W,\quad V=0\ \text{elsewhere}.
+$$
+On $W_j$, $V\le r_j^{-2}$, so $\int V^{n/2}\le |B(0,1)|\sum_j\delta_j^n$. Take $\eta$ small enough also that $S^2\|V\|_{n/2}<1$. This proves $|v|\le U$. In particular $u$ vanishes almost everywhere on every $2B_j\setminus B_j$.
+
+### No point is isolated in its level
+
+If a local minimum is nonzero on infinitely many $B_j$, flip its sign on one such ball at a time. This is a valid Sobolev modification by the vanishing annuli, using a smooth cutoff equal to one on $B_j$ and supported in $2B_j$. Energy is unchanged by evenness and the differences tend to zero in norm since the balls are disjoint.
+
+Otherwise infinitely many $B_j$ carry zero restriction. Choose Dirichlet-unit smooth bumps $\phi_j$ supported in the corresponding $W_j$. Adding $t_j\phi_j$ with
+$$
+\sqrt{t_j}=\frac{4\lambda\theta}{3}\int |\phi_j|^{3/2}
+$$
+leaves energy unchanged by direct substitution. The right side tends to zero by Hölder and Sobolev, while each $t_j$ is positive.
+
+Finally, if $u$ is not a norm-local minimum, every punctured norm ball about $u$ contains points of smaller energy. It also contains points of larger energy. For any small nonzero smooth $h$ supported in $R<|x|<2R$, convexity of $|t|^{3/2}$ there gives
+$$
+\tfrac12(J(u+h)+J(u-h))\ge J(u)+\tfrac12\|h\|^2.
+$$
+The punctured ball is path connected since the dimension is at least two. Continuity supplies another point on the same level inside this ball. Norm convergence of all the resulting sequences implies weak convergence and hence convergence in the topology $\tau_s$ from the chapter. This proves the claimed absence of isolated points for all levels.
 
 ## Index and formal scope
 
@@ -68,7 +146,7 @@ For completeness, each subdivision has an odd number of fully labeled simplices.
 | 1212 | Problem 4 | Paper construction using the empty solution set. |
 | 1213 | Conjecture 3 | Refuted. Lean counterexample from any orthonormal pair. |
 | 1214–1215 | Problems 5–6 | Lean topology construction and sufficient condition. |
-| 1216 | Problem 7 | Paper proof for infinitely many components. |
+| 1216 | Problem 7 | Proposed paper proof for any nonempty bounded open domain, for review. |
 | 1217 | Problem 8 | Negative paper argument with abstract geometric step checked. |
 
 The five principal Lean axiom checks report only `propext`, `Classical.choice` and `Quot.sound`.
