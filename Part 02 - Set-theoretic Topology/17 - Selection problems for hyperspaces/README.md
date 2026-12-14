@@ -20,3 +20,9 @@
 | 169 | 396 |
 
 [← Chapter 16](../16%20-%20Perfect%20compacta%20and%20basis%20problems%20in%20topology/) · [Chapter 18 →](../18%20-%20Efimov%27s%20problem/)
+
+## Lean 4
+
+- [Hyperspace.lean](Hyperspace.lean) · [Proofs and scope](Hyperspace.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

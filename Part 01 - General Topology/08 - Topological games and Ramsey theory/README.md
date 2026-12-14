@@ -29,3 +29,9 @@
 | 86 | 215 |
 
 [← Chapter 7](../07%20-%20Problems%20on%20%28ir%29resolvability/) · [Chapter 9 →](../09%20-%20Selection%20principles%20and%20special%20sets%20of%20reals/)
+
+## Lean 4
+
+- [Games.lean](Games.lean) · [Proofs and scope](Games.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

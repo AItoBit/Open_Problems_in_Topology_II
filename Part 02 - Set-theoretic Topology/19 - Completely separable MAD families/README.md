@@ -17,3 +17,9 @@
 | 183 | 414 |
 
 [← Chapter 18](../18%20-%20Efimov%27s%20problem/) · [Chapter 20 →](../20%20-%20Good%2C%20splendid%20and%20Jakovlev/)
+
+## Lean 4
+
+- [MAD.lean](MAD.lean) · [Proofs and scope](MAD.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

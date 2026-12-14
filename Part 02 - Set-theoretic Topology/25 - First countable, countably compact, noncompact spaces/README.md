@@ -18,3 +18,9 @@
 | 223 | 462–463 |
 
 [← Chapter 24](../24%20-%20Cech-Stone%20remainders%20of%20discrete%20spaces/) · [Chapter 26 →](../26%20-%20Linearly%20Lindelof%20problems/)
+
+## Lean 4
+
+- [CountablyCompact.lean](CountablyCompact.lean) · [Proofs and scope](CountablyCompact.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

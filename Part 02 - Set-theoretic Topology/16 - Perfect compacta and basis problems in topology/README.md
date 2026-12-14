@@ -17,3 +17,9 @@
 | 155 | 377–380 |
 
 [← Chapter 15](../15%20-%20Are%20stratifiable%20spaces%20M1/) · [Chapter 17 →](../17%20-%20Selection%20problems%20for%20hyperspaces/)
+
+## Lean 4
+
+- [PerfectCompacta.lean](PerfectCompacta.lean) · [Proofs and scope](PerfectCompacta.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

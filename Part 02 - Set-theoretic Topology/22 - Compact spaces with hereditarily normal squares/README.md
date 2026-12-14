@@ -13,3 +13,9 @@
 | 198 | 428–430 |
 
 [← Chapter 21](../21%20-%20Homogeneous%20compacta/) · [Chapter 23 →](../23%20-%20The%20metrization%20problem%20for%20Frechet%20groups/)
+
+## Lean 4
+
+- [NormalSquares.lean](NormalSquares.lean) · [Proofs and scope](NormalSquares.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

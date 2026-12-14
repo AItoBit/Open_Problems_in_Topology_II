@@ -16,3 +16,9 @@
 | 176 | 402–404 |
 
 [← Chapter 17](../17%20-%20Selection%20problems%20for%20hyperspaces/) · [Chapter 19 →](../19%20-%20Completely%20separable%20MAD%20families/)
+
+## Lean 4
+
+- [Efimov.lean](Efimov.lean) · [Proofs and scope](Efimov.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

@@ -17,3 +17,9 @@
 | 56 | 180–182 |
 
 [← Chapter 6](../06%20-%20L-Sigma%28kappa%29-spaces/) · [Chapter 8 →](../08%20-%20Topological%20games%20and%20Ramsey%20theory/)
+
+## Lean 4
+
+- [Resolvability.lean](Resolvability.lean) · [Proofs and scope](Resolvability.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

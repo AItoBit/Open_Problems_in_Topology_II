@@ -16,3 +16,9 @@
 | 148 | 360–362 |
 
 [← Chapter 14](../14%20-%20The%20fourth%20head%20of%20beta%20N/) · [Chapter 16 →](../16%20-%20Perfect%20compacta%20and%20basis%20problems%20in%20topology/)
+
+## Lean 4
+
+- [Stratifiable.lean](Stratifiable.lean) · [Proofs and scope](Stratifiable.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

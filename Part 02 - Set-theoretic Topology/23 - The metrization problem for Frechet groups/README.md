@@ -17,3 +17,9 @@
 | 205 | 436–437 |
 
 [← Chapter 22](../22%20-%20Compact%20spaces%20with%20hereditarily%20normal%20squares/) · [Chapter 24 →](../24%20-%20Cech-Stone%20remainders%20of%20discrete%20spaces/)
+
+## Lean 4
+
+- [FrechetGroups.lean](FrechetGroups.lean) · [Proofs and scope](FrechetGroups.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

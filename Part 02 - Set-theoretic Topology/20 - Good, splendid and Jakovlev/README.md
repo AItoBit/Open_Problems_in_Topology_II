@@ -15,3 +15,9 @@
 | 188 | 420–423 |
 
 [← Chapter 19](../19%20-%20Completely%20separable%20MAD%20families/) · [Chapter 21 →](../21%20-%20Homogeneous%20compacta/)
+
+## Lean 4
+
+- [GoodSpaces.lean](GoodSpaces.lean) · [Proofs and scope](GoodSpaces.md)
+
+[Build instructions and verification](../../VERIFICATION.md)
