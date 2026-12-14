@@ -21,3 +21,9 @@
 | 420 | 983–986 |
 
 [← Chapter 41](../41%20-%20Selected%20topics%20from%20the%20structure%20theory%20of%20topological%20groups/) · [Chapter 43 →](../43%20-%20Topological%20transformation%20groups%20-%20selected%20topics/)
+
+## Lean 4
+
+- [Chapter42.lean](Chapter42.lean) · [Proofs and scope](Chapter42.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

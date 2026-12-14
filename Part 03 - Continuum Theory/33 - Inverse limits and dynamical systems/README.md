@@ -21,3 +21,9 @@
 | 300 | 658–659 |
 
 [← Chapter 32](../32%20-%20Hyperspaces%20of%20continua/) · [Chapter 34 →](../34%20-%20Indecomposable%20continua/)
+
+## Lean 4
+
+- [Chapter33.lean](Chapter33.lean) · [Proofs and scope](Chapter33.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

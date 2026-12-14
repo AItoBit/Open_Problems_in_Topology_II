@@ -26,3 +26,9 @@
 | 332 | 763 |
 
 [← Chapter 34](../34%20-%20Indecomposable%20continua/) · [Chapter 36 →](../36%20-%20One-half-Homogeneous%20continua/)
+
+## Lean 4
+
+- [Chapter35.lean](Chapter35.lean) · [Proofs and scope](Chapter35.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

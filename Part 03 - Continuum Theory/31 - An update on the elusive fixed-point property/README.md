@@ -23,3 +23,9 @@
 | 273 | 580–584 |
 
 [← Chapter 30](../30%20-%20Questions%20in%20and%20out%20of%20context/) · [Chapter 32 →](../32%20-%20Hyperspaces%20of%20continua/)
+
+## Lean 4
+
+- [Chapter31.lean](Chapter31.lean) · [Proofs and scope](Chapter31.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

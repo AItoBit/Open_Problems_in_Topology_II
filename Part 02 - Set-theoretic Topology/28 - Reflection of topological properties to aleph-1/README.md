@@ -16,3 +16,9 @@
 | 245 | 515–516 |
 
 [← Chapter 27](../27%20-%20Small%20Dowker%20spaces/) · [Chapter 29 →](../29%20-%20The%20Scarborough-Stone%20problem/)
+
+## Lean 4
+
+- [Reflection.lean](Reflection.lean) · [Proofs and scope](Reflection.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

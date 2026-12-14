@@ -14,3 +14,9 @@
 | 255 | 519 |
 
 [← Chapter 28](../28%20-%20Reflection%20of%20topological%20properties%20to%20aleph-1/) · [Chapter 30 →](../../Part%2003%20-%20Continuum%20Theory/30%20-%20Questions%20in%20and%20out%20of%20context/)
+
+## Lean 4
+
+- [Scarborough.lean](Scarborough.lean) · [Proofs and scope](Scarborough.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

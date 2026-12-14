@@ -17,3 +17,9 @@
 | 238 | 506–507 |
 
 [← Chapter 26](../26%20-%20Linearly%20Lindelof%20problems/) · [Chapter 28 →](../28%20-%20Reflection%20of%20topological%20properties%20to%20aleph-1/)
+
+## Lean 4
+
+- [Dowker.lean](Dowker.lean) · [Proofs and scope](Dowker.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

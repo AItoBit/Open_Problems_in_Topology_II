@@ -24,11 +24,11 @@ The definition of countable compactness uses sequences of open sets and a unifor
 | 6 | W. Rudin | The first-countable compact case follows from Problem 1 above. General homogeneity alone is pending. |
 | 7 | Howes–Miščenko | Pending. Seek a normal linearly Lindelöf space failing Lindelöfness. |
 | 8 | M. E. Rudin | Pending. The requested Dowker space must have size ℵ₁. The [December 2026 preprint](https://arxiv.org/abs/2612.09821) concerns size ℵ₂. |
-| 9 | Malykhin | [Hrušák and Ramos-García](https://www.sciencedirect.com/science/article/pii/S0001870814001753) give a model of ZFC with the metrizability conclusion. No forcing argument is formalized here. |
+| 9 | Malykhin | See [Chapter 23](../23%20-%20The%20metrization%20problem%20for%20Frechet%20groups/FrechetGroups.md) for the two consistency directions and the formal countable reduction. [Hrušák and Ramos-García](https://www.sciencedirect.com/science/article/pii/S0001870814001753) give a model of ZFC with the metrizability conclusion. No forcing argument is formalized here. |
 | 10 | Arhangel’skiĭ | The chapter records CH examples. A ZFC construction of a nondiscrete extremally disconnected topological group is pending here. |
 | 11 | Dow | Pending. Test separability of extremally disconnected continuous images of ℕ*. |
 | 12 | Szymański | Pending. Decide the possible homeomorphism of the two indicated Stone–Čech remainders. |
-| 13 | Scarborough–Stone | Countable index sets proved. [Corral, Dow and Szeptycki, introduction](https://arxiv.org/pdf/2507.14973) discuss consistent counterexamples for arbitrary products and the further consistency question. |
+| 13 | Scarborough–Stone | **No for Hausdorff spaces**, by the [formal counterexample in Chapter 29](../29%20-%20The%20Scarborough-Stone%20problem/Scarborough.lean). The countable index case is positive. For stronger separation assumptions, [Corral, Dow and Szeptycki, introduction](https://arxiv.org/pdf/2507.14973) discuss consistent counterexamples for arbitrary products and the further consistency question. |
 | 14 | van Douwen | See [Chapter 13](../13%20-%20On%20D-spaces/DSpaces.md). [Tsaban’s preprint](https://arxiv.org/abs/2609.08039) reports a consistency result for regular Lindelöf non-D spaces. Its set theory is outside these proofs. |
 | 15 | Ceder | Pending. Derive a σ-closure-preserving base from stratifiability or give a counterexample. |
 | 16 | Nyikos | The non-Lindelöf obstruction is proved. Separable and first-countable are insufficient premises for the proof provided. The existence question remains untreated here. |

@@ -22,3 +22,9 @@
 | 448 | 1064–1068 |
 
 [← Chapter 43](../43%20-%20Topological%20transformation%20groups%20-%20selected%20topics/) · [Chapter 45 →](../../Part%2005%20-%20Dynamical%20Systems/45%20-%20Minimal%20flows/)
+
+## Lean 4
+
+- [Chapter44.lean](Chapter44.lean) · [Proofs and scope](Chapter44.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

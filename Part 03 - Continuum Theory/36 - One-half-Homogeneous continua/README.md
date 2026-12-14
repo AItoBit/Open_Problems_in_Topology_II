@@ -18,3 +18,9 @@
 | 343 | 780–787 |
 
 [← Chapter 35](../35%20-%20Open%20problems%20on%20dendroids/) · [Chapter 37 →](../37%20-%20Thirty%20open%20problems%20in%20the%20theory%20of%20homogeneous%20continua/)
+
+## Lean 4
+
+- [Chapter36.lean](Chapter36.lean) · [Proofs and scope](Chapter36.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

@@ -20,3 +20,9 @@
 | 375 | 845–847 |
 
 [← Chapter 38](../38%20-%20Problems%20about%20the%20uniform%20structures%20of%20topological%20groups/) · [Chapter 40 →](../40%20-%20Dense%20subgroups%20of%20compact%20groups/)
+
+## Lean 4
+
+- [Chapter39.lean](Chapter39.lean) · [Proofs and scope](Chapter39.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

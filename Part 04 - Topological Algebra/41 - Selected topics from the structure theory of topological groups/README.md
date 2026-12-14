@@ -27,3 +27,9 @@
 | 403 | 960–962 |
 
 [← Chapter 40](../40%20-%20Dense%20subgroups%20of%20compact%20groups/) · [Chapter 42 →](../42%20-%20Recent%20results%20and%20open%20questions%20relating%20Chu%20duality%20and%20Bohr%20compactifications%20of%20locally%20compact%20groups/)
+
+## Lean 4
+
+- [Chapter41.lean](Chapter41.lean) · [Proofs and scope](Chapter41.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

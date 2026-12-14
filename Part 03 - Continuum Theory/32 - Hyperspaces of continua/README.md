@@ -21,3 +21,9 @@
 | 287 | 633–637 |
 
 [← Chapter 31](../31%20-%20An%20update%20on%20the%20elusive%20fixed-point%20property/) · [Chapter 33 →](../33%20-%20Inverse%20limits%20and%20dynamical%20systems/)
+
+## Lean 4
+
+- [Chapter32.lean](Chapter32.lean) · [Proofs and scope](Chapter32.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

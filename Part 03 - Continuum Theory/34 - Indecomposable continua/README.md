@@ -24,3 +24,9 @@
 | 314 | 699–700 |
 
 [← Chapter 33](../33%20-%20Inverse%20limits%20and%20dynamical%20systems/) · [Chapter 35 →](../35%20-%20Open%20problems%20on%20dendroids/)
+
+## Lean 4
+
+- [Chapter34.lean](Chapter34.lean) · [Proofs and scope](Chapter34.md)
+
+[Build instructions and verification](../../VERIFICATION.md)
