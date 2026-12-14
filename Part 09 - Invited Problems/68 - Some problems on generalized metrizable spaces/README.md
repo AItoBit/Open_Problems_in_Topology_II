@@ -16,3 +16,9 @@
 | 735 | 1594–1595 |
 
 [← Chapter 67](../67%20-%20Some%20problems%20from%20George%20Mason%20University/) · [Chapter 69 →](../69%20-%20Problems%20from%20the%20Madrid%20Department%20of%20Geometry%20and%20Topology/)
+
+## Lean 4
+
+- [Chapter68.lean](Chapter68.lean) · [Proofs and scope](Chapter68.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

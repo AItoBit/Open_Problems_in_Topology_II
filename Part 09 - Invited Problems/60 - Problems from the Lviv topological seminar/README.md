@@ -22,3 +22,9 @@
 | 665 | 1432–1434 |
 
 [← Chapter 59](../../Part%2008%20-%20Dimension%20Theory/59%20-%20Some%20problems%20in%20the%20dimension%20theory%20of%20compacta/) · [Chapter 61 →](../61%20-%20Problems%20from%20the%20Bizerte-Sfax-Tunis%20Seminar/)
+
+## Lean 4
+
+- [Chapter60.lean](Chapter60.lean) · [Proofs and scope](Chapter60.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

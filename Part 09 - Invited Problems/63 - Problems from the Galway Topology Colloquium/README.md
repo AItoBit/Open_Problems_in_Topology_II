@@ -21,3 +21,9 @@
 | 688 | 1494–1497 |
 
 [← Chapter 62](../62%20-%20Cantor%20set%20problems/) · [Chapter 64 →](../64%20-%20The%20lattice%20of%20quasi-uniformities/)
+
+## Lean 4
+
+- [Chapter63.lean](Chapter63.lean) · [Proofs and scope](Chapter63.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

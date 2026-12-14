@@ -21,3 +21,9 @@
 | 577 | 1194–1196 |
 
 [← Chapter 51](../51%20-%20Topological%20structures%20of%20ordinary%20differential%20equations/) · [Chapter 53 →](../53%20-%20Tightness%20and%20t-equivalence/)
+
+## Lean 4
+
+- [Chapter52.lean](Chapter52.lean) · [Proofs and scope](Chapter52.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

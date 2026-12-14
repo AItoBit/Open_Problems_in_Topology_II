@@ -16,3 +16,9 @@
 | 696 | 1504 |
 
 [← Chapter 63](../63%20-%20Problems%20from%20the%20Galway%20Topology%20Colloquium/) · [Chapter 65 →](../65%20-%20Topology%20in%20North%20Bay%20-%20some%20problems%20in%20continuum%20theory%2C%20dimension%20theory%20and%20selections/)
+
+## Lean 4
+
+- [Chapter64.lean](Chapter64.lean) · [Proofs and scope](Chapter64.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

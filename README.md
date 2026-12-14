@@ -6,6 +6,12 @@ Browse the **9 parts and 70 chapters** by topic, or use a problem number to find
 
 The book numbers problems **1–1615** in the margins. These numbers can differ from the question numbers in the text. [Chapter 10](Part%2002%20-%20Set-theoretic%20Topology/10%20-%20Introduction%20-%20Twenty%20problems%20in%20set-theoretic%20topology/) has its own list of 20 problems. The index follows the 2007 edition and makes no claim about which problems remain open.
 
+## Lean 4 results
+
+[**Browse the proofs and their scope**](RESULTS.md) · [Reproduce the checks](VERIFICATION.md)
+
+There are 65 checked Lean files across 64 chapters. The collection includes complete answers to selected questions, special cases, and reductions. Each proof note explains which steps are formalized and what remains unresolved. The book as a whole is only partially formalized.
+
 ## Parts
 
 | Part | Chapters | Margin numbers |

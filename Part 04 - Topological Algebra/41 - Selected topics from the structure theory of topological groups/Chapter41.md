@@ -34,7 +34,7 @@ Doubling on $H$ is injective, so $|2G|\ge |H|>2^{\mathfrak c}$, a contradiction.
 
 ## Problem 53 · 954 · Mathematical proof only
 
-The characterization is a local-to-global condition. For each integer $b$ such that $P(x)=b$ has a solution modulo every positive integer, it must have an integer solution. Equivalently, **the Bohr and profinite closures of the range of an integer polynomial coincide**. The criterion quantifies over all $b$ and does not give a finite algorithm.
+The characterization is a local-to-global condition. For each integer $b$ such that $P(x)=b$ has a solution modulo every positive integer, it must have an integer solution. In fact, **the Bohr and profinite closures of the range of every integer polynomial coincide**. The range is Bohr closed exactly when this common closure equals the range. The criterion quantifies over all $b$ and does not give a finite algorithm.
 
 Indeed, the character $x\mapsto x/q\bmod 1$ isolates each congruence class modulo $q$ by an open arc around its value, so the modular conditions are necessary for membership in the Bohr closure. For a constant polynomial they suffice immediately.
 
