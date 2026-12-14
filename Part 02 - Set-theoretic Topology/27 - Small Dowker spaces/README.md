@@ -20,6 +20,18 @@
 
 ## Lean 4
 
+**Problem 8 · Characterization**
+
+Ideals and a coloring obstruction give the requested purely set-theoretic translation.
+
+[`problem8`](Dowker.lean#L354)
+
+### What remains
+
+P1 asks for existence of a Dowker space of size ℵ₁ in ZFC. A witness for the translated conditions would supply one.
+
+### Files
+
 - [Dowker.lean](Dowker.lean) · [Proofs and scope](Dowker.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

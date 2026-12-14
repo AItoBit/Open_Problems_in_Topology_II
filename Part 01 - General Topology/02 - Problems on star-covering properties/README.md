@@ -19,6 +19,18 @@
 
 ## Lean 4
 
+**Question 12 · Characterization**
+
+The restricted Niemytzki plane has property (a) exactly when its bottom set is a Δ-set.
+
+[`niemytzki_propertyA_iff_deltaSet`](Stars.lean#L527)
+
+### What remains
+
+Q1 asks about compactness of 1½-starcompact Moore spaces without the additional bounding-number assumption.
+
+### Files
+
 - [Stars.lean](Stars.lean) · [Proofs and scope](Stars.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

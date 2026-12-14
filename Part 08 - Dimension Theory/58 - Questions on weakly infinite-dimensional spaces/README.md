@@ -22,6 +22,18 @@
 
 ## Lean 4
 
+**Question 9 · Affirmative**
+
+If every Gδ subspace is weakly m-C, every subspace is weakly m-C.
+
+[`q9`](Chapter58.lean#L117)
+
+### What remains
+
+For Q8 the inheritance proof covers closed retracts. General closed subspaces need not admit retractions. An argument for them is still missing.
+
+### Files
+
 - [Chapter58.lean](Chapter58.lean) · [Proofs and scope](Chapter58.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

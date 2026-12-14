@@ -25,6 +25,18 @@
 
 ## Lean 4
 
+**Problems 3.1–3.4 · Restricted case**
+
+The factorization and selection arguments apply to Lindelöf spaces with a clopen basis under the hypotheses in the notes.
+
+[`factor_clopen`](Chapter65.lean#L308) · [`point_selections`](Chapter65.lean#L397) · [`strict_upper_selection`](Chapter65.lean#L419)
+
+### What remains
+
+For the general metric base, the selection theorem used in the paper argument still needs a formal proof.
+
+### Files
+
 - [Chapter65.lean](Chapter65.lean) · [Proofs and scope](Chapter65.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

@@ -27,6 +27,18 @@
 
 ## Lean 4
 
+**Question 24 · As printed**
+
+A cardinality obstruction excludes a faithful action of an unrestricted compact zero-dimensional group.
+
+[`large_compact_group`](Chapter34.lean#L160) · [`no_faithful_action`](Chapter34.lean#L135)
+
+### What remains
+
+The compact metrizable version cannot use the same large product. Q36 also lacks the required example or general exclusion.
+
+### Files
+
 - [Chapter34.lean](Chapter34.lean) · [Proofs and scope](Chapter34.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

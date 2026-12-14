@@ -25,6 +25,18 @@
 
 ## Lean 4
 
+**Questions 1.3, 1.4 · Affirmative**
+
+Asymptotic property C passes to products at real scales. For countable ξ a uniform ordinal bound is (ξ + 1) · ξ + ξ.
+
+[`question13_real`](Chapter60.lean#L255) · [`question14_countable`](Chapter60.lean#L480)
+
+### What remains
+
+The proposed Vietoris counterexample for Q5.2 is a paper argument and still needs verification in Lean.
+
+### Files
+
 - [Chapter60.lean](Chapter60.lean) · [Proofs and scope](Chapter60.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

@@ -34,6 +34,18 @@
 
 ## Lean 4
 
+**Questions 3.3, 9.1 · Example and sufficient condition**
+
+Arbitrarily small perturbations change the topology of an intersection. A displacement with Lipschitz constant below one gives an ambient isotopy.
+
+[`question3_3`](Chapter49.lean#L62) · [`question9_1`](Chapter49.lean#L126)
+
+### What remains
+
+The sign test in Q5.5 applies to this graph family. A general precision procedure and the embedded classification in Q5.7 are still missing.
+
+### Files
+
 - [Chapter49.lean](Chapter49.lean) · [Proofs and scope](Chapter49.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

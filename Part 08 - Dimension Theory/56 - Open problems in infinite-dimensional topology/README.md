@@ -35,6 +35,18 @@
 
 ## Lean 4
 
+**Questions 9.3, 9.14 · Sharp bound in dimension zero**
+
+The dimension sublevels are dense Gδ sets. The bound is Π⁰₂-complete at zero. A two-point example rules out the printed global almost-convex metric condition.
+
+[`dimension_sublevel`](Chapter56.lean#L136) · [`dimension_zero_complete`](Chapter56.lean#L477) · [`dimension_complete_iff`](Chapter56.lean#L524) · [`two_point_example`](Chapter56.lean#L621)
+
+### What remains
+
+For positive n the sharpness argument requires a single compact metric example of dimension above n. The classical lower bound on cube dimension would suffice.
+
+### Files
+
 - [Chapter56.lean](Chapter56.lean) · [Proofs and scope](Chapter56.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

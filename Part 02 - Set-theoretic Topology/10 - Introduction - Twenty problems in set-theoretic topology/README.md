@@ -19,6 +19,18 @@ This introductory list has its own numbering. The volume’s margin numbers resu
 
 ## Lean 4
 
+**Problem 13 · Restricted case**
+
+The local file proves the countable-product case. The Hausdorff counterexample for arbitrary products is in Chapter 29, P1.1.
+
+[`countablyCompact_countable_product`](SetTheoretic.lean#L97) · [Chapter 29 counterexample](../29%20-%20The%20Scarborough-Stone%20problem/Scarborough.lean#L506)
+
+### What remains
+
+P14 asks whether every Lindelöf space is a D-space. Chapter 13 proves special cases and a different compactness implication.
+
+### Files
+
 - [SetTheoretic.lean](SetTheoretic.lean) · [Proofs and scope](SetTheoretic.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

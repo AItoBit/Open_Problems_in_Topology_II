@@ -22,6 +22,18 @@
 
 ## Lean 4
 
+**Question 3.2 · Conditional**
+
+Suspension transfers minimality and an asymptotic pair, preserving distinct orbits under the hypotheses in the file.
+
+[`suspension`](Chapter45.lean#L86) · [`distinct_orbits`](Chapter45.lean#L112)
+
+### What remains
+
+The positive-entropy torus homeomorphism, the entropy theorem giving a pair and the smooth structure on the suspension remain external.
+
+### Files
+
 - [Chapter45.lean](Chapter45.lean) · [Proofs and scope](Chapter45.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

@@ -21,6 +21,18 @@
 
 ## Lean 4
 
+**Problems 1, 8 · Conditional**
+
+P1 has an equivalent formulation. P8 has a construction under CH.
+
+[`problem1_iff`](CountablyCompact.lean#L70) · [`kurepa_of_CH`](CountablyCompact.lean#L117)
+
+### What remains
+
+P1 still requires deciding ZFC existence of a separable first-countable countably compact noncompact Hausdorff space.
+
+### Files
+
 - [CountablyCompact.lean](CountablyCompact.lean) · [Proofs and scope](CountablyCompact.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

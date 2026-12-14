@@ -24,6 +24,18 @@
 
 ## Lean 4
 
+**Problem 43 · Conditional**
+
+The product of two disjoint graph copies embeds into the two-point hyperspace, reducing the problem to a graph obstruction.
+
+[`product_in_F₂`](Chapter32.lean#L143) · [`obstruction_F₂`](Chapter32.lean#L163)
+
+### What remains
+
+Formalize the two disjoint copies of the complete graph on five vertices and the nonembedding of their product in four-space.
+
+### Files
+
 - [Chapter32.lean](Chapter32.lean) · [Proofs and scope](Chapter32.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

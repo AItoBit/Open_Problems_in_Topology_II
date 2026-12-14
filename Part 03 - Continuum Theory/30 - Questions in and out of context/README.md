@@ -19,6 +19,18 @@
 
 ## Lean 4
 
+**Problem 25 · Counterexample**
+
+The inverse limit of the full tent map and a two-sheet construction give a decomposable metric continuum with multiple dense tendril classes.
+
+[`problem25`](Chapter30.lean#L527)
+
+### What remains
+
+P24 asks for a proper dense open class. P26 asks for any infinite thin space. The exclusion proved here assumes Hausdorffness and sequentiality.
+
+### Files
+
 - [Chapter30.lean](Chapter30.lean) · [Proofs and scope](Chapter30.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

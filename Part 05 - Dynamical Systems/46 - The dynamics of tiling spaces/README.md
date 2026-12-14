@@ -20,6 +20,18 @@
 
 ## Lean 4
 
+**Questions 7, 10 · Model case**
+
+The proofs use a suspension of mechanical words and its circle factor.
+
+[`q7_mechanical`](Chapter46.lean#L270) · [`q10_mechanical`](Chapter46.lean#L275)
+
+### What remains
+
+Identify this suspension with the required tiling hull in Lean and verify the tiling hypotheses from the construction.
+
+### Files
+
 - [Chapter46.lean](Chapter46.lean) · [Proofs and scope](Chapter46.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

@@ -23,6 +23,18 @@
 
 ## Lean 4
 
+**Problems 17(2), 19(2) · Subparts**
+
+The two necessary and sufficient tests for the square use only the factor space.
+
+[`square_kspace_iff`](Networks.lean#L138) · [`square_countable_tightness_iff`](Networks.lean#L198)
+
+### What remains
+
+The first parts of P17 and P19 still require proofs. In P9 the construction of the example under CH is external.
+
+### Files
+
 - [Networks.lean](Networks.lean) · [Proofs and scope](Networks.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

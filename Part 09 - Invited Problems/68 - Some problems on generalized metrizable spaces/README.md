@@ -19,6 +19,18 @@
 
 ## Lean 4
 
+**Questions 3, 5 · Characterization and counterexample**
+
+Convergent sequences give a criterion for Q3. The countable power of ℝ refutes Q5.
+
+[`sequence_characterization`](Chapter68.lean#L147) · [`question5`](Chapter68.lean#L225)
+
+### What remains
+
+For Q6 the compact-stage obstruction uses local compactness. The connected metrizable open-image question lacks that hypothesis.
+
+### Files
+
 - [Chapter68.lean](Chapter68.lean) · [Proofs and scope](Chapter68.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

@@ -24,6 +24,18 @@
 
 ## Lean 4
 
+**Question 22 · Restricted case**
+
+The product conclusion follows with a C-space hypothesis on one factor.
+
+[`product_weak`](Chapter57.lean#L191)
+
+### What remains
+
+The question allows both factors to be weakly infinite-dimensional. Remove the additional hypothesis or construct a counterexample.
+
+### Files
+
 - [Chapter57.lean](Chapter57.lean) · [Proofs and scope](Chapter57.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

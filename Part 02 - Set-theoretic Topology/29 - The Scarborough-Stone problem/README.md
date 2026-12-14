@@ -17,6 +17,18 @@
 
 ## Lean 4
 
+**Problem 1.1 · Counterexample**
+
+A product of sequentially compact Hausdorff spaces can fail countable compactness.
+
+[`hausdorff_counterexample`](Scarborough.lean#L506)
+
+### What remains
+
+P1.2 requires Tychonoff factors and P6.1 requires Hausdorff topological groups. The known obstruction in the proof is only Hausdorff.
+
+### Files
+
 - [Scarborough.lean](Scarborough.lean) · [Proofs and scope](Scarborough.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

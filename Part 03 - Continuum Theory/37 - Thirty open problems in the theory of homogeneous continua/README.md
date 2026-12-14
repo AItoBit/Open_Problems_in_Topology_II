@@ -21,6 +21,18 @@
 
 ## Lean 4
 
+**Question 28 (last clause) · Counterexample**
+
+The dyadic solenoid refutes the Class IV conclusion in the final clause.
+
+[`question28_classIV_false`](Chapter37.lean#L245)
+
+### What remains
+
+The preceding assertions about the partition and the Jones decomposition require separate proofs.
+
+### Files
+
 - [Chapter37.lean](Chapter37.lean) · [Proofs and scope](Chapter37.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

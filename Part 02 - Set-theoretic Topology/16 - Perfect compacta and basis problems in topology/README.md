@@ -20,6 +20,18 @@
 
 ## Lean 4
 
+**Questions 3, 5 · Conditional**
+
+The proofs require an order-two property of the product or an additional map on the convex compactum.
+
+[`product_factor`](PerfectCompacta.lean#L58) · [`convex_metrizable`](PerfectCompacta.lean#L102)
+
+### What remains
+
+In Q5 derive the needed map from perfect normality, replace that argument, or construct a counterexample.
+
+### Files
+
 - [PerfectCompacta.lean](PerfectCompacta.lean) · [Proofs and scope](PerfectCompacta.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

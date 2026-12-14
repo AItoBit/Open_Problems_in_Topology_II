@@ -29,6 +29,18 @@
 
 ## Lean 4
 
+**Problems 9, 11, 13 · Counterexamples**
+
+Projection of the square onto an interval refutes P9. Adding lightness suffices. For P13 the tent map has uncountably many nonwandering points and only countably many periodic points. P11 uses the printed equality without a closure.
+
+[`problem9_counterexample`](Chapter35.lean#L465) · [`problem9_of_light`](Chapter35.lean#L478) · [`interval_counterexample`](Chapter35.lean#L169) · [`omegaP_iff_subsingleton`](Chapter35.lean#L215)
+
+### What remains
+
+P12 asks about finitely many periodic points. The existing argument relies on an external chain recurrence theorem for trees.
+
+### Files
+
 - [Chapter35.lean](Chapter35.lean) · [Proofs and scope](Chapter35.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

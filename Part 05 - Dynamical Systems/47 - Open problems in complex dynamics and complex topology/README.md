@@ -19,6 +19,18 @@
 
 ## Lean 4
 
+**Problems 7, 8 · Sufficient conditions**
+
+A symmetry of the parameters gives a corresponding relation between centers.
+
+[`center_symmetry`](Chapter47.lean#L196)
+
+### What remains
+
+The general equal-escape-time conjugacy in P7 requires the external dynamical result discussed in the notes.
+
+### Files
+
 - [Chapter47.lean](Chapter47.lean) · [Proofs and scope](Chapter47.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

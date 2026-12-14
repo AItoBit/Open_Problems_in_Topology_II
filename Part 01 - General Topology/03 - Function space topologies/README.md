@@ -20,6 +20,18 @@
 
 ## Lean 4
 
+**Problems 1, 8, 12 · Characterization**
+
+P1 has a finite test for the greatest splitting topology. A target detects consonance for every source exactly when it contains a Sierpiński subspace. P12 has a sufficient compact-neighborhood condition.
+
+[`finest_is_greatest`](FunctionSpaces.lean#L142) · [`problem8_iff`](FunctionSpaces.lean#L580) · [`harmonic_of_compactBuffers`](FunctionSpaces.lean#L230)
+
+### What remains
+
+P9 asks which targets are automatically concordant for every source. The dissonance example for P8 compares a different pair of topologies.
+
+### Files
+
 - [FunctionSpaces.lean](FunctionSpaces.lean) · [Proofs and scope](FunctionSpaces.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

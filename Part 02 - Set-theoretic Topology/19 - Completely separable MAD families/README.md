@@ -20,6 +20,18 @@
 
 ## Lean 4
 
+**Problems 1, 3 · Conditional**
+
+The continuum hypothesis gives the completely separable MAD family and the refinement result.
+
+[`complete_of_CH`](MAD.lean#L164) · [`refinement_of_CH`](MAD.lean#L215)
+
+### What remains
+
+P1 asks about existence in ZFC. The transfinite recursion still uses CH to make the earlier stages countable.
+
+### Files
+
 - [MAD.lean](MAD.lean) · [Proofs and scope](MAD.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

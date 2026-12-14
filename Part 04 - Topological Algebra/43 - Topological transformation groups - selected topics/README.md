@@ -24,6 +24,18 @@
 
 ## Lean 4
 
+**Question 2.5 · Counterexample**
+
+For the separable reflexive space ℝ × ℓ² with the maximum norm, the weak ball fails to factor onto a compactification of the sphere by distance profiles.
+
+[`question2_5`](Chapter43.lean#L420) · [`no_profile_factor`](Chapter43.lean#L401) · [`question2_5_infinite_no_equivalence`](Chapter43.lean#L436)
+
+### What remains
+
+The example leaves the transitivity and dimension questions in Q2.6 and Q2.7 undecided here.
+
+### Files
+
 - [Chapter43.lean](Chapter43.lean) · [Proofs and scope](Chapter43.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

@@ -19,7 +19,19 @@
 
 ## Lean 4
 
+**Question 10(a) · Counterexample**
+
+The double arrow is not monotonically compact.
+
+[`question10a`](DoubleArrow.lean#L152)
+
+### What remains
+
+Q10(b) and (c) require separate arguments about first-countable ordered spaces. The double arrow does not settle either implication.
+
+### Files
+
 - [DoubleArrow.lean](DoubleArrow.lean) · [Proofs and scope](DoubleArrow.md)
 - [Cleavability.lean](Cleavability.lean) · [Proofs and scope](Cleavability.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

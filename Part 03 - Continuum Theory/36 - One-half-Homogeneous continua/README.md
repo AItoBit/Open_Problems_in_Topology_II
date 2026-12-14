@@ -21,6 +21,18 @@
 
 ## Lean 4
 
+**Problems 3.6, 3.8, 3.9 · Characterizations**
+
+Finite metric samples test the orbit condition on a remainder, the unique cut point case and the pointed two-element condition.
+
+[`problem36`](Chapter36.lean#L165) · [`problem38`](Chapter36.lean#L210) · [`problem39`](Chapter36.lean#L183)
+
+### What remains
+
+P3.12 asks for an indecomposable arc-like example. A test for a given continuum leaves the existence question undecided.
+
+### Files
+
 - [Chapter36.lean](Chapter36.lean) · [Proofs and scope](Chapter36.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

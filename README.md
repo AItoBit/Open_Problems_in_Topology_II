@@ -8,9 +8,9 @@ The book numbers problems **1–1615** in the margins. These numbers can differ 
 
 ## Lean 4 results
 
-[**Browse the proofs and their scope**](RESULTS.md) · [Reproduce the checks](VERIFICATION.md)
+[Complete answers to selected questions](RESULTS.md#complete-answers-to-selected-questions) · [Subparts and restrictions](RESULTS.md#verified-subparts-and-restricted-formulations) · [Verification](VERIFICATION.md)
 
-There are 71 checked Lean files across 70 chapters. The collection includes complete answers to selected questions, special cases, and reductions. Each proof note explains which steps are formalized and what remains unresolved. The book as a whole is only partially formalized.
+**71 files passed Lean checks across 70 chapters.** All chapters still have unresolved items in this project. Each chapter page links to specific proof declarations, explains the hypotheses and identifies a remaining task. The [full results index](RESULTS.md) also distinguishes literature answers from proofs available here.
 
 ## Parts
 

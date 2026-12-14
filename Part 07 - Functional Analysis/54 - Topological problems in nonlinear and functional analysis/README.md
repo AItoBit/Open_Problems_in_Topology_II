@@ -22,6 +22,18 @@
 
 ## Lean 4
 
+**Conjectures 2 and 3 · Counterexamples**
+
+Both conjectures fail. For Conjecture 2 the symbols α and φ denote the same function as in Theorem 5. Conjecture 3 fails in ℓ².
+
+[`conjecture2_false`](Chapter54.lean#L442) · [`conjecture3_counterexample`](Chapter54.lean#L325)
+
+### What remains
+
+The proposed P7 argument remains outside Lean. P8 still needs the analytic estimates in addition to the geometric detour.
+
+### Files
+
 - [Chapter54.lean](Chapter54.lean) · [Proofs and scope](Chapter54.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

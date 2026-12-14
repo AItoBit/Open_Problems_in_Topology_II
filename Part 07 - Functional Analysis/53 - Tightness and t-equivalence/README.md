@@ -18,6 +18,18 @@
 
 ## Lean 4
 
+**Problems 6–8 · Conditional**
+
+The decomposition by finite relations and a recovery implication are verified.
+
+[`finite_relation_cover`](Chapter53.lean#L173) · [`recovery`](Chapter53.lean#L181)
+
+### What remains
+
+Complete the transfer of tightness and the sequential cover under the original hypotheses. The notes give a proposed argument.
+
+### Files
+
 - [Chapter53.lean](Chapter53.lean) · [Proofs and scope](Chapter53.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

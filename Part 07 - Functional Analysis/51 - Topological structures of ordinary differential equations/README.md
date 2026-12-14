@@ -17,6 +17,18 @@
 
 ## Lean 4
 
+**Problem 5 · Sufficient condition**
+
+Nonextendibility of a normalized boundary residual forces a solution. Pullback to a test pair can witness the obstruction.
+
+[`boundary_solution`](Chapter51.lean#L150) · [`pullback_obstruction`](Chapter51.lean#L166)
+
+### What remains
+
+A general continuation principle and the connection with shape theory remain outside Lean. P4 also depends on the order of the approximation subscripts.
+
+### Files
+
 - [Chapter51.lean](Chapter51.lean) · [Proofs and scope](Chapter51.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

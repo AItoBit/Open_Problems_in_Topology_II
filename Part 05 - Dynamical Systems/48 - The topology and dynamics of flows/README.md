@@ -21,6 +21,18 @@
 
 ## Lean 4
 
+**Question 5 · Reduction**
+
+Parity and lifted shears give tests for the actions of stabilizers.
+
+[`parity_reduction`](Chapter48.lean#L92) · [`lift_shear`](Chapter48.lean#L114)
+
+### What remains
+
+The full decision procedure described in the notes still needs a formal proof of correctness and termination.
+
+### Files
+
 - [Chapter48.lean](Chapter48.lean) · [Proofs and scope](Chapter48.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

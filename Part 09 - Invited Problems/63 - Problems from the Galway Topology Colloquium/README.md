@@ -24,6 +24,18 @@
 
 ## Lean 4
 
+**Questions 1.3, 3.3, 4.1, 4.3 · Characterizations**
+
+The shrinking operator in Q3.3 gives a locally finite refinement. For a separable metrizable topology, cardinality at most the continuum suffices for a self-map or countable group action. General actions have a coordinate criterion.
+
+[`problem13`](Chapter63.lean#L109) · [`problem33`](Chapter63.lean#L305) · [`CoverShrink.refine_open`](Chapter63.lean#L338) · [`problem41`](Chapter63.lean#L197) · [`problem43_countable`](Chapter63.lean#L209) · [`problem43`](Chapter63.lean#L230)
+
+### What remains
+
+Q4.2 separately asks for compact metric, real-line and Euclidean versions. The constructed topologies need not have these properties.
+
+### Files
+
 - [Chapter63.lean](Chapter63.lean) · [Proofs and scope](Chapter63.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

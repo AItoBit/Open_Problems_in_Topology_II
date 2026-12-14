@@ -19,6 +19,18 @@
 
 ## Lean 4
 
+**Question 7 · Obstruction**
+
+If covers have subcovers of size at most the continuum, inverse compactness forces compact subsets of Hausdorff remainders to be finite.
+
+[`boundary`](Chapter67.lean#L87)
+
+### What remains
+
+Prove compactness from inverse compactness in general or exhibit an inversely compact noncompact space.
+
+### Files
+
 - [Chapter67.lean](Chapter67.lean) · [Proofs and scope](Chapter67.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

@@ -18,6 +18,18 @@
 
 ## Lean 4
 
+**Problem 4 · One direction**
+
+A splendid space yields a cofinal Kurepa family. There is also a test for a fixed topology.
+
+[`Splendid.kurepa`](GoodSpaces.lean#L183) · [`Good.splendid_iff_family`](GoodSpaces.lean#L221)
+
+### What remains
+
+The converse must start with the abstract family and construct the space. The topology cannot be assumed in that direction.
+
+### Files
+
 - [GoodSpaces.lean](GoodSpaces.lean) · [Proofs and scope](GoodSpaces.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

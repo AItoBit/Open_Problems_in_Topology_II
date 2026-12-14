@@ -20,6 +20,18 @@
 
 ## Lean 4
 
+**Problems 12, 13 · Counterexample and criterion**
+
+A Boolean group refutes P12. A height function tests the coarse ball basis property in P13.
+
+[`problem12`](Chapter69.lean#L164) · [`problem13`](Chapter69.lean#L261)
+
+### What remains
+
+For P4 the explicit planar map and its iterates are checked. The degree computation remains on paper.
+
+### Files
+
 - [Chapter69.lean](Chapter69.lean) · [Proofs and scope](Chapter69.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

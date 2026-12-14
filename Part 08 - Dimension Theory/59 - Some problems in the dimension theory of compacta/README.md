@@ -20,6 +20,18 @@
 
 ## Lean 4
 
+**Question 17 · Restricted case**
+
+With finite supports, the dimension inequality follows from the metrizable subspace and countable closed sum rules, both supplied as hypotheses.
+
+[`strong_subset`](Chapter59.lean#L304)
+
+### What remains
+
+Prove the two dimension rules and address nonseparable metrizable subsets of general Eberlein or Corson compacta.
+
+### Files
+
 - [Chapter59.lean](Chapter59.lean) · [Proofs and scope](Chapter59.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

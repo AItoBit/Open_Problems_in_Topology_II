@@ -16,6 +16,18 @@
 
 ## Lean 4
 
+**Questions 1, 2 · Reduction**
+
+A suitable metrizable image with finite fibers suffices for separability.
+
+[`finite_fibres_separable`](NormalSquares.lean#L141) · [`q2_implies_q1`](NormalSquares.lean#L167)
+
+### What remains
+
+Q2 asks for an image with fibers of size at most two. The implication to Q1 does not construct that image.
+
+### Files
+
 - [NormalSquares.lean](NormalSquares.lean) · [Proofs and scope](NormalSquares.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

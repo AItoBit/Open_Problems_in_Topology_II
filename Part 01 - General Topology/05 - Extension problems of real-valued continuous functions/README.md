@@ -24,6 +24,18 @@
 
 ## Lean 4
 
+**Questions 8, 9, 10 · Affirmative**
+
+All three countable-product extension questions have affirmative answers. In Q10 the cardinal bound applies only to the source cover.
+
+[`question8`](Extensions.lean#L453) · [`question9`](Extensions.lean#L633) · [`question10`](Extensions.lean#L999)
+
+### What remains
+
+Q11 and Q12 ask for classes of test spaces that characterize two other extension properties. The product theorem gives no such class.
+
+### Files
+
 - [Extensions.lean](Extensions.lean) · [Proofs and scope](Extensions.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

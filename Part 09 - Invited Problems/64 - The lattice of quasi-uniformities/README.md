@@ -19,6 +19,18 @@
 
 ## Lean 4
 
+**Question 3 · Characterization**
+
+A test using saturated ultrafilters characterizes quasi-uniformities that are infima of anti-atoms.
+
+[`question3`](Chapter64.lean#L345)
+
+### What remains
+
+The count of two extensions in Q1 uses a Ramsey ultrafilter. Decide the count without that hypothesis.
+
+### Files
+
 - [Chapter64.lean](Chapter64.lean) · [Proofs and scope](Chapter64.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

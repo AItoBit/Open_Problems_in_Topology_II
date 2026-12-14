@@ -18,6 +18,18 @@
 
 ## Lean 4
 
+**Problems 4, 5, 11, 15 · Complete answers**
+
+P4 and P5 give countable networks. P11 rules out uncountable tightness at finite rank. P15 preserves the class under duplication.
+
+[`group_network`](LSigma.lean#L539) · [`cp_network`](LSigma.lean#L561) · [`finite_bound_countable_tightness`](LSigma.lean#L366) · [`alexandroff_duplicate`](LSigma.lean#L275)
+
+### What remains
+
+P1 asks which of the two remaining ranks, 3 or 4, occurs for the square of the double arrow.
+
+### Files
+
 - [LSigma.lean](LSigma.lean) · [Proofs and scope](LSigma.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

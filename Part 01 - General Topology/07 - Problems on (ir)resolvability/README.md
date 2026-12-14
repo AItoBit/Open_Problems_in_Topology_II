@@ -20,6 +20,18 @@
 
 ## Lean 4
 
+**Questions 23, 24 · Restricted case**
+
+Products of two countable Hausdorff spaces without isolated points are ω-resolvable.
+
+[`question23_countable`](Resolvability.lean#L118) · [`question24_countable_hausdorff`](Resolvability.lean#L121)
+
+### What remains
+
+The argument uses separation and countable indexing. Q24 also asks for the T₁ case, and Q23–24 ask about uncountable spaces.
+
+### Files
+
 - [Resolvability.lean](Resolvability.lean) · [Proofs and scope](Resolvability.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

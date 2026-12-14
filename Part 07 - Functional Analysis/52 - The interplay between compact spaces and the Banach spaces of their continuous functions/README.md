@@ -24,6 +24,18 @@
 
 ## Lean 4
 
+**Question 7 · Restricted case**
+
+A dual-space test for the Grothendieck property excludes nontrivial convergent sequences in the compact space. The first-countable case forces discreteness.
+
+[`grothendieck_iff`](Chapter52.lean#L32) · [`no_convergent_sequence`](Chapter52.lean#L102) · [`first_countable_discrete`](Chapter52.lean#L257)
+
+### What remains
+
+A classification in terms of the topology of the compact space alone is missing in general.
+
+### Files
+
 - [Chapter52.lean](Chapter52.lean) · [Proofs and scope](Chapter52.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

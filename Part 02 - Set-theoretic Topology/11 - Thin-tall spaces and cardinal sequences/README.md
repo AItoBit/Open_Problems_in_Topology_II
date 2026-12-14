@@ -17,6 +17,18 @@
 
 ## Lean 4
 
+**Problem 4.2 · Bounds**
+
+Height and level-size inequalities restrict realizable cardinal sequences.
+
+[`tail_bound`](ThinTall.lean#L76) · [`successor_bound`](ThinTall.lean#L173) · [`limit_bound`](ThinTall.lean#L199)
+
+### What remains
+
+P4.2 calls for a classification of realizable sequences. Producing the necessary examples in the relevant models is a separate step.
+
+### Files
+
 - [ThinTall.lean](ThinTall.lean) · [Proofs and scope](ThinTall.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

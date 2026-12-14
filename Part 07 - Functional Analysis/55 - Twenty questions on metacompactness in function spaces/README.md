@@ -18,6 +18,18 @@
 
 ## Lean 4
 
+**Problem 19 · Affirmative**
+
+The space Cₚ(ω₁ + 1) has a dense metacompact subspace.
+
+[`problem19`](Chapter55.lean#L226)
+
+### What remains
+
+P20 asks for an embedding into a space Y such that Cₚ(Y) is metacompact. A dense subspace as in P19 does not give the embedding.
+
+### Files
+
 - [Chapter55.lean](Chapter55.lean) · [Proofs and scope](Chapter55.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

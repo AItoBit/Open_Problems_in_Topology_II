@@ -18,6 +18,18 @@
 
 ## Lean 4
 
+**Problem 1 · Restricted case**
+
+Infinite dyadic compacta contain a nontrivial convergent sequence. So do infinite homogeneous compact Hausdorff spaces with a Gδ point.
+
+[`dyadic_convergence`](Homogeneous.lean#L185) · [`convergence`](Homogeneous.lean#L63)
+
+### What remains
+
+P1 still asks for the corresponding convergence conclusion in general homogeneous compacta.
+
+### Files
+
 - [Homogeneous.lean](Homogeneous.lean) · [Proofs and scope](Homogeneous.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

@@ -20,6 +20,18 @@
 
 ## Lean 4
 
+**Main question · Reduction**
+
+The metrizability question reduces to a countable obstruction via local bases at the identity.
+
+[`malykhin_iff`](FrechetGroups.lean#L112) · [`countable_obstruction`](FrechetGroups.lean#L91)
+
+### What remains
+
+The two model constructions in the notes are external. Q2 asks for a Boolean witness, a restriction the countable reduction does not supply.
+
+### Files
+
 - [FrechetGroups.lean](FrechetGroups.lean) · [Proofs and scope](FrechetGroups.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

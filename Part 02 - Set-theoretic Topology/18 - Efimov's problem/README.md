@@ -19,6 +19,18 @@
 
 ## Lean 4
 
+**Efimov dichotomy · Reduction**
+
+Separating the two parts of every partition of a sequence gives a test for a copy of βℕ.
+
+[`betaNat_iff_separates`](Efimov.lean#L62) · [`dichotomy_iff`](Efimov.lean#L208)
+
+### What remains
+
+The missing step is to produce such a sequence in an arbitrary infinite compact Hausdorff space with no nontrivial convergent sequence, or refute that assertion.
+
+### Files
+
 - [Efimov.lean](Efimov.lean) · [Proofs and scope](Efimov.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

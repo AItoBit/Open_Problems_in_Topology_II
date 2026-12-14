@@ -17,6 +17,18 @@
 
 ## Lean 4
 
+**Question 10 · Affirmative**
+
+A countably compact T₁ space covered by countably many D subspaces is compact.
+
+[`compact_of_countablyCompact_countable_union_dSpaces`](DSpaces.lean#L266)
+
+### What remains
+
+Q9 concerns a union of two D subspaces without the countable compactness assumption. The local positive argument requires one layer to be closed.
+
+### Files
+
 - [DSpaces.lean](DSpaces.lean) · [Proofs and scope](DSpaces.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

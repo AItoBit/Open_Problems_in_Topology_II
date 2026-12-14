@@ -26,6 +26,18 @@
 
 ## Lean 4
 
+**Problems 2, 4 · Restricted case**
+
+The fixed-point arguments apply when the relevant inverse systems admit sections.
+
+[`problem2_split`](Chapter31.lean#L209) · [`problem4_split`](Chapter31.lean#L95)
+
+### What remains
+
+Removing the section hypothesis requires compatible approximations or another way to produce a fixed point. The special triod bonding conditions in P2 remain.
+
+### Files
+
 - [Chapter31.lean](Chapter31.lean) · [Proofs and scope](Chapter31.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

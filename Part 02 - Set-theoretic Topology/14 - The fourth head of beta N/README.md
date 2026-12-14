@@ -19,6 +19,18 @@
 
 ## Lean 4
 
+**Questions 1, 3 · Conditional**
+
+The existence of the specified copy gives both nontriviality conclusions.
+
+[`nontrivialMap_of_dowCopy`](Remainders.lean#L187) · [`nontrivialCopy_of_dowCopy`](Remainders.lean#L205)
+
+### What remains
+
+Formalize the construction of Dow’s copy or remove that hypothesis. Q2 also requires controlling maps that do not extend to βℕ.
+
+### Files
+
 - [Remainders.lean](Remainders.lean) · [Proofs and scope](Remainders.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

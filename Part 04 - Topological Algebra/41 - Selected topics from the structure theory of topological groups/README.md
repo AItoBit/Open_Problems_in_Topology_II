@@ -30,6 +30,18 @@
 
 ## Lean 4
 
+**Problem 44 and Question 45 · Counterexamples**
+
+The proposed simultaneous closure realization fails, as do both potential density assertions.
+
+[`problem44`](Chapter41.lean#L70) · [`question45`](Chapter41.lean#L172)
+
+### What remains
+
+P53 still needs the passage from the arithmetic criterion to the density statement using Weyl’s theorem.
+
+### Files
+
 - [Chapter41.lean](Chapter41.lean) · [Proofs and scope](Chapter41.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

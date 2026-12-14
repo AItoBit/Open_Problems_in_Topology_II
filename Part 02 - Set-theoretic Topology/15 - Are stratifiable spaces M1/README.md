@@ -19,6 +19,18 @@
 
 ## Lean 4
 
+**Problem 1 · Reduction**
+
+The forward implications between the M-classes and a criterion for M₁ are verified.
+
+[`mOne_to_mTwo`](Stratifiable.lean#L105) · [`mTwo_to_mThree`](Stratifiable.lean#L110) · [`mOne_iff_regular_closed`](Stratifiable.lean#L69)
+
+### What remains
+
+The requested direction goes from stratifiability to M₁. A closure-preserving base for an arbitrary stratifiable space is still missing.
+
+### Files
+
 - [Stratifiable.lean](Stratifiable.lean) · [Proofs and scope](Stratifiable.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

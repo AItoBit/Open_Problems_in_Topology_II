@@ -32,6 +32,18 @@
 
 ## Lean 4
 
+**Problem 9 · Characterization**
+
+A countable tree test characterizes the absence of a winning strategy for ONE in the compact-avoiding game.
+
+[`problem9`](Games.lean#L133)
+
+### What remains
+
+P4 asks for a ZFC example for the separate game of Gruenhage and Szeptycki. The tree criterion does not construct one.
+
+### Files
+
 - [Games.lean](Games.lean) · [Proofs and scope](Games.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

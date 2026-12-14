@@ -19,6 +19,18 @@
 
 ## Lean 4
 
+**Problems 1, 2 · Restricted case**
+
+Both implications hold under the countable chain condition, with uncountability for the exact-size test in P2. The two reflection principles agree for first-countable T₁ spaces with discrete non-isolated part, using the at-most-ℵ₁ test.
+
+[`problem1_ccc`](Reflection.lean#L566) · [`problem2_ccc_exact`](Reflection.lean#L693) · [`split_reflection_iff`](Reflection.lean#L857)
+
+### What remains
+
+The unrestricted implications are not proved here. The consistency results in the notes rely on model constructions outside Lean.
+
+### Files
+
 - [Reflection.lean](Reflection.lean) · [Proofs and scope](Reflection.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

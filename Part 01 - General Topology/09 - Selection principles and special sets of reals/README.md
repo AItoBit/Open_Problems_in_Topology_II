@@ -29,6 +29,18 @@
 
 ## Lean 4
 
+**Problem 6.2 · Affirmative**
+
+Both selection principles pass to every Fσ subspace.
+
+[`sfin_fsigma`](Selection.lean#L272) · [`sone_fsigma`](Selection.lean#L276)
+
+### What remains
+
+P2.1–2.3 include implications between selection properties and questions about generating Borel groups. The Fσ inheritance theorem alone does not establish them.
+
+### Files
+
 - [Selection.lean](Selection.lean) · [Proofs and scope](Selection.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

@@ -28,4 +28,8 @@ The check script compiles a temporary copy of each file with a final command tha
 
 ## Scope
 
-The file-by-file checks used Lean with a local build of the pinned Mathlib revision on its search path. The repository script was also tested through Lake on Chapters 1 (DoubleArrow), 5, 9, 13, 29, 30, 38, 41, 55, 64, 68 and 70 using a local manifest pointing to that build. The dependency download commands were not tested from a fresh online checkout. The accompanying notes distinguish theorems checked in Lean from literature results, hypotheses of conditional proofs, and outstanding questions. A proof of a restricted case does not certify the full conjecture. The book’s printed margin labels can group several subquestions or refer to related formulations.
+All 71 chapter sources in the [verification record](CHECKS.md) passed both a direct Lean invocation with the theorem audit appended and individual calls to `bash verify.sh <path>` through Lake. Each source was matched to its checked copy by SHA-256. The script examines the local theorem declarations in each independent file, including generated helpers. It allows only the standard dependencies listed above.
+
+The run used a locally built copy of the pinned Mathlib revision. A local manifest pointed Lake to that copy, which produced a warning about the dependency source changing from Git to a path. Downloading dependencies into a fresh online checkout was not tested. No GitHub Actions run is asserted here.
+
+A successful check establishes the stated Lean propositions. It cannot certify that a chosen formulation captures every reading of a printed question. See [the results index](RESULTS.md) and the chapter notes for the hypotheses, external arguments and remaining work.

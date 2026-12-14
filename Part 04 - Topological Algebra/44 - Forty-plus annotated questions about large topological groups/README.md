@@ -25,6 +25,18 @@
 
 ## Lean 4
 
+**Question 30 · Construction**
+
+An explicit distance matrix on ℕ gives a universal ultrahomogeneous metric space with distances 0, 1, 2 and 3.
+
+[`extension`](Chapter44.lean#L153) · [`universal`](Chapter44.lean#L318) · [`ultrahomogeneous`](Chapter44.lean#L235)
+
+### What remains
+
+The uniqueness argument by back-and-forth and the representation criterion for Q37 are given on paper.
+
+### Files
+
 - [Chapter44.lean](Chapter44.lean) · [Proofs and scope](Chapter44.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

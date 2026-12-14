@@ -20,6 +20,18 @@
 
 ## Lean 4
 
+**Question 6(b) · Counterexample**
+
+A bounded Hausdorff group of automorphisms of the interval fails functional balance.
+
+[`bounded_counterexample`](Chapter38.lean#L295)
+
+### What remains
+
+Q6(a) concerns injective groups. The argument for that part uses results external to the file.
+
+### Files
+
 - [Chapter38.lean](Chapter38.lean) · [Proofs and scope](Chapter38.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

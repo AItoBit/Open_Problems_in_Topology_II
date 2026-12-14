@@ -23,6 +23,18 @@
 
 ## Lean 4
 
+**Questions 8.2, 8.3 · Characterizations**
+
+Dense equicontinuity of compact function families characterizes Namioka spaces. The cofinite example is Namioka but fails to be Baire. The co-Namioka test still quantifies over Baire spaces.
+
+[`namioka_iff_dense_equicontinuity`](Chapter50.lean#L358) · [`cofinite_naturals`](Chapter50.lean#L374) · [`coNamioka_iff`](Chapter50.lean#L403)
+
+### What remains
+
+Q8.1 needs a construction of a separately continuous function on a Baire space times a compact space with no point of joint continuity. The cited example is external.
+
+### Files
+
 - [Chapter50.lean](Chapter50.lean) · [Proofs and scope](Chapter50.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

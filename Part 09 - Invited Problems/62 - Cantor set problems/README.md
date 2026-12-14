@@ -17,6 +17,18 @@
 
 ## Lean 4
 
+**Questions 11, 13 · Conditional**
+
+The dimension comparisons for ambient images use constructions with prescribed properties.
+
+[`different_dimensions`](Chapter62.lean#L110) · [`same_dimension`](Chapter62.lean#L118)
+
+### What remains
+
+Supply the starting rigid Cantor set in three-space and the required ambient constructions in Lean.
+
+### Files
+
 - [Chapter62.lean](Chapter62.lean) · [Proofs and scope](Chapter62.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

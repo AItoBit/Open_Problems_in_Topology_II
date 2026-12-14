@@ -24,6 +24,18 @@
 
 ## Lean 4
 
+**Problem 4 · As printed**
+
+Distinct tent heights below one half give identical singleton inverse limits. This uses the printed parameter range.
+
+[`problem4`](Chapter33.lean#L68)
+
+### What remains
+
+P12 gives the components when branches never coincide. Coincidences can join the pieces and need a separate component analysis.
+
+### Files
+
 - [Chapter33.lean](Chapter33.lean) · [Proofs and scope](Chapter33.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

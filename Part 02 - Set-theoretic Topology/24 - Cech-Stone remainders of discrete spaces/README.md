@@ -20,6 +20,18 @@
 
 ## Lean 4
 
+**Problem 5 · Affirmative**
+
+Under the hypothesis Ω in P5 the continuum has cofinality greater than ℵ₁.
+
+[`omega_cofinality`](CechStone.lean#L206)
+
+### What remains
+
+P1 asks whether Ω itself is consistent. The cardinal restriction is necessary and does not produce a model.
+
+### Files
+
 - [CechStone.lean](CechStone.lean) · [Proofs and scope](CechStone.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

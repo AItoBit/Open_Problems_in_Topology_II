@@ -23,6 +23,18 @@
 
 ## Lean 4
 
+**Problem 4 · Characterization**
+
+A partition test determines when discrete fibrations and local homeomorphisms agree for the given domain.
+
+[`problem4`](Chapter39.lean#L126)
+
+### What remains
+
+The monadicity argument for effective descent in P2 remains a paper proof.
+
+### Files
+
 - [Chapter39.lean](Chapter39.lean) · [Proofs and scope](Chapter39.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

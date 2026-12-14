@@ -18,6 +18,18 @@
 
 ## Lean 4
 
+**BST 3 · Basis criterion**
+
+A compact-open basis gives a lattice formulation of the reflection test.
+
+[`bst3_criterion`](Chapter61.lean#L213) · [`bst3`](Chapter61.lean#L266)
+
+### What remains
+
+Formalize the translation between the lattice and the spaces. BST 1 and 2 have paper proofs only.
+
+### Files
+
 - [Chapter61.lean](Chapter61.lean) · [Proofs and scope](Chapter61.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

@@ -26,6 +26,18 @@
 
 ## Lean 4
 
+**Questions 2.2, 2.6, 2.7 · Algebraic implications**
+
+The ternary algebra yields a group. The nonempty free-group cases use the stated universal property.
+
+[`question22`](Chapter66.lean#L49) · [`question26`](Chapter66.lean#L219) · [`question27i`](Chapter66.lean#L250) · [`question27ii`](Chapter66.lean#L261) · [`question27iii`](Chapter66.lean#L231)
+
+### What remains
+
+The construction of the free object is external. Q1.18 and Q1.19 still need the matching formula and completion arguments.
+
+### Files
+
 - [Chapter66.lean](Chapter66.lean) · [Proofs and scope](Chapter66.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)

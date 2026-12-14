@@ -23,6 +23,18 @@
 
 ## Lean 4
 
+**Question 17 · Affirmative**
+
+The continuous selection exists under the chapter’s clopen separation definition of total disconnectedness.
+
+[`q17_chapter`](Hyperspace.lean#L287)
+
+### What remains
+
+Q4 asks for a space separating selection properties of finite hyperspaces. The Q17 construction excludes examples only within its own class.
+
+### Files
+
 - [Hyperspace.lean](Hyperspace.lean) · [Proofs and scope](Hyperspace.md)
 
-[Build instructions and verification](../../VERIFICATION.md)
+[All chapter results](../../RESULTS.md) · [Verification](../../VERIFICATION.md)
