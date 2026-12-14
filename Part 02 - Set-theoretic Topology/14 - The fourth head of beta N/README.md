@@ -16,3 +16,9 @@
 | 139 | 350–352 |
 
 [← Chapter 13](../13%20-%20On%20D-spaces/) · [Chapter 15 →](../15%20-%20Are%20stratifiable%20spaces%20M1/)
+
+## Lean 4
+
+- [Remainders.lean](Remainders.lean) · [Proofs and scope](Remainders.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

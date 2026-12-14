@@ -14,3 +14,9 @@
 | 131 | 343–345 |
 
 [← Chapter 12](../12%20-%20Sequential%20order/) · [Chapter 14 →](../14%20-%20The%20fourth%20head%20of%20beta%20N/)
+
+## Lean 4
+
+- [DSpaces.lean](DSpaces.lean) · [Proofs and scope](DSpaces.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

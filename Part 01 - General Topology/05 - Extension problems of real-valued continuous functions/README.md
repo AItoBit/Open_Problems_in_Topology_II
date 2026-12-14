@@ -21,3 +21,9 @@
 | 43 | 131 |
 
 [← Chapter 4](../04%20-%20Spaces%20and%20mappings%20-%20special%20networks/) · [Chapter 6 →](../06%20-%20L-Sigma%28kappa%29-spaces/)
+
+## Lean 4
+
+- [Extensions.lean](Extensions.lean) · [Proofs and scope](Extensions.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

@@ -14,3 +14,9 @@
 | 119 | 326–329 |
 
 [← Chapter 10](../10%20-%20Introduction%20-%20Twenty%20problems%20in%20set-theoretic%20topology/) · [Chapter 12 →](../12%20-%20Sequential%20order/)
+
+## Lean 4
+
+- [ThinTall.lean](ThinTall.lean) · [Proofs and scope](ThinTall.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

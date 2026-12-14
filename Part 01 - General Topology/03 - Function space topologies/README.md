@@ -17,3 +17,9 @@
 | 20 | 70–81 |
 
 [← Chapter 2](../02%20-%20Problems%20on%20star-covering%20properties/) · [Chapter 4 →](../04%20-%20Spaces%20and%20mappings%20-%20special%20networks/)
+
+## Lean 4
+
+- [FunctionSpaces.lean](FunctionSpaces.lean) · [Proofs and scope](FunctionSpaces.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

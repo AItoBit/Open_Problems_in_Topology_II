@@ -20,3 +20,9 @@
 | 31 | 107–110 |
 
 [← Chapter 3](../03%20-%20Function%20space%20topologies/) · [Chapter 5 →](../05%20-%20Extension%20problems%20of%20real-valued%20continuous%20functions/)
+
+## Lean 4
+
+- [Networks.lean](Networks.lean) · [Proofs and scope](Networks.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

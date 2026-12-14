@@ -15,3 +15,9 @@
 | 127 | 335 |
 
 [← Chapter 11](../11%20-%20Thin-tall%20spaces%20and%20cardinal%20sequences/) · [Chapter 13 →](../13%20-%20On%20D-spaces/)
+
+## Lean 4
+
+- [SequentialOrder.lean](SequentialOrder.lean) · [Proofs and scope](SequentialOrder.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

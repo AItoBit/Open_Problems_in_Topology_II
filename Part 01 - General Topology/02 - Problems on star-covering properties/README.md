@@ -16,3 +16,9 @@
 | 12 | 48–52 |
 
 [← Chapter 1](../01%20-%20Selected%20ordered%20space%20problems/) · [Chapter 3 →](../03%20-%20Function%20space%20topologies/)
+
+## Lean 4
+
+- [Stars.lean](Stars.lean) · [Proofs and scope](Stars.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

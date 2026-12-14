@@ -16,3 +16,10 @@
 | 6 | 26–32 |
 
 [Chapter 2 →](../02%20-%20Problems%20on%20star-covering%20properties/)
+
+## Lean 4
+
+- [DoubleArrow.lean](DoubleArrow.lean) · [Proofs and scope](DoubleArrow.md)
+- [Cleavability.lean](Cleavability.lean) · [Proofs and scope](Cleavability.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

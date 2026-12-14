@@ -26,3 +26,9 @@
 | 105 | 315–323 |
 
 [← Chapter 8](../08%20-%20Topological%20games%20and%20Ramsey%20theory/) · [Chapter 10 →](../../Part%2002%20-%20Set-theoretic%20Topology/10%20-%20Introduction%20-%20Twenty%20problems%20in%20set-theoretic%20topology/)
+
+## Lean 4
+
+- [Selection.lean](Selection.lean) · [Proofs and scope](Selection.md)
+
+[Build instructions and verification](../../VERIFICATION.md)
