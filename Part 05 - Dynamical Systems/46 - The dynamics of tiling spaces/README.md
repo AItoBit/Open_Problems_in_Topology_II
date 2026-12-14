@@ -17,3 +17,9 @@
 | 467 | 1092–1094 |
 
 [← Chapter 45](../45%20-%20Minimal%20flows/) · [Chapter 47 →](../47%20-%20Open%20problems%20in%20complex%20dynamics%20and%20complex%20topology/)
+
+## Lean 4
+
+- [Chapter46.lean](Chapter46.lean) · [Proofs and scope](Chapter46.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

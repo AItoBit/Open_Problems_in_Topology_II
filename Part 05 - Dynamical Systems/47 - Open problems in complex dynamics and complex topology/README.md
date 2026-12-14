@@ -16,3 +16,9 @@
 | 477 | 1102 |
 
 [← Chapter 46](../46%20-%20The%20dynamics%20of%20tiling%20spaces/) · [Chapter 48 →](../48%20-%20The%20topology%20and%20dynamics%20of%20flows/)
+
+## Lean 4
+
+- [Chapter47.lean](Chapter47.lean) · [Proofs and scope](Chapter47.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

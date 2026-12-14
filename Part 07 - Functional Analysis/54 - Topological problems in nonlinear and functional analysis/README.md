@@ -19,3 +19,9 @@
 | 591 | 1217 |
 
 [← Chapter 53](../53%20-%20Tightness%20and%20t-equivalence/) · [Chapter 55 →](../55%20-%20Twenty%20questions%20on%20metacompactness%20in%20function%20spaces/)
+
+## Lean 4
+
+- [Chapter54.lean](Chapter54.lean) · [Proofs and scope](Chapter54.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

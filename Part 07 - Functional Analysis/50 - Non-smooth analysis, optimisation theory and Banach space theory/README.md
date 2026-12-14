@@ -20,3 +20,9 @@
 | 556 | 1167–1168 |
 
 [← Chapter 49](../../Part%2006%20-%20Computer%20Science/49%20-%20Computational%20topology/) · [Chapter 51 →](../51%20-%20Topological%20structures%20of%20ordinary%20differential%20equations/)
+
+## Lean 4
+
+- [Chapter50.lean](Chapter50.lean) · [Proofs and scope](Chapter50.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

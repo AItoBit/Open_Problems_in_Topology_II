@@ -31,3 +31,9 @@
 | 537 | 1149 |
 
 [← Chapter 48](../../Part%2005%20-%20Dynamical%20Systems/48%20-%20The%20topology%20and%20dynamics%20of%20flows/) · [Chapter 50 →](../../Part%2007%20-%20Functional%20Analysis/50%20-%20Non-smooth%20analysis%2C%20optimisation%20theory%20and%20Banach%20space%20theory/)
+
+## Lean 4
+
+- [Chapter49.lean](Chapter49.lean) · [Proofs and scope](Chapter49.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

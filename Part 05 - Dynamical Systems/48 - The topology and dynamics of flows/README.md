@@ -18,3 +18,9 @@
 | 488 | 1109 |
 
 [← Chapter 47](../47%20-%20Open%20problems%20in%20complex%20dynamics%20and%20complex%20topology/) · [Chapter 49 →](../../Part%2006%20-%20Computer%20Science/49%20-%20Computational%20topology/)
+
+## Lean 4
+
+- [Chapter48.lean](Chapter48.lean) · [Proofs and scope](Chapter48.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

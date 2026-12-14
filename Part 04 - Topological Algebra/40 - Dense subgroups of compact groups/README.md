@@ -20,3 +20,9 @@
 | 385 | 881–883 |
 
 [← Chapter 39](../39%20-%20On%20some%20special%20classes%20of%20continuous%20maps/) · [Chapter 41 →](../41%20-%20Selected%20topics%20from%20the%20structure%20theory%20of%20topological%20groups/)
+
+## Lean 4
+
+- [Chapter40.lean](Chapter40.lean) · [Proofs and scope](Chapter40.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

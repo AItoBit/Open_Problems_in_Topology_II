@@ -32,3 +32,9 @@
 | 621 | 1311–1316 |
 
 [← Chapter 55](../../Part%2007%20-%20Functional%20Analysis/55%20-%20Twenty%20questions%20on%20metacompactness%20in%20function%20spaces/) · [Chapter 57 →](../57%20-%20Classical%20dimension%20theory/)
+
+## Lean 4
+
+- [Chapter56.lean](Chapter56.lean) · [Proofs and scope](Chapter56.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

@@ -21,3 +21,9 @@
 | 434 | 1020–1023 |
 
 [← Chapter 42](../42%20-%20Recent%20results%20and%20open%20questions%20relating%20Chu%20duality%20and%20Bohr%20compactifications%20of%20locally%20compact%20groups/) · [Chapter 44 →](../44%20-%20Forty-plus%20annotated%20questions%20about%20large%20topological%20groups/)
+
+## Lean 4
+
+- [Chapter43.lean](Chapter43.lean) · [Proofs and scope](Chapter43.md)
+
+[Build instructions and verification](../../VERIFICATION.md)

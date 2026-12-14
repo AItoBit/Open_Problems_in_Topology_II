@@ -21,3 +21,9 @@
 | 634 | 1340–1341 |
 
 [← Chapter 56](../56%20-%20Open%20problems%20in%20infinite-dimensional%20topology/) · [Chapter 58 →](../58%20-%20Questions%20on%20weakly%20infinite-dimensional%20spaces/)
+
+## Lean 4
+
+- [Chapter57.lean](Chapter57.lean) · [Proofs and scope](Chapter57.md)
+
+[Build instructions and verification](../../VERIFICATION.md)
